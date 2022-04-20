@@ -34,10 +34,10 @@ At the prompt, enter the command
 
 The report resulting from this command should be similar to that shown below. 
 
-gcc (Built by Jeroen for the R-project) 8.3.0
+`gcc (Built by Jeroen for the R-project) 8.3.0
 Copyright (C) 2018 Free Software Foundation, Inc.
 This is free software; see the source for copying conditions.  There is NO
-warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.`
 
 Make sure the version shown on the first line of the report is at least 8.3.0 
 
@@ -47,10 +47,10 @@ At the prompt, enter the command
 
 The report resulting from this command should be similar to that shown below. 
     
-GNU Fortran (Built by Jeroen for the R-project) 8.3.0
+`GNU Fortran (Built by Jeroen for the R-project) 8.3.0
 Copyright (C) 2018 Free Software Foundation, Inc.
 This is free software; see the source for copying conditions.  There is NO
-warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.`
 
 Make sure the version shown on the first line of the report is at least 8.3.0 
 
@@ -58,7 +58,7 @@ That's it. You’ve successfully installed Rtools and can now build open-fvs pro
 
 ## Getting the Source Files
 
-The open-fvs files are stored in a Subversion (SVN) repository. You will need SVN client software to download the files. Refer to the [DownloadingSourceCode](DownloadingSourceCode) wiki document for detailed downloading instructions. 
+The open-fvs files are stored in a Subversion (SVN) repository. You will need SVN client software to download the files. Refer to the [Downloading Source Code](Downloading-Source-Code) wiki document for detailed downloading instructions. 
 
 ## Building the Executables and Shared Libraries
 
