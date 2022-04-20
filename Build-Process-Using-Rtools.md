@@ -1,4 +1,4 @@
-Rtools provides a single set of tools that includes everything you need to build FVS on Windows. This document describes the process of setting things up so you can use the Rtools toolkit to build FVS executables from the source files in the open-fvs repository. Furthermore this set of tools is used to develop and test the rFVS interface. For more information on the build process, including information for other compiler tools please refer to the other [build process wikis](https://sourceforge.net/p/open-fvs/wiki/browse_pages/) or the [FAQ](FAQ) wiki. 
+Rtools provides a single set of tools that includes everything you need to build FVS on Windows. This document describes the process of setting things up so you can use the Rtools toolkit to build FVS executables from the source files in the open-fvs repository. Furthermore this set of tools is used to develop and test the rFVS interface. For more information on the build process, including information for other compiler tools please refer to the other build process wikis or the [FAQ](FAQ) wiki. 
 
 ## Getting The Necessary Tools
 
