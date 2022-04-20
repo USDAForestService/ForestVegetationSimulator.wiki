@@ -1,4 +1,10 @@
 # Table of Contents
 1. [What is FVS?][Home]
+2. [Downloading Source Code][Downloading-Source-Code]
+3. Building FVS
+    * [Build Process in Windows using MinGW][MinGW]
+
 
 [Home]:https://www.github.com/USDAForestService/ForestVegetationSimulator/wiki/Home
+[Downloading-Source-Code]:https://www.github.com/USDAForestService/ForestVegetationSimulator/wiki/Downloading-Source-Code
+[MinGW]:https://www.github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Windows-using-MinGW
