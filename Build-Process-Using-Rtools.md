@@ -111,5 +111,3 @@ To remove all the programs, object files, and build directories, use the "clean"
     make clean
 
 If the make command does not work, you may have an issue with automatic recognition of the path to the "make" executable. That path may need to be appropriately registered (see step #10 in the above NOTE). An alternative is to supply the full path to the "make" executable in the command above.
-~~~
-~~~
