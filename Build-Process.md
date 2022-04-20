@@ -51,11 +51,11 @@ Your development work will likely mean that you will eventually merge your work 
 
 ## Getting the Source Files
 
-Please visit [Downloading Source Code](Downloading Source Code) to find out about Git clients and the FVS code base. 
+Please visit [Downloading-Source-Code](Downloading-Source-Code) to find out about Git clients and the FVS code base. 
 
 ## Building the MinGW Makefile with Cmake
 
-Open a DOS Command Window and navigate to the directory which contains the FVS code base. If you aren't familiar with the command prompt, click Start &gt; (All) Programs &gt; Accessories &gt; Command Prompt and the Command Window should open to your personal directory. Assuming you have the FVS code base installed as described under [Downloading Source Code](Downloading Source Code), use the `cd` command to navigate to the `trunk\bin` directory inside the directory into which you checked out the open-fvs files. If you had placed the files into a directory called `MyFvsFiles` you would type the command as shown below. 
+Open a DOS Command Window and navigate to the directory which contains the FVS code base. If you aren't familiar with the command prompt, click Start &gt; (All) Programs &gt; Accessories &gt; Command Prompt and the Command Window should open to your personal directory. Assuming you have the FVS code base installed as described under [Downloading-Source-Code](Downloading-Source-Code), use the `cd` command to navigate to the `trunk\bin` directory inside the directory into which you checked out the open-fvs files. If you had placed the files into a directory called `MyFvsFiles` you would type the command as shown below. 
     
     cd \MyFvsFiles\trunk\bin
 
