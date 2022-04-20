@@ -34,10 +34,10 @@ At the prompt, enter the command
 
 The report resulting from this command should be similar to that shown below. 
 
-`gcc (Built by Jeroen for the R-project) 8.3.0
+<code>gcc (Built by Jeroen for the R-project) 8.3.0
 Copyright (C) 2018 Free Software Foundation, Inc.
 This is free software; see the source for copying conditions.  There is NO
-warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.`
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</code>
 
 Make sure the version shown on the first line of the report is at least 8.3.0 
 
