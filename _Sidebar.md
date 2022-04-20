@@ -4,9 +4,11 @@
 3. Building FVS
     * [Build Process in Windows using MinGW][MinGW]
     * [Build Process Using Rtools][Rtools]
+    * [Build Process in Unix][Unix]
 
 
 [Home]:https://www.github.com/USDAForestService/ForestVegetationSimulator/wiki/Home
 [Downloading-Source-Code]:https://www.github.com/USDAForestService/ForestVegetationSimulator/wiki/Downloading-Source-Code
 [MinGW]:https://www.github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Windows-using-MinGW
 [Rtools]:https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-Using-Rtools
+[Unix]:https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Unix
