@@ -1,5 +1,6 @@
 # Table of Contents
 1. [What is FVS?][Home]
+2. [Repository Protocols](Repository-Protocols)
 2. [Downloading Source Code][Downloading-Source-Code]
 3. Building FVS
     * [Build Process in Windows using MinGW][MinGW]
