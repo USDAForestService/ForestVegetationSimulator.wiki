@@ -1,6 +1,6 @@
 _Don Robinson, [ESSA Technologies](http://www.essa.com), October 2021_
 
-This wiki documents the process of setting things up on a Windows PC so you can build FVS executables from the source files in the open-fvs repository. Builds of 32-bit  and 64-bit builds have been tested on Windows 7-10. For more information on the build process, including information for builds on other platforms please refer to [BuildProcess_UnixAlike](BuildProcess_UnixAlike), [BuildProcess_MinGW](BuildProcess_MinGW) or the [FAQ](FAQ). 
+This wiki documents the process of setting things up on a Windows PC so you can build FVS executables from the source files in the open-fvs repository. Builds of 32-bit  and 64-bit builds have been tested on Windows 7-10. For more information on the build process, including information for builds on other platforms please refer to [building FVS in a Unix environment](Build-Process-in-Unix), [building with MinGW](Build-Process-in-Windows-using-MinGW) or the [FAQ](FAQ). 
 
 # Contents
   * The Build Process in Windows using Visual Studio
