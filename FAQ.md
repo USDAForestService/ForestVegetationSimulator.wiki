@@ -10,15 +10,15 @@
 
 # Question 1. How do I obtain the source code?
 
-You can checkout the source code anonymously using [Subversion](http://subversion.apache.org/), 
+You can checkout the source code anonymously using [Git](https://git-scm.com/), 
     
-    svn checkout https://svn.code.sf.net/p/open-fvs/code open-fvs
+    git clone https://github.com/USDAForestService/ForestVegetationSimulator.git
 
-For more information, see the [DownloadingSourceCode](DownloadingSourceCode) page. 
+For more information, see the [Downloading Source Code](Downloading-Source-Code) page. 
 
 # Question 2. How do I build one of the FVS variants?
 
-We currently have wiki documents describing the build process on [Unix-alike](BuildProcess_UnixAlike) systems, and on Windows systems using [Visual Studio](BuildProcess_VisualStudio), [MinGW](BuildProcess_MinGW), or [Rtools](BuildProcess_Rtools). 
+We currently have wiki documents describing the build process on [Unix-alike](Build-Process-in-Unix) systems, and on Windows systems using [Visual Studio](Build-Process-in-Windows-using-Visual-Studio), [MinGW](Build-Process-in-Windows-using-MinGW), or [Rtools](Build-Process-Using-Rtools). 
 
 Builds may be possible on other operating systems or with other compiler packages, but the processes are not documented here. 
 
@@ -41,11 +41,11 @@ and the `ver` command if you're using Windows:
     
     C:\open-fvs\trunk\bin>
 
-Once you have those two outputs, submit your problem as a new [ticket](https://sourceforge.net/p/open-fvs/tickets/new). 
+Once you have those two outputs, submit your problem as a new [issue](https://github.com/USDAForestService/ForestVegetationSimulator/issues). 
 
 # Question 4. How do I get help if I encounter problems?
 
-The [Tickets](https://sourceforge.net/p/open-fvs/tickets/) page in the open-fvs site has a utility for submitting tickets describing issues. When submitting a ticket include as much detail as possible, including the specific operating system (including the version) you are using. Refer to Question 3 for directions on getting operating system information. The FVS development team will attempt to resolve your issue. 
+The [Issues](https://github.com/USDAForestService/ForestVegetationSimulator/issues) page in the open-fvs site has a utility for submitting tickets describing issues. When submitting a issue, please include as much detail as possible, including the specific operating system (including the version) you are using. Refer to Question 3 for directions on getting operating system information. The FVS development team will attempt to resolve your issue. 
 
 # Question 5. Where can I get production release versions of the executables?
 
@@ -57,4 +57,4 @@ The FVS Variant Overviews, which are available from the [FVS website](http://www
 
 # Question 7. How do I make a new variant?
 
-The instructions for creating a new variant based on the code from an existing variant are found in the [MakeNewFVSProgram](MakeNewFVSProgram) wiki. 
+The instructions for creating a new variant based on the code from an existing variant are found in the [Make New FVS Program](Make-New-FVS-Program) wiki. 
