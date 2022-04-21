@@ -5,7 +5,7 @@
     * [Build Process in Windows using MinGW][MinGW]
     * [Build Process Using Rtools][Rtools]
     * [Build Process in Unix][Unix]
-    * [Build Process Using Visual Studios][VisualStudio]
+    * [Build Process Using Visual Studio][VisualStudio]
 
 
 [Home]:https://www.github.com/USDAForestService/ForestVegetationSimulator/wiki/Home
