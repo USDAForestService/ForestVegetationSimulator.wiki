@@ -1,6 +1,6 @@
 _Don Robinson, [ESSA](http://www.essa.com) Technologies, July 2019_
 
-This wiki documents the process of setting things up on Unix so you can build FVS executables from the source files in the open-fvs repository. Builds of 32- and 64-bit versions have been tested using _Ubuntu Linux_. For more information on the build process, including information for builds on Windows please refer to [BuildProcess_MinGW](BuildProcess_MinGW), [BuildProcess_VisualStudio](BuildProcess_VisualStudio), or the [FAQ](FAQ).  As an alternative to the **Cmake** build environment described below, you might also want to read this page  [BuildProcess_Rtools](BuildProcess_Rtools) to see if the **make** tools are suitable.
+This wiki documents the process of setting things up on Unix so you can build FVS executables from the source files in the open-fvs repository. Builds of 32- and 64-bit versions have been tested using _Ubuntu Linux_. For more information on the build process, including information for builds on Windows please refer to our other wiki pages, [Building through MinGW](Build-Process-in-Windows-using-MinGW), [Building through Visual Studio](Build-Process-in-Windows-using-Visual-Studio), or the [FAQ](FAQ).  As an alternative to the **Cmake** build environment described below, you might also want to read this page for [building FVS with Rtools](Build-Process-Using-Rtools) to see if the **make** tools are suitable.
 
 # Contents
 
@@ -30,7 +30,7 @@ The Cmake build steps described below have been tested with Version 2.8.7 and re
 
 ## Getting the Source Files
 
-Please visit [Downloading Source Code](Downloading-Sourc-eCode) to find out about Git clients and the FVS code base. 
+Please visit [Downloading Source Code](Downloading-Source-Code) to find out about Git clients and the FVS code base. 
 
 ## Building the Unix Makefile with Cmake
 
