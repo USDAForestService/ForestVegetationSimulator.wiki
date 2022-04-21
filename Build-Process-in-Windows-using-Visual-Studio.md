@@ -19,7 +19,7 @@ You will need Administrator privileges to install the necessary tools, so ensure
 
 Building with Visual Studio requires **Microsoft Visual Studio 2010** and the **Intel Fortran XE 2011 compiler**. The instructions found on this page are known to work for these two releases. More recent versions of Visual Studio (including free or lower cost "Express" and free "Community" versions), and other compliant compilers _may work_, but have not been tested. Information about Visual Studio is found at [www.visualstudio.microsoft.com](https://visualstudio.microsoft.com/downloads/). Information about the Intel compiler is found at [http://software.intel.com](http://software.intel.com/en-us/intel-visual-fortran-composer-xe-evaluation). You must have these both installed before continuing. 
 
-You will also need to install the **Cmake** system, which can be found at [http://cmake.org](http://cmake.org/cmake/resources/software.html). The Cmake build steps described below have been tested with _Version 2.8_, which is now quite old. This older version can be downloaded [here](https://github.com/Kitware/CMake/releases/download/v2.8.12.2/cmake-2.8.1). During the installation process for Windows, you will need to select the option "Add CMake to the system PATH..." for all users or current user. If you get an error during the installation saying that the PATH is too long and cannot be edited, you will need to edit it manually to include the folder where Cmake is installed.
+You will also need to install the **Cmake** system, which can be found at [http://cmake.org](http://cmake.org/cmake/resources/software.html). The Cmake build steps described below have been tested with _Version 2.8_, which is now quite old.  During the installation process for Windows, you will need to select the option "Add CMake to the system PATH..." for all users or current user. If you get an error during the installation saying that the PATH is too long and cannot be edited, you will need to edit it manually to include the folder where Cmake is installed.
 
 Your development work will likely mean that you will eventually merge your work into the trunk code. Please see the [Testing](Testing) wiki to learn about the requirements for testing model behavior prior to integrating code. Note that creating and running FVS tests requires the following (Unix) utilities: `make, echo, grep, diff` and `rm`. 
 
@@ -28,7 +28,7 @@ Your development work will likely mean that you will eventually merge your work 
 Please visit [Downloading Source Code](Downloading-Source-Code) to find out about Git clients and the FVS code base. 
 
 ## Building the Visual Studio Solution (SLN) with Cmake
-Open a DOS Command Window and navigate to the directory which contains the FVS code base. If you aren't familiar with the command prompt, click Start &gt; (All) Programs &gt; Accessories &gt; Command Prompt and the Command Window should open to your personal directory. Assuming you have the FVS code base installed as described in [DownloadingSourceCode](DownloadingSourceCode), use the `cd` command to navigate to the `trunk\bin` directory inside the directory into which you checked out the open-fvs files. If you had placed the files into a directory called `MyFvsFiles` you would type the command as shown below. 
+Open a DOS Command Window and navigate to the directory which contains the FVS code base. If you aren't familiar with the command prompt, click Start &gt; (All) Programs &gt; Accessories &gt; Command Prompt and the Command Window should open to your personal directory. Assuming you have the FVS code base installed as described in [Downloading Source Code](Downloading-Source-Code), use the `cd` command to navigate to the `trunk\bin` directory inside the directory into which you checked out the open-fvs files. If you had placed the files into a directory called `MyFvsFiles` you would type the command as shown below. 
     
     cd \MyFvsFiles\trunk\bin
 
@@ -147,7 +147,7 @@ On a default Intel installation building a _64-bit_ version of FVS, the release-
 The 32- or 64-bit DLL redistributables must match the 32- or 64-bit version of FVS. 
 
 ## Switching Between CMake Build Systems
-Most of the time you will probably only want to build Visual Studio Solution (SLN) files. However, developers will  sometimes need to test their code on a non-VS2010 system like MinGW (see [BuildProcess_MinGW](BuildProcess_MinGW)) or switch between 32- and 64-bit builds. If you need to do this, you should remove these files and directories before attempting to build with an alternative toolchain: 
+Most of the time you will probably only want to build Visual Studio Solution (SLN) files. However, developers will  sometimes need to test their code on a non-VS2010 system like [MinGW](Build-Process-in-Windows-using-MinGW) or switch between 32- and 64-bit builds. If you need to do this, you should remove these files and directories before attempting to build with an alternative toolchain: 
     
     directory: CMakeFiles
     file: cmake_install.cmake
