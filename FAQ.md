@@ -1,12 +1,12 @@
 **This is a basic list of the frequently asked questions (FAQ) for the open-fvs project. **
 
-[1. How do I obtain the source code?](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FAQ#question-1-how-do-i-obtain-the-source-code)
-[2. How do I build one of the FVS variants?]
-[3. The build didn't work.  Now what?]
-[4. How do I get help if I encounter problems?]
-[5. Where can I get production release versions of the executables?]
-[6. Where can I get documentation on the models used in the FVS code?]
-[7. How do I make a new variant?]
+1. [How do I obtain the source code?](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FAQ#question-1-how-do-i-obtain-the-source-code)
+2. [How do I build one of the FVS variants?](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FAQ#question-2-how-do-i-build-one-of-the-fvs-variants)
+3. [The build didn't work.  Now what?](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FAQ#question-1-how-do-i-obtain-the-source-code)
+4. [How do I get help if I encounter problems?](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FAQ#question-1-how-do-i-obtain-the-source-code)
+5. [Where can I get production release versions of the executables?](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FAQ#question-1-how-do-i-obtain-the-source-code)
+6. [Where can I get documentation on the models used in the FVS code?](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FAQ#question-1-how-do-i-obtain-the-source-code)
+7. [How do I make a new variant?](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FAQ#question-1-how-do-i-obtain-the-source-code)
 
 # Question 1. How do I obtain the source code?
 
