@@ -49,11 +49,11 @@ Your development work will likely mean that you will eventually merge your work 
 
 ## Getting the Source Files
 
-Please visit [Downloading-Source-Code](Downloading-Source-Code) to find out about Git clients and the FVS code base. 
+Please visit our [Downloading Source Code](Downloading-Source-Code) page to find out about Git clients and the FVS code base. 
 
 ## Building the MinGW Makefile with Cmake
 
-Open a DOS Command Window and navigate to the directory which contains the FVS code base. If you aren't familiar with the command prompt, click Start &gt; (All) Programs &gt; Accessories &gt; Command Prompt and the Command Window should open to your personal directory. Assuming you have the FVS code base installed as described under [Downloading-Source-Code](Downloading-Source-Code), use the `cd` command to navigate to the `trunk\bin` directory inside the directory into which you checked out the open-fvs files. If you had placed the files into a directory called `MyFvsFiles` you would type the command as shown below. 
+Open a DOS Command Window and navigate to the directory which contains the FVS code base. If you aren't familiar with the command prompt, click Start &gt; (All) Programs &gt; Accessories &gt; Command Prompt and the Command Window should open to your personal directory. Assuming you have the FVS code base installed as described under [Downloading Source Code](Downloading-Source-Code), use the `cd` command to navigate to the `trunk\bin` directory inside the directory into which you checked out the open-fvs files. If you had placed the files into a directory called `MyFvsFiles` you would type the command as shown below. 
     
     cd \MyFvsFiles\trunk\bin
 
@@ -155,7 +155,8 @@ The 32- or 64-bit DLL redistributables must match the 32- or 64-bit version of F
 
 ## Switching Between CMake Build Systems
 
-Most of the time you will probably only want to build MinGW makefiles. However, developers may may need to test their code on a non-MinGW system like Visual Studio 2010 (see [BuildProcess_VisualStudio](BuildProcess_VisualStudio)) or switch between 32- and 64-bit builds. If you need to do this, you should remove these files and directories before attempting to build with Visual Studio: 
+Most of the time you will probably only want to build MinGW makefiles. However, developers may may need to test their code on a non-MinGW system like 
+[Visual Studio](Build-Process-in-Windows-using-Visual-Studio) or switch between 32- and 64-bit builds. If you need to do this, you should remove these files and directories before attempting to build with Visual Studio: 
     
     directory: CMakeFiles
     file: cmake_install.cmake
