@@ -58,7 +58,7 @@ That's it. You’ve successfully installed Rtools and can now build open-fvs pro
 
 ## Getting the Source Files
 
-The open-fvs files are stored in a Subversion (SVN) repository. You will need SVN client software to download the files. Refer to the [Downloading Source Code](Downloading-Source-Code) wiki document for detailed downloading instructions. 
+The open-fvs files are stored in a Gitrepository. You will need a Git client software to download the files. Refer to the [Downloading Source Code](Downloading-Source-Code) wiki document for detailed downloading instructions. 
 
 ## Building the Executables and Shared Libraries
 
