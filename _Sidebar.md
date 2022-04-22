@@ -1,5 +1,6 @@
 # Table of Contents
 * [What is FVS?](Home)
+* [Project History and Overview](Project-History-and-Overview)
 * [Frequently Asked Questions](FAQ)
 * [Repository Protocols](Repository-Protocols)
 * [Downloading Source Code](Downloading-Source-Code)
@@ -20,4 +21,3 @@
     * [PyFVS](PyFVS)
 * [Creating Custom Variants](Creating-Custom-Variants)
 * [Testing](Testing)
-* [Performance Improvement](Performance-Improvement)
