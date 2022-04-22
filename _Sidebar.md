@@ -19,5 +19,5 @@
     * [VB .NET FVS](VB-.NET-FVS)
     * [PyFVS](PyFVS)
 * [Creating Custom Variants](Creating-Custom-Variants)
-* [Performance Improvement](Performance-Improvement)
 * [Testing](Testing)
+* [Performance Improvement](Performance-Improvement)
