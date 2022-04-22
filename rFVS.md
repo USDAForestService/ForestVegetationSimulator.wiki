@@ -6,6 +6,8 @@ What follows is a description of each of several R functions that are in the `rF
 
 This is **_experimental work_** that is subject to change, particularly with respect to adding functions. 
 
+**NOTE: The source code for rFVS is contained within the [Forest Vegetation Simulator - Interface Repository](https://github.com/USDAForestService/ForestVegetationSimulator-Interface)**
+
 # Getting Started
 
 ## Notation Used Below
