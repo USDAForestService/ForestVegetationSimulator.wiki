@@ -44,6 +44,9 @@ git clone https://github.com/USDAForestService/ForestVegetationSimulator-Interfa
  # build the required “parms.Rdata” file from the source
  Rscript fvsOL/parms/mkpkeys.R
  
+# build the help file
+Rscript inst/extdata/mkhelp.R
+ 
  # build fvsOL: the documents, the package, and then install the package
  Rscript --default-packages=devtools -e "devtools::document(pkg='fvsOL')"
  Rscript --default-packages=devtools -e "devtools::build(pkg='fvsOL')"
