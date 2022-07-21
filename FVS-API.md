@@ -1,28 +1,28 @@
-# Introduction
+## Introduction
 
-This document describes the FVS _Application Program Interface_ (API) that provides for running FVS as a _shared library_. 
+This document describes the FVS _Application Program Interface_ (API) that provides for running FVS as a _shared library_.
 
-Note that the fact that FVS is written as a _procedural_ program rather than an _object oriented_ program means that the methods used in the FVS_API are not consistent with an object-oriented paradigm. Specific goals, for example, processing many stands in parallel through time, are achieved differently in FVS than would be accomplished if FVS were object oriented. The design of the API is keyed to this reality. 
+Note that the fact that FVS is written as a _procedural_ program rather than an _object oriented_ program means that the methods used in the FVS_API are not consistent with an object-oriented paradigm. Specific goals, for example, processing many stands in parallel through time, are achieved differently in FVS than would be accomplished if FVS were object oriented. The design of the API is keyed to this reality.
 
-The design of this API is driven by known and perceived needs and as those change, the API will change. The design was further dictated by the systems used to call it. Currently, there are three systems which are known to be using the API and others may exist. The first is an interface to the [R System for Statistical Computing](http://www.r-project.org/). The second system is based on [VB.Net](VB-.NET-FVS) and developed by [ESSA](http://www.essa.com/) by Don Robinson and Sarah Beukema. The third is a system which supports calling FVS from [Python](PyFVS). As these efforts progress, it is highly likely that the API will be augmented. 
+The design of this API is driven by known and perceived needs and as those change, the API will change. The design was further dictated by the systems used to call it. Currently, there are three systems which are known to be using the API and others may exist. The first is an interface to the [R System for Statistical Computing](http://www.r-project.org/). The second system is based on [VB.Net](VB-.NET-FVS) and developed by [ESSA](http://www.essa.com/) by Don Robinson and Sarah Beukema. The third is a system which supports calling FVS from [Python](PyFVS). As these efforts progress, it is highly likely that the API will be augmented.
 
-For more information about the interface to R, please visit the [FVS Interface Repository](https://github.com/USDAForestService/ForestVegetationSimulator-Interface). This is a collection of R functions used to run FVS on a wide variety of simulations. These functions also serve to demonstrate how to use the API that is described below. In the future, these R functions may become an R package; for now they documented in the [rFVS Wiki page](rFVS) as well as the [Interface Repository](https://github.com/USDAForestService/ForestVegetationSimulator-Interface). For a working example of the interface to [VB.Net](VB-.NET-FVS) using Visual Studio 2010, see the FVS-VB.Net directory within this repository. The [VB.Net](VB-.NET-FVS) Wiki page describes the implementation of the interface and an annotated version of the working example in the repository. 
+For more information about the interface to R, please visit the [FVS Interface Repository](https://github.com/USDAForestService/ForestVegetationSimulator-Interface). This is a collection of R functions used to run FVS on a wide variety of simulations. These functions also serve to demonstrate how to use the API that is described below. In the future, these R functions may become an R package; for now they documented in the [rFVS Wiki page](rFVS) as well as the [Interface Repository](https://github.com/USDAForestService/ForestVegetationSimulator-Interface). For a working example of the interface to [VB.Net](VB-.NET-FVS) using Visual Studio 2010, see the FVS-VB.Net directory within this repository. The [VB.Net](VB-.NET-FVS) Wiki page describes the implementation of the interface and an annotated version of the working example in the repository.
 
-# Basic Idea
+## Basic Idea
 
-FVS can hold one stand in memory at a time. When a shared library is loaded, the state of its memory is not set to reliable initial values; no stand, no run options, and no trees are defined. Using the current API functions, there is only one way to define the initial conditions and that is to read a keyword file as would be done with FVS if it were run as a program rather than as a shared library. FVS keyword commands that cause FVS to read site and tree information are used to setup the simulation. 
+FVS can hold one stand in memory at a time. When a shared library is loaded, the state of its memory is not set to reliable initial values; no stand, no run options, and no trees are defined. Using the current API functions, there is only one way to define the initial conditions and that is to read a keyword file as would be done with FVS if it were run as a program rather than as a shared library. FVS keyword commands that cause FVS to read site and tree information are used to setup the simulation.
 
-Specifying the name of the keyword file is done by setting the `--keywordfile` argument as done the [FVS Command Line](FVS-Command-Line) (there is an [API call](FVS-API#Command_Line) to set this value without putting it on the command line). The FVS program is then run by calling a single API function which returns when the simulation is over, unless, of course, the program is requested to stop during the simulation. The request to stop is done by setting a stop point and stop year. The program returns when it reaches the designated stop point and then it picks up the calculations were it left off when it is called again. There are several ways to interact with the program between its "return" and when it is called again, each is supported with an API function. Note, this is the _basic idea_, details are provided below that cover more complicated scenarios. 
+Specifying the name of the keyword file is done by setting the `--keywordfile` argument as done the [FVS Command Line](FVS-Command-Line) (there is an [API call](FVS-API#Command_Line) to set this value without putting it on the command line). The FVS program is then run by calling a single API function which returns when the simulation is over, unless, of course, the program is requested to stop during the simulation. The request to stop is done by setting a stop point and stop year. The program returns when it reaches the designated stop point and then it picks up the calculations were it left off when it is called again. There are several ways to interact with the program between its "return" and when it is called again, each is supported with an API function. Note, this is the _basic idea_, details are provided below that cover more complicated scenarios.
 
-# API Reference
+## API Reference
 
-What follows is the definition of subroutines designed to be called by the parent programs. On some operating systems, depending on how the FVS library is built, many routines within FVS, besides those listed below, could be called. It would be easy to destroy the simulation if FVS routines are called out of order. Users are encouraged to take a minimalist approach, yet by all means do take an approach! 
+What follows is the definition of subroutines designed to be called by the parent programs. On some operating systems, depending on how the FVS library is built, many routines within FVS, besides those listed below, could be called. It would be easy to destroy the simulation if FVS routines are called out of order. Users are encouraged to take a minimalist approach, yet by all means do take an approach!
 
 ## Command Line
     
     subroutine fvsSetCmdLine(theCmdLine,lenCL,rtnCode)
 
-Set the command line arguments. When FVS is run as a program, this value is specified on the command line as arguments to the program start (see [FVS Command Line](FVS-Command-Line) for definitions of this string). Values specified using this function take precedence over those set on the actual command line. This function also opens files for input as indicted by the values found and it can result in the FVS [return code state](FVS-API#Return_Code_State) to be reset. 
+Set the command line arguments. When FVS is run as a program, this value is specified on the command line as arguments to the program start (see [FVS Command Line](FVS-Command-Line) for definitions of this string). Values specified using this function take precedence over those set on the actual command line. This function also opens files for input as indicted by the values found and it can result in the FVS [return code state](FVS-API#Return_Code_State) to be reset.
 
 Argument     | Definition
 -------------|----------------------------------------
@@ -46,7 +46,7 @@ Argument     | Definition
     subroutine fvsSetStoppointCodes (spptcd,spptyr)
     subroutine fvsGetStoppointCodes (spptcd,spptyr)
 
-Set (or Get) the parameters that control stop/restart while FVS is run as a shared library (also see [FVS Command Line](FVS-Command-Line) for definitions). 
+Set (or Get) the parameters that control stop/restart while FVS is run as a shared library (also see [FVS Command Line](FVS-Command-Line) for definitions).
 
 Argument     | Definition
 -------------|----------------------------------------
@@ -64,10 +64,10 @@ _stptcd_ value | Definition
 `5`            | Stop after growth and mortality has been computed, but prior to applying them.
 `6`            | Stop just before the ESTAB routines are called.
 `7`            | Stop just after input is read but before missing values are imputed (tree heights and crown ratios, for example) and model calibration (argument `stptyr` is ignored).
-    
+
     subroutine fvsGetRestartcode (restartcode)
 
-Returns the current value of the stop/restart code. This is an integer the indicates the point within the FVS sequence of calculations where the program will start when subroutine FVS is called next (also see [FVS Command Line](FVS-Command-Line)). Note that stopping between the simulation of stands in a multi stand simulation is done even when no stop request has been scheduled (that is, subroutine FVS returns between stands even if there are no stop codes specified). Values are as follows: 
+Returns the current value of the stop/restart code. This is an integer the indicates the point within the FVS sequence of calculations where the program will start when subroutine FVS is called next (also see [FVS Command Line](FVS-Command-Line)). Note that stopping between the simulation of stands in a multi stand simulation is done even when no stop request has been scheduled (that is, subroutine FVS returns between stands even if there are no stop codes specified). Values are as follows:
 
 _restartcode_ value | Definition
 --------------------|----------------------------------------
@@ -80,14 +80,13 @@ _restartcode_ value | Definition
 `100`               | Stop was done after a stand has been simulated but prior to starting a subsequent stand.
 
 ## Return Code State
-    
+
     subroutine fvsGetRtnCode (rtnCode)
     subroutine fvsSetRtnCode (rtnCode)
 
-fvsGetRtnCode simply returns the current value of the return code while fvsSetRtnCode sets it as well. If fvsSetRtnCode is called with a non-zero value, FVS automatically closes all open files and any open databases. 
+fvsGetRtnCode simply returns the current value of the return code while fvsSetRtnCode sets it as well. If fvsSetRtnCode is called with a non-zero value, FVS automatically closes all open files and any open databases.
 
-_rtnCode_ is returned with the current return code value in FVS. 
-
+_rtnCode_ is returned with the current return code value in FVS.
 
 _rtnCode_ value   | Meaning
 ------------------|----------------------------------------
@@ -102,14 +101,14 @@ _rtnCode_ value   | Meaning
 
 Run FVS up to the next stop point, or to the end of the simulation of a stand. FVS is started by reading the keyword file or by reading a restart file, depending on run options FVSCommandLine FVS Command Line. Note that fvs() always automatically returns at the end of each stand in a multi stand simulation done even when no stop request has been scheduled. For a multi stand simulation, simply call fvs() as often as necessary until the return code is not zero. 
 
-The _rtnCode_ is as described for [Return Code State](FVS-API#Return_Code_State). 
+The _rtnCode_ is as described for [Return Code State](FVS-API#Return_Code_State).
 
 ## FVS Dimensions
     
     subroutine fvsDimSizes(ntrees,ncycles,maxtrees,maxspecies,
                            maxplots,maxcycles)
 
-Get dimension information for the version of FVS being run. 
+Get dimension information for the version of FVS being run.
 
 Argument     | Definition
 -------------|----------------------------------------
@@ -125,7 +124,7 @@ Argument     | Definition
     
     subroutine fvsSummary(summary,icycle,ncycle,maxrow,maxcol,rtnCode)
 
-Get a snap shot of the simulation of the current stand. (The return code reported here is independent of the general return code.) 
+Get a snap shot of the simulation of the current stand. (The return code reported here is independent of the general return code.)
 
 Argument   | Definition
 -----------|----------------------------------------
@@ -136,7 +135,7 @@ Argument   | Definition
 `maxcol`   | returned length of summary (20 words).
 `rtnCode`  | returned status code for this call where 0=OK, 1=an error.
 
-The 20 returned summary values are as follows (Differences for eastern variants are described in parentheses. See [FVS documentation](http://www.fs.fed.us/fmsc/fvs/documents/index.shtml) for more details). 
+The 20 returned summary values are as follows (Differences for eastern variants are described in parentheses. See [FVS documentation](http://www.fs.fed.us/fmsc/fvs/documents/index.shtml) for more details).
 
 _summary_ index | Name      | Definition
 ----------------|-----------|----------------------------------------
@@ -203,7 +202,7 @@ _name_ values | Definition
     
     subroutine fvsTreeAttr(name,nch,action,ntrees,attr,rtnCode)
 
-Get or set attributes of the trees in the simulation. (The return code reported here is independent of the general return code.) 
+Get or set attributes of the trees in the simulation. (The return code reported here is independent of the general return code.)
 
 Argument   | Definition
 -----------|----------------------------------------
@@ -214,7 +213,7 @@ Argument   | Definition
 `attr`     | a vector of double precision (8-byte floats) of the attribute being processed.
 `rtnCode`  | return codes, as follows: 0=OK, 1=_name_ not found, 2=_ntrees_ is greater than the maximum allowed, 3=there were more or fewer trees than _ntrees_, 4=length of _name_ string was too large or small.
 
-Tree attributes that can be returned or set. The units of measure or the period length to which some values apply can depend on when, during the sequence of calculations in FVS, these data are accessed. Note that while you can set the value of these variables changing some of them will likely cause FVS to fail (_species_ is an example). 
+Tree attributes that can be returned or set. The units of measure or the period length to which some values apply can depend on when, during the sequence of calculations in FVS, these data are accessed. Note that while you can set the value of these variables changing some of them will likely cause FVS to fail (_species_ is an example).
 
 _name_ values | Definition
 ------------|----------------------------------------
@@ -506,8 +505,9 @@ _name_ value     | Definition
 
 ## Summary of TODO
 
-Here is a list of TODO items: 
+Here is a list of TODO items:
 
-  1. Finish the fvsCutTrees function (the implementation in subroutine cuts needs to be done). 
-  2. Set up the FVS function so that one can restart from the previous stand (assuming that the stand is stored in a stoppoint file. This would allow for making several projections from a stoppoint year into the future (upto a stoppoint year) for the same stand. This feature would be useful for treatment optimizations. There are two functions in the _API_ that are designed to support the functionality, but they have not yet been tested. 
-  3. Add a --treeDataFile option to the command line. 
+  1. Finish the fvsCutTrees function (the implementation in subroutine cuts needs to be done).
+  2. Set up the FVS function so that one can restart from the previous stand (assuming that the stand is stored in a stoppoint file. This would allow for making several projections from a stoppoint year into the future (upto a stoppoint year) for the same stand. This feature would be useful for treatment optimizations. There are two functions in the _API_ that are designed to support the functionality, but they have not yet been tested.
+  3. Add a --treeDataFile option to the command line.
+  

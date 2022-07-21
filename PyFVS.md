@@ -1,6 +1,10 @@
-# Introduction
+## Introduction
 
-PyFVS provides an interface to the FVS shared library in a Pythonic manner. From Python the full FVS API is available (similar to the R). Additionally, all FVS common data and arrays can be accessed at run-time. PyFVS utilizes the F2PY toolset for wrapping the FVS code in a Python C extension module. 
+PyFVS provides an interface to the FVS shared library in a Pythonic manner. From Python the full FVS API is available (similar to the R). Additionally, all FVS common data and arrays can be accessed at run-time. PyFVS utilizes the F2PY toolset for wrapping the FVS code in a Python C extension module.
+
+Development and maintenance for this API is currently unsupported and has been tagged as archival.  This code base can be restored by creating a new branch based off the archive/pyFVS tag.
+
+     git tag archive/pyFVS NEW_BRANCH_NAME
 
 ## Usage Example
     
@@ -31,45 +35,45 @@ PyFVS provides an interface to the FVS shared library in a Pythonic manner. From
     
       print 'Year: {:<d} BAA: {:<.1f}'.format(year,baa)
 
-# Building PyFVS
+## Building PyFVS
 
-Building the PyFVS extension is integrated with the Open-FVS CMake build system. Follow the instructions provided elsewhere in the wiki for building FVS. Note that currently the PyFVS branch has a modified CMakeLists.txt configuration file. See the associated [readme_cmake.txt](https://github.com/USDAForestService/ForestVegetationSimulator/blob/PyFVS/bin/readme_cmake.txt) file for a description of usage and options. 
+Building the PyFVS extension is integrated with the Open-FVS CMake build system. Follow the instructions provided elsewhere in the wiki for building FVS. Note that currently the PyFVS branch has a modified CMakeLists.txt configuration file. See the associated [readme_cmake.txt](https://github.com/USDAForestService/ForestVegetationSimulator/blob/PyFVS/bin/readme_cmake.txt) file for a description of usage and options.
 
-The PyFVS build step is enabled by adding `-DWITH_PYMOD=ON` to the CMake configuration command. 
+The PyFVS build step is enabled by adding `-DWITH_PYMOD=ON` to the CMake configuration command.
 
-PyFVS is known to build on 32 bit Windows XP using MinGW GCC version 4.7.0. It has also been built successfully on 64 bit UBuntu 13.10 with GCC 4.8. 
+PyFVS is known to build on 32 bit Windows XP using MinGW GCC version 4.7.0. It has also been built successfully on 64 bit UBuntu 13.10 with GCC 4.8.
 
-Other compilers (Visual C, Intel) and platforms should work, but will likely require some modification to the CMakeLists.txt file for F2PY to function correctly. Any modifications to support other compilers would be a welcome contribution. 
+Other compilers (Visual C, Intel) and platforms should work, but will likely require some modification to the CMakeLists.txt file for F2PY to function correctly. Any modifications to support other compilers would be a welcome contribution.
 
-Support for SCons and Distutils has been dropped. 
+Support for SCons and Distutils has been dropped.
 
-# Build Requirements
+## Build Requirements
 
-## Python
+### Python
 
-PyFVS is known to work with Python version 2.7 on Windows XP. However, it will likely work with any version and distribution supporting the Numpy Python library. PyFVS uses F2PY, which is currently included with Numpy. The build should work with any of the mainstream Python distributions, Python.org, Python(x,y), ArcGIS, etc. 
+PyFVS is known to work with Python version 2.7 on Windows XP. However, it will likely work with any version and distribution supporting the Numpy Python library. PyFVS uses F2PY, which is currently included with Numpy. The build should work with any of the mainstream Python distributions, Python.org, Python(x,y), ArcGIS, etc.
 
-PyFVS requires a 2.7+ Python installation to be available in the PATH environment variable at configuration time. 
+PyFVS requires a 2.7+ Python installation to be available in the PATH environment variable at configuration time.
 
 _**Check your version**_
     
     python -V
 
-## F2PY
+### F2PY
 
-The F2PY Fortran interface generator is used to automate wrapping FVS subroutines and data objects into a Python CAPI extension. F2PY is provided within the Numpy library. Numpy is under the umbrella of SciPy, a suite of Python libraries for scientific and mathematical applications. 
+The F2PY Fortran interface generator is used to automate wrapping FVS subroutines and data objects into a Python CAPI extension. F2PY is provided within the Numpy library. Numpy is under the umbrella of SciPy, a suite of Python libraries for scientific and mathematical applications.
 
 ### Install Numpy
 
-Numpy is available from several sources: 
+Numpy is available from several sources:
 
-  * [Official SciPy links](http://www.scipy.org/Download)
-  * [Unofficial UC Irvine](http://www.lfd.uci.edu/~gohlke/pythonlibs/)
-  * [Python(x,y)](http://code.google.com/p/pythonxy/)
-  * Possibly `easy_install numpy`, but this typically results dependency hell. 
+* [Official SciPy links](http://www.scipy.org/Download)
+* [Unofficial UC Irvine](http://www.lfd.uci.edu/~gohlke/pythonlibs/)
+* [Python(x,y)](http://code.google.com/p/pythonxy/)
+* Possibly `easy_install numpy`, but this typically results dependency hell.
 
 _**Useful F2PY references**_
 
-  * [F2PY on SciPy](http://www.scipy.org/F2py)
-  * [F2PY Reference Manual](http://cens.ioc.ee/projects/f2py2e/usersguide/index.html)
-  * [Python as Glue](http://docs.scipy.org/doc/numpy-dev/user/c-info.python-as-glue.html)
+* [F2PY on SciPy](http://www.scipy.org/F2py)
+* [F2PY Reference Manual](http://cens.ioc.ee/projects/f2py2e/usersguide/index.html)
+* [Python as Glue](http://docs.scipy.org/doc/numpy-dev/user/c-info.python-as-glue.html)
