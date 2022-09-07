@@ -22,3 +22,4 @@
   * [PyFVS](PyFVS)
 * [Creating Custom Variants](Creating-Custom-Variants)
 * [Testing](Testing)
+* [License](License)
