@@ -4,7 +4,7 @@ PyFVS provides an interface to the FVS shared library in a Pythonic manner. From
 
 Development and maintenance for this API is currently unsupported and has been tagged as archival.  This code base can be restored by creating a new branch based off the archive/pyFVS tag.
 
-     git tag archive/pyFVS NEW_BRANCH_NAME
+     git checkout -b NEW_BRANCH_NAME archive/pyFVS 
 
 ## Usage Example
     
