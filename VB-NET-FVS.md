@@ -1,3 +1,5 @@
+# VB.NET FVS
+
 _Don Robinson, [ESSA](http://www.essa.com) Technologies, July 2015_
 
 This Wiki page documents the key concepts for writing VB.Net code, so that .Net developers can create 32-bit applications that use FVS through the API (see [FVS API](FVS-API)). The example repository code is still under development with 18 of 23 API calls ('Methods') built and tested. These methods provide good templates for the completion of the interface, and new participants and developers are welcome.
@@ -23,7 +25,7 @@ There are 5 main files in the repository example. You may need to download this 
 **Filename**            | **Purpose**
 ------------------------|------------------------------------------
 .\FVS\FVS.sln           | The VS2010 Solution file which implements the Class and Methods described on this Wiki page and demonstrates their use with the FVS-BC variant.
-.\FVS\FVS_API.vb        | Class declarations, Constants, Definitions, Properties and Methods which are the basis for all the higher level VB code. 
+.\FVS\FVS_API.vb        | Class declarations, Constants, Definitions, Properties and Methods which are the basis for all the higher level VB code.
 .\FVS\FVS_Signatures.vb | Declarations for all the API calls. The declarations in this file use the explicit name of the main FVS-BC variant DLL (`FVS_bcc.dll`). As currently written, this name will need to be modified for whichever variant is being used. The file also has declarations of the VB data type for each argument of the lower level call to the API, conforming to the data types of the arguments of the lower level API (see [FVS_API](FVS_API)). Depending on the data type and dimension, arguments may be passed by `ByReference`or `ByValue`. Argument lists that include character strings contain an additional 'Ansi' declaration.
 .\Example\Example.vb    | A working example of VB code which runs FVS.
 .\Example\bin\Debug     | This subdirectory contains the FVS-BC variant DLLs which are called through the API (`FVS_bcc.dll, FVSfofem.dll` and `FVSsql.dll`). It also contains the keyword and Access database files used in the working example, and is the location to which temporary and permanent output files are written during the simulation. All FVS DLLs created by the VS2010 build chain must be manually copied to this directory for the simulation to run. If you wish to code-walk into FVS Fortran/C/C++ code from within the VB application, the corresponding PDB (Program Data Base) files created by VS2010 during a **Debug** compile, must also be copied here. Lastly, the [redistributable](BuildProcess_VisualStudio#Redistributables) DLLs must be accessible either by their presence in this directory, or through reference via the $PATH environment variable.
@@ -49,11 +51,11 @@ This code region encapsulates the constants used for metric/imperial unit conver
 ### Properties
 
 The `MeasurementType` property allows input and output units to be converted between imperial units (the default) and metric units. Internally FVS almost always uses imperial units for its submodels and calculations. Metric units can be set by code like this (from `Example.vb`):
-    
+
     fvs.MeasurementUnits = "metric"
 
 And the current unit-type can be discovered by code like this (from `FVS_API.vb`):
-    
+
     If (Me.MeasurementUnits = "metric") Then
       S(2) = CInt(S(2) / ACRtoHA)
     End If
@@ -71,7 +73,7 @@ Each API call is mirrored by a corresponding VB method, usually removing the pre
 5   | `GetRtnCode`         | `FVSGETRTNCODE`         |
 6   | `CloseFile`          | `FVSCLOSEFILE`          |
 7   | `StandID`            | `FVSSTANDID`            |
-8   | `GetKeywordFilename` | `FVSGETKEYWORDFILENAME` | embedded blanks may cause trouble 
+8   | `GetKeywordFilename` | `FVSGETKEYWORDFILENAME` | embedded blanks may cause trouble
 9   | `GetICCode`          | `FVSGETICCODE`          |
 10  | `SetRtnCode`         | `FVSSETRTNCODE`         |
 11  | `GetRestartCode`     | `FVSGETRESTARTCODE`     |
@@ -93,25 +95,25 @@ Each API call is mirrored by a corresponding VB method, usually removing the pre
 The Solution in the repository contains two projects: `FVS` and `Example`. The `FVS` project contains the VB code (i.e., `FVS_API.vb` and `FVS_Signatures.vb`) required to call FVS and also defines the `FVS` namespace which is used by the `Example` project to access all the methods.
 
 Developers are reminded that by default, arrays created in VB begin at 0; while those created in Fortran begin at 1 by default. (Although changing the VB default is an option, that has not been done so far.) When you wish to create an array of 20 integers, the VB declaration is:
-    
+
     Dim Summry(19) As Integer
 
 This helps to explain the (at first) unusual-looking code:
-    
+
     Dim Diam(nTrees - 1) As Double
 
 to create an array of Doubles that upon return from FVS will hold the diameters of all the trees in a treelist with `nTrees` elements.
 
 The following code sample is borrowed from `Example.vb`. The first code snip links the FVS assembly and namespace (which are part of the `FVS` project) to the `Example` project and allows objects of the Class `FVS_API` to be created.
-    
+
     Imports FVS
 
 In the next section an `fvs` object is created (along with any other variables necessary to your code) to allow you to write code employing the Methods and Properties of `FVS_API`, ultimately linking to FVS through the API.
-    
+
     Dim fvs As New FVS_API
 
 This sets up the simulation to use metric I/O, fetches some array limits and finally fetches some species labels (pardon the unusual coloring...)
-    
+
     '" Units will be metric for Summary and other I/O calls" 
     fvs.MeasurementUnits = "metric"
     
@@ -124,7 +126,7 @@ This sets up the simulation to use metric I/O, fetches some array limits and fin
     Next i
 
 Next, set the command line and run FVS for the indicated keyword file (containing 2 stands), stopping at 2020.
-    
+
     '" Set the command line and stopping point"
     fvs.SetCmdLine("--keywordfile=MgmtBC.key --stoppoint=1,2020,test.stop", ReturnCode)
     
@@ -191,9 +193,8 @@ Next, set the command line and run FVS for the indicated keyword file (containin
     
         End If
     Loop Until ReturnCode <> 0
-Finally, restart FVS and run to the end of the simulation 
+Finally, restart FVS and run to the end of the simulation
 
-    
     fvs.SetCmdLine("--restart=test.stop", ReturnCode)
     Do
       fvs.RunFVS(ReturnCode)
@@ -204,7 +205,7 @@ Finally, restart FVS and run to the end of the simulation
 Here are some high-level tasks that remain:
 
 * create and test the remaining not-yet-implemented VB Methods; some of these will require a lot of work to implement in metric form, due to the large number of possible events.
-* investigate options to provide interfaces that are compiler independent, so that API calls work for both these forms: `FVSDIMSIZES` and `fvsdimsizes_`. 
+* investigate options to provide interfaces that are compiler independent, so that API calls work for both these forms: `FVSDIMSIZES` and `fvsdimsizes_`.
 * investigate options to create tools that work across all variants, without the annoyance of having to recode the name of the target DLL based on variant and tool chain.
 * develop capability to use full 64-bit FVS builds with 64-bit VB.Net applications. Conversion of the example project to 64-bit capability can be done through update of .Net assemblies from Version 2 to Version 4, but there are heap-corruption problems associated with some API calls.
 

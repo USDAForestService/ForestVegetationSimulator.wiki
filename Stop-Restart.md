@@ -1,4 +1,6 @@
-Nick Crookston - January 2012 
+# Stop / Restart Functionality
+
+Nick Crookston - January 2012
 
 ## Introduction
 
@@ -12,7 +14,7 @@ When FVS is run as a shared library, there is an additional stop point and resta
 
 These two approaches can be used together. That is, the ability to stop, store, and restart from a mass storage can be used in the same simulation as the second approach of stop and restart without storage.
 
-FVS users may remember that the idea of stopping and restarting FVS is an old one, first introduced by Crookston and Stage in 1991 as part of the [Parallel Processing Extension of FVS (PPE)](http://www.fs.fed.us/fmsc/ftp/fvs/docs/gtr/parallel_processing.pdf). However, the stop and restart capability described here is intended to replace the PPE so that it can be retired.
+FVS users may remember that the idea of stopping and restarting FVS is an old one, first introduced by Crookston and Stage in 1991 as part of the [Parallel Processing Extension of FVS (PPE)](https://www.fs.usda.gov/treesearch/pubs/9273). However, the stop and restart capability described here is intended to replace the PPE so that it can be retired.
 
 ## Controlling Stop And Restart Features
 

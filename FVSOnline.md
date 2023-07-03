@@ -1,4 +1,5 @@
 # How to install the FVSOnline R package using the [Git repository source](https://github.com/USDAForestService/ForestVegetationSimulator-Interface)
+
 Author:  Nicholas Crookston (ncrookston.fs@gmail.com)
 
 ## Contents
@@ -9,9 +10,9 @@ Author:  Nicholas Crookston (ncrookston.fs@gmail.com)
 
 ## Introduction
 
-FVSOnline is an interface to the Forest Vegetation Simulator (<http://www.fs.fed.us/fvs/>) using the Shiny web application framework (Shiny; <http://shiny.rstudio.com/>) which is implemented using the R programming language (<http://www.r-project.org/>) for the server code and html plus JavaScript (<http://en.wikipedia.org/wiki/JavaScript>) for the client code. FVSOnline also relies on rFVS (see [rFVS](rFVS)) to interact with FVS.
+FVSOnline is an interface to the Forest Vegetation Simulator (<https://www.fs.usda.gov/fvs/index.shtml>) using the Shiny web application framework (Shiny; <http://shiny.rstudio.com/>) which is implemented using the R programming language (<http://www.r-project.org/>) for the server code and html plus JavaScript (<http://en.wikipedia.org/wiki/JavaScript>) for the client code. FVSOnline also relies on rFVS (see [rFVS](rFVS)) to interact with FVS.
 
-FVSOnline can be run on a local computer where the "server" is a local R session and the "client" is a browser.  This document describes how to set up the FVSOnline in this "Onlocal" configuration using the public source code stored stored on [GitHub](https://github.com/USDAForestService/ForestVegetationSimulator-Interface). These instructions do not describe how to install FVS itself (it is a separate collection of programs that actually runs the projections). You will need to get the shared libraries (.dlls on Windows) from the FMSC website or build them yourself following the instructions located at: https://github.com/USDAForestService/ForestVegetationSimulator/wiki/.
+FVSOnline can be run on a local computer where the "server" is a local R session and the "client" is a browser.  This document describes how to set up the FVSOnline in this "Onlocal" configuration using the public source code stored stored on [GitHub](https://github.com/USDAForestService/ForestVegetationSimulator-Interface). These instructions do not describe how to install FVS itself (it is a separate collection of programs that actually runs the projections). You will need to get the shared libraries (.dlls on Windows) from the [FVS website](https://www.fs.usda.gov/fvs/software/variantinstaller.php) or build them yourself following the instructions located at: https://github.com/USDAForestService/ForestVegetationSimulator/wiki/.
 
 FVSOnline is offered as an R package called fvsOL. Note that fvsOL requires a second package, rFVS, that contains the R functions that directly interact with the FVS shared libraries. The installation process of these two packages use the R package management tools and R and are detailed below.
 
@@ -32,7 +33,7 @@ FVSOnline runs in a true client/server configuration. If you are interested in s
 * Start R and run the following commands to get and install the supporting packages:
 
 ~~~
- neededPkgs = c("devtools", "shiny", "Cairo", "rhandsontable", "ggplot2", "parallel", "RSQLite", "plyr", "dplyr", "colourpicker", "rgl", "leaflet","zip", "openxlsx", "rgdal", "nlme")
+ neededPkgs = c("devtools", "shiny", "Cairo", "rhandsontable", "ggplot2", "parallel", "RSQLite", "plyr", "dplyr", "colourpicker", "rgl", "leaflet","zip", "openxlsx", "rgdal", "nlme", "shinyFiles")
 install.packages(neededPkgs)
 ~~~
 

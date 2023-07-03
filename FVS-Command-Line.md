@@ -1,3 +1,5 @@
+# Using FVS via the Command Line
+
 ## Introduction
 
 FVS can be run by entering the program name at the system command line and then answering prompts for the names of input and output file names. These names are often given even when not used by FVS. An alternative is to use a command line option to specify the keyword file name and letting FVS create additional files as needed.
@@ -40,6 +42,6 @@ Stop Point Code | Definition
 Specify that the program recover the state variables and continue processing from where it left off. This option may be used with `--stoppoint` but it is not allowed with `--keywordfile`.
 
 ## Example
-    
+
     FVSiec --keywordfile=test.key --stoppoint=1,2040,test.stop
     FVSiec --restart=test.stop

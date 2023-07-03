@@ -1,3 +1,5 @@
+# FVS API
+
 ## Introduction
 
 This document describes the FVS _Application Program Interface_ (API) that provides for running FVS as a _shared library_.
@@ -6,20 +8,20 @@ Note that the fact that FVS is written as a _procedural_ program rather than an 
 
 The design of this API is driven by known and perceived needs and as those change, the API will change. The design was further dictated by the systems used to call it. Currently, there are three systems which are known to be using the API and others may exist. The first is an interface to the [R System for Statistical Computing](http://www.r-project.org/). The second system is based on [VB.Net](VB-.NET-FVS) and developed by [ESSA](http://www.essa.com/) by Don Robinson and Sarah Beukema. The third is a system which supports calling FVS from [Python](PyFVS). As these efforts progress, it is highly likely that the API will be augmented.
 
-For more information about the interface to R, please visit the [FVS Interface Repository](https://github.com/USDAForestService/ForestVegetationSimulator-Interface). This is a collection of R functions used to run FVS on a wide variety of simulations. These functions also serve to demonstrate how to use the API that is described below. In the future, these R functions may become an R package; for now they documented in the [rFVS Wiki page](rFVS) as well as the [Interface Repository](https://github.com/USDAForestService/ForestVegetationSimulator-Interface). For a working example of the interface to [VB.Net](VB-.NET-FVS) using Visual Studio 2010, see the FVS-VB.Net directory within this repository. The [VB.Net](VB-.NET-FVS) Wiki page describes the implementation of the interface and an annotated version of the working example in the repository.
+For more information about the interface to R, please visit the [FVS Interface Repository](https://github.com/USDAForestService/ForestVegetationSimulator-Interface). This is a collection of R functions used to run FVS on a wide variety of simulations. These functions also serve to demonstrate how to use the API that is described below. In the future, these R functions may become an R package; for now they documented in the [rFVS Wiki page](rFVS) as well as the [Interface Repository](https://github.com/USDAForestService/ForestVegetationSimulator-Interface). For a working example of the interface to [VB.Net](VB-.NET-FVS) using Visual Studio 2010, see the FVS-VB.Net branch within this repository. The [VB.Net](VB-.NET-FVS) Wiki page describes the implementation of the interface and an annotated version of the working example in the repository.
 
 ## Basic Idea
 
 FVS can hold one stand in memory at a time. When a shared library is loaded, the state of its memory is not set to reliable initial values; no stand, no run options, and no trees are defined. Using the current API functions, there is only one way to define the initial conditions and that is to read a keyword file as would be done with FVS if it were run as a program rather than as a shared library. FVS keyword commands that cause FVS to read site and tree information are used to setup the simulation.
 
-Specifying the name of the keyword file is done by setting the `--keywordfile` argument as done the [FVS Command Line](FVS-Command-Line) (there is an [API call](FVS-API#Command_Line) to set this value without putting it on the command line). The FVS program is then run by calling a single API function which returns when the simulation is over, unless, of course, the program is requested to stop during the simulation. The request to stop is done by setting a stop point and stop year. The program returns when it reaches the designated stop point and then it picks up the calculations were it left off when it is called again. There are several ways to interact with the program between its "return" and when it is called again, each is supported with an API function. Note, this is the _basic idea_, details are provided below that cover more complicated scenarios.
+Specifying the name of the keyword file is done by setting the `--keywordfile` argument as done the [FVS Command Line](FVS-Command-Line) (there is an [API call](FVS-API#Command_Line) to set this value without putting it on the command line). The FVS program is then run by calling a single API function which returns when the simulation is over, unless, of course, the program is requested to stop during the simulation. The request to stop is done by setting a stop point and stop year. The program returns when it reaches the designated stop point and then it picks up the calculations where it left off when it is called again. There are several ways to interact with the program between its "return" and when it is called again, each is supported with an API function. Note, this is the _basic idea_, details are provided below that cover more complicated scenarios.
 
 ## API Reference
 
 What follows is the definition of subroutines designed to be called by the parent programs. On some operating systems, depending on how the FVS library is built, many routines within FVS, besides those listed below, could be called. It would be easy to destroy the simulation if FVS routines are called out of order. Users are encouraged to take a minimalist approach, yet by all means do take an approach!
 
 ## Command Line
-    
+
     subroutine fvsSetCmdLine(theCmdLine,lenCL,rtnCode)
 
 Set the command line arguments. When FVS is run as a program, this value is specified on the command line as arguments to the program start (see [FVS Command Line](FVS-Command-Line) for definitions of this string). Values specified using this function take precedence over those set on the actual command line. This function also opens files for input as indicted by the values found and it can result in the FVS [return code state](FVS-API#Return_Code_State) to be reset.
@@ -31,10 +33,10 @@ Argument     | Definition
 `rtnCode`    | current FVS return code (integer)
 
 ## FVS File Close
-    
+
     subroutine fvsCloseFile(filename,nch)
 
-Close the file if it is opened. This routine will normally not be needed. 
+Close the file if it is opened. This routine will normally not be needed.
 
 Argument     | Definition
 -------------|----------------------------------------
@@ -42,7 +44,7 @@ Argument     | Definition
 `nch`        | the length of the defined part of _filename_ (integer)
 
 ## Stop Points
-    
+
     subroutine fvsSetStoppointCodes (spptcd,spptyr)
     subroutine fvsGetStoppointCodes (spptcd,spptyr)
 
@@ -96,15 +98,15 @@ _rtnCode_ value   | Meaning
 `2`               | indicates that FVS has finished processing all the stands; new input can be specified.
 
 ## FVS
-    
+
     subroutine fvs(rtnCode)
 
-Run FVS up to the next stop point, or to the end of the simulation of a stand. FVS is started by reading the keyword file or by reading a restart file, depending on run options FVSCommandLine FVS Command Line. Note that fvs() always automatically returns at the end of each stand in a multi stand simulation done even when no stop request has been scheduled. For a multi stand simulation, simply call fvs() as often as necessary until the return code is not zero. 
+Run FVS up to the next stop point, or to the end of the simulation of a stand. FVS is started by reading the keyword file or by reading a restart file, depending on run options FVSCommandLine FVS Command Line. Note that fvs() always automatically returns at the end of each stand in a multi stand simulation done even when no stop request has been scheduled. For a multi stand simulation, simply call fvs() as often as necessary until the return code is not zero.
 
 The _rtnCode_ is as described for [Return Code State](FVS-API#Return_Code_State).
 
 ## FVS Dimensions
-    
+
     subroutine fvsDimSizes(ntrees,ncycles,maxtrees,maxspecies,
                            maxplots,maxcycles)
 
@@ -121,7 +123,7 @@ Argument     | Definition
 `maxcycles`  | returned maximum number of cycles the can be defined in FVS.
 
 ## FVS Summary Statistics
-    
+
     subroutine fvsSummary(summary,icycle,ncycle,maxrow,maxcol,rtnCode)
 
 Get a snap shot of the simulation of the current stand. (The return code reported here is independent of the general return code.)
@@ -135,7 +137,7 @@ Argument   | Definition
 `maxcol`   | returned length of summary (20 words).
 `rtnCode`  | returned status code for this call where 0=OK, 1=an error.
 
-The 20 returned summary values are as follows (Differences for eastern variants are described in parentheses. See [FVS documentation](http://www.fs.fed.us/fmsc/fvs/documents/index.shtml) for more details).
+The 20 returned summary values are as follows (Differences for eastern variants are described in parentheses. See [FVS documentation](https://www.fs.usda.gov/fvs/documents/index.shtml) for more details).
 
 _summary_ index | Name      | Definition
 ----------------|-----------|----------------------------------------
@@ -161,10 +163,10 @@ _summary_ index | Name      | Definition
 `20`            | `StkCls`  | Stocking class code
 
 ## FVS Species Attributes
-    
+
     subroutine fvsSpeciesAttr(name,nch,action,attr,rtnCode)
 
-Get or set attributes of the species in the simulation. (The return code reported here is independent of the general return code.) When `action` is "set", the length of the vector must be `maxspecies`, see [Dimensions](FVS-API#FVS). 
+Get or set attributes of the species in the simulation. (The return code reported here is independent of the general return code.) When `action` is "set", the length of the vector must be `maxspecies`, see [Dimensions](FVS-API#FVS).
 
 Argument   | Definition
 -----------|----------------------------------------
@@ -174,11 +176,11 @@ Argument   | Definition
 `attr`     | a vector of double precision (8-byte floats) of the attribute being processed.
 `rtnCode`  | return codes, as follows: 0=OK, 1=_name_ not found, 2=_ntrees_ is greater than the maximum allowed, 3=there were more or fewer trees than _ntrees_, 4=length of _name_ string was too large or small.
 
-Species attributes that can be returned or set. The units of measure or the period length to which some values apply can depend on when, during the sequence of calculations in FVS, these data are accessed. 
+Species attributes that can be returned or set. The units of measure or the period length to which some values apply can depend on when, during the sequence of calculations in FVS, these data are accessed.
 
 _name_ values | Definition
 --------------|----------------------------------------
-`spccf `      | CCF for each species, recomputed in FVS so setting will likely have no effect
+`spccf`      | CCF for each species, recomputed in FVS so setting will likely have no effect
 `spsdi`       | SDI maximums for each species
 `spsiteindx`  | Species site indices
 `bfmind`      | Min diameter related to BFVOLUME keyword
@@ -199,7 +201,7 @@ _name_ values | Definition
 `reghmult`      | Height growth multiplier for regeneration (internal FVS variable xrhmlt)
 
 ## FVS Tree Attributes
-    
+
     subroutine fvsTreeAttr(name,nch,action,ntrees,attr,rtnCode)
 
 Get or set attributes of the trees in the simulation. (The return code reported here is independent of the general return code.)
@@ -234,7 +236,7 @@ _name_ values | Definition
 `htg`       | Height growth (feet)
 `id`        | Internal tree identification number
 `mcuft`     | Merchantable cubic feet
-`mgmtcd `   | Tree value class or management code (1, 2, or 3)
+`mgmtcd`   | Tree value class or management code (1, 2, or 3)
 `mort`      | Trees per acre predicted to die.
 `plot`      | FVS internal numeric sub plot code
 `plotsize`  | Size of plot tree was sampled from
@@ -242,21 +244,21 @@ _name_ values | Definition
 `special`   | The value of FVS variable ISPECL used to hold the severity codes when damage code is 54
 `species`   | FVS internal numeric species code
 `tcuft`     | Total cubic feet
-`tpa `      | Trees per acre represented by the tree record.
+`tpa`      | Trees per acre represented by the tree record.
 
 Defect code | Definition
 ------------|-------------------------------------
 `11`        | input merchantable cubic volume defect percent
 `22`        | input board foot defect percent
 `33`        | applied merchantable cubic volume defect percent
-`44 `       | applied board foot defect percent
+`44`       | applied board foot defect percent
 
 ## FVS Stand Visualizaton (SVS)
-    
+
     subroutine fvsSVSDimSizes(nsvsobjs, ndeadobjs, ncwdobjs, mxsvsobjs, 
                               mxdeadobjs, mxcwdobjs)
 
-Get dimension information for the version of FVS being run. 
+Get dimension information for the version of FVS being run.
 
 Argument     | Definition
 -------------|---------------------------------------
@@ -266,21 +268,21 @@ Argument     | Definition
 `mxsvsobjs`  | returned maximum number of live tree objects SVS can hold.
 `mxdeadobjs` | returned maximum number of dead tree objects SVS can hold.
 `mxcwdobjs`  | returned maximum number of coarse wood objects SVS can hold.
-    
+
     subroutine fvsSVSObjData(name,nch,action,nobjs,attr,rtnCode)
 
-Get or set attributes of the SVS attributes in the simulation. (The return code reported here is independent of the general return code.) 
+Get or set attributes of the SVS attributes in the simulation. (The return code reported here is independent of the general return code.)
 
 Argument  | Definition
 ----------|--------------------------------
-`name`    | character string defining the tree attribute being being acted upon. 
+`name`    | character string defining the tree attribute being being acted upon.
 `nch`     | integer number defining the length of _name_.
 `action`  | action requested where, "get" signals that the current values defined in FVS should be returned as a vector in _attr_ and "set" signals that the current values in FVS should be changed to those specified in _attr_.
 `nobjs`   | the length of the _attr_
 `attr`    | a vector of double precision (8-byte floats) of the attribute being processed.
 `rtnCode` | return codes, as follows: 0=OK, 1=_name_ not found, 2=_nobjs_ is greater than the maximum allowed, and 3=there were more or fewer objects than _nobjs_.
 
-The attributes have different lengths as defined by fvsSVSDimSizes or fvsDimSizes 
+The attributes have different lengths as defined by fvsSVSDimSizes or fvsDimSizes
 
 _name_ value | _nobjs_ value   | Definition
 -------------|-----------------|---------------------
@@ -304,7 +306,7 @@ _name_ value | _nobjs_ value   | Definition
 `cwddir`     | `ncwdobjs`      | Direction chunk lying.
 `cwdwt`      | `ncwdobjs`      | Weight (pounds).
 
-Object type codes: 
+Object type codes:
 
 _objtype_ value | Definition
 ----------------|-----------
@@ -315,15 +317,15 @@ _objtype_ value | Definition
 `4`             | CWD object (exclusive of fallen snags)
 `5`             | A snag record that is flagged for removal
 
-Snag status codes: 
+Snag status codes:
 
 _snagstat_ value | Definition
 -----------------|-----------
-`0`              | open slot (no snag) 
+`0`              | open slot (no snag)
 `1`              | green, hard snag
-`2`              | red, hard snag 
-`3`              | grey, hard snag 
-`4`              | grey, soft snag 
+`2`              | red, hard snag
+`3`              | grey, hard snag
+`4`              | grey, soft snag
 `5`              | black, recently burned, still has crown
 `6`              | black, older burned, no crown
 `90`             | WWPB mortality, one or less years old (red)
@@ -331,21 +333,21 @@ _snagstat_ value | Definition
 `92`             | WWPB mortality, 3-4 years old (grey)
 
 ## Fire and Fuels Extension Attributes
-    
+
     subroutine fvsFFEAttrs(name,nch,action,nSpecies,attr,rtnCode)
 
-Get or set FFE species attributes in the simulation. (The return code reported here is independent of the general return code.) 
+Get or set FFE species attributes in the simulation. (The return code reported here is independent of the general return code.)
 
 Argument   | Definition
 -----------|-----------
-`name`     | character string defining the species attribute being being acted upon. 
+`name`     | character string defining the species attribute being being acted upon.
 `nch`      | integer number defining the length of _name_.
 `action`   | action requested where, "get" signals that the current values defined in FVS should be returned as a vector in _attr_ and "set" signals that the current values in FVS should be changed to those specified in _attr_.
 `nSpecies` | the length of the _attr_
 `attr`     | a vector of double precision (8-byte floats) of the attribute being processed.
 `rtnCode`  | return codes, as follows: 0=OK, 1=_name_ not found, 2=_nSpecies_ is greater than the maximum allowed, 3=there were more or fewer trees than _nSpecies_, and 4=length of _name_ string was too large or small.
 
-The following attributes can be accessed: 
+The following attributes can be accessed:
 
 _name_ value | _nSpecies_ value | Definition
 -------------|------------------|-----------
@@ -357,10 +359,10 @@ _name_ value | _nSpecies_ value | Definition
 `fallyrs5`   | `maxsp` | Number of years before all 6-12 inch crown material will fall from a recently killed tree.
 
 ## FVS Event Monitor Variables
-    
+
     subroutine fvsEvmonAttr(name,nch,action,attr,rtnCode)
 
-Get or set FVS Event Monitor variables. There are too many variables to list here, see [FVS documentation](http://www.fs.fed.us/fmsc/fvs/documents/index.shtml) for more details. (The return code reported here is independent of the general return code.) 
+Get or set FVS Event Monitor variables. There are too many variables to list here, see [FVS documentation](https://www.fs.usda.gov/fvs/documents/index.shtml) for more details. (The return code reported here is independent of the general return code.)
 
 Argument  | Definition
 ----------|------------
@@ -371,11 +373,11 @@ Argument  | Definition
 `rtnCode` | return codes, as follows: 0=OK, 1=_name_ not found.
 
 ## Add Trees
-    
+
     subroutine fvsAddTrees(in_dbh,in_species,in_ht,in_cratio,
                            in_plot,in_tpa,ntrees,rtnCode)
 
-Add more trees to a current simulation. All values are double precision vectors of length _ntrees_ except as noted below. (The return code reported here is independent of the general return code.) 
+Add more trees to a current simulation. All values are double precision vectors of length _ntrees_ except as noted below. (The return code reported here is independent of the general return code.)
 
 Argument     | Definition
 -------------|-----------
@@ -389,11 +391,11 @@ Argument     | Definition
 `rtnCode`    | return code, where 0=OK, 1=there was not enough room to store the new trees.
 
 ## Species Codes
-    
+
     subroutine fvsSpeciesCode(fvs_code,fia_code,plant_code,
                               indx,nchfvs,nchfia,nchplant,rtnCode)
 
-Get the FVS species codes. (The return code reported here is independent of the general return code.) 
+Get the FVS species codes. (The return code reported here is independent of the general return code.)
 
 Argument     | Definition
 -------------|-----------
@@ -407,12 +409,12 @@ Argument     | Definition
 `rtnCode`    | return code, where 0=OK, 1=_indx_ is out of range.
 
 ## Define Harvest
-    
+
     subroutine fvsCutTrees(pToCut,nt,rtnCode)
 
-_TODO:_ Not yet implemented 
+_TODO:_ Not yet implemented
 
-Specify the proportion of each existing tree record FVS should cut. (The return code reported here is independent of the general return code.) 
+Specify the proportion of each existing tree record FVS should cut. (The return code reported here is independent of the general return code.)
 
 Argument  | Definition
 ----------|-----------
@@ -421,10 +423,10 @@ Argument  | Definition
 `rtnCode` | return code, where 0=OK, 1=_ntrees_ is not equal to the number of trees in the model.
 
 ## Stand Identification
-    
+
     subroutine fvsStandID(sID,sCN,mID,ncsID,ncCN,ncmID)
 
-Get the stand identification codes. 
+Get the stand identification codes.
 
 Argument | Definition
 ---------|-----------
@@ -432,14 +434,14 @@ Argument | Definition
 `sCN`    | returned character string holding the database control identification (40 characters maximum).
 `mID`    | returned character string holding the management identification code (4 characters maximum).
 `ncsID`  | length of defined part of _sID_ (integer)
-`ncCN`   | length of the defined part of _sCN_ (integer) 
+`ncCN`   | length of the defined part of _sCN_ (integer)
 `ncmID`  | length of defined part of _mID_ (integer)
 
 ## Current Keyword File Name
-    
+
     subroutine fvsGetKeywordFileName(name,mxch,nch)
 
-Get the string that holds the current file name (not NULL terminated). 
+Get the string that holds the current file name (not NULL terminated).
 
 Argument | Definition
 ---------|-----------
@@ -448,20 +450,20 @@ Argument | Definition
 `nch`    | returned length of defined part of _name_ (integer)
 
 ## Return Error Code
-    
+
     subroutine fvsGetICCode(rtnCode)
 
-Fetch the integer code returned when FVS exits. A value of 0 means that no serious errors occurred. Non-zero values indicate different error states that sometimes make it impossible to continue (error codes: 10=input data; 20=keyword or expression; 30=extension or group activities; 40=scratch file). The maximum error code value is returned, with more specific clues are written to the main output file beginning with "FVS_nn_ WARNING", where _nn_ =(01,...,36) 
+Fetch the integer code returned when FVS exits. A value of 0 means that no serious errors occurred. Non-zero values indicate different error states that sometimes make it impossible to continue (error codes: 10=input data; 20=keyword or expression; 30=extension or group activities; 40=scratch file). The maximum error code value is returned, with more specific clues are written to the main output file beginning with "FVS_nn_ WARNING", where _nn_ =(01,...,36).
 
 Argument  | Definition
 ----------|-----------
 `rtnCode` | value of FVS return code (integer)
 
 ## Return Unit Conversion
-    
+
     subroutine fvsUnitConversion(name,nch,rtnCode)
 
-Fetch a unit conversion multiplier. 
+Fetch a unit conversion multiplier.
 
 Argument  | Definition
 ----------|-----------
@@ -469,7 +471,7 @@ Argument  | Definition
 `nch`     | integer number defining the length of _name_.
 `rtnCode` | return codes, as follows: 0=OK, 1=_name_ not found.
 
-The value of _name_ is case sensitive (must be coded exactly as show here) and can be one of the following: 
+The value of _name_ is case sensitive (must be coded exactly as show here) and can be one of the following:
 
 _name_ value     | Definition
 -----------------|-----------
@@ -489,25 +491,25 @@ _name_ value     | Definition
 `FTtoCM`         | feet to cm
 `INtoM`          | inches to m
 `FTtoM`          | feet to m
-`MItoKM `        | miles to km
+`MItoKM`        | miles to km
 `FT2toM2`        | square feet to square m
 `ACRtoHA`        | acres to hectares
 `FT3toM3`        | cubic feet to cubic m
 `LBtoKG`         | pounds (lbs) to kg
 `TItoTM`         | Tons Imperial (2,000 lbs) to Tonnes metric (1,000 kg)
 `FtoC1`          | Slope in the Fahrenheit to Celsius conversion
-`FtoC2`          | Intercept in the Fahrenheit to Celsius conversion 
+`FtoC2`          | Intercept in the Fahrenheit to Celsius conversion
 `BTUtoKJ`        | BTU to kilojoules
 `M2pHAtoFT2pACR` | square m per hectare to square feet per acre
 `M3pHAtoFT3pACR` | cubic m per hectare
 `FT2pACRtoM2pHA` | square feet per acre to square m per hectare
-`FT3pACRtoM3pHA` | cubic feet per acre to cubic m per hectare 
+`FT3pACRtoM3pHA` | cubic feet per acre to cubic m per hectare
 
 ## Summary of TODO
 
 Here is a list of TODO items:
 
   1. Finish the fvsCutTrees function (the implementation in subroutine cuts needs to be done).
-  2. Set up the FVS function so that one can restart from the previous stand (assuming that the stand is stored in a stoppoint file. This would allow for making several projections from a stoppoint year into the future (upto a stoppoint year) for the same stand. This feature would be useful for treatment optimizations. There are two functions in the _API_ that are designed to support the functionality, but they have not yet been tested.
+  2. Set up the FVS function so that one can restart from the previous stand (assuming that the stand is stored in a stoppoint file). This would allow for making several projections from a stoppoint year into the future (upto a stoppoint year) for the same stand. This feature would be useful for treatment optimizations. There are two functions in the _API_ that are designed to support the functionality, but they have not yet been tested.
   3. Add a --treeDataFile option to the command line.
   

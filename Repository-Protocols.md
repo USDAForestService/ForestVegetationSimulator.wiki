@@ -1,10 +1,12 @@
+# FVS Repository Protocols
+
 ## INTRODUCTION
 
 The Forest Vegetation Simulator (FVS) source code is comprised of thousands of source files in dozens of directories. This document outlines the protocols for use of the open-fvs repository, which houses all of those files and directories. All users are expected to follow these protocols.
 
 Please note that all FVS code is in the public domain, which means it is available to everyone. The open-fvs repository was set up so that anyone who visits can view and download code from anywhere within the repository.
 
-If you are new to GitHub, [GitHub Docs](https://docs.github.com/en) has several articles and tutorials for getting started.  For working internally and externally as a collaborator, please pay special attention to the sections on:
+If you are new to GitHub, [GitHub Docs](https://docs.github.com/en) has several articles and tutorials for getting started.  For working externally as a collaborator, please pay special attention to the sections on:
 
 * [Forking a Repository](https://docs.github.com/en/get-started/quickstart/fork-a-repo)
 * [Syncing a fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork)
@@ -24,7 +26,7 @@ Anyone can access and download source code from any part of the repository. Howe
 
 The term **Custodian** is used throughout this document to refer to a developer who oversees a particular part of the repository. There may be more than one Custodian for a particular part of the repository. A Custodian is designated with at least **write** permissions. A Custodian for an area doesn’t have any more permissions in that area than any other developer.
 
-Users without repository permissions can still contribute to the open-fvs project by creating a fork of this repository in their personal GitHub space.  Users would then add this repository as an upstream remote to keep their local repository updated with the official code base.  Edits made to users local forks can be included in the official repository by making 'Pull Requests' to the `open-dev` branch.  These pull requests will be reviewed by the open-fvs team, and a decision made on it inclusion in the official repository.  More information regarding this process can be obtained by reviewing the [GitHub Quickstart Guide](https://docs.github.com/en/get-started/quickstart), particularly the sections on [forking a repository](https://docs.github.com/en/get-started/quickstart/fork-a-repo), and [Contributing to projects](https://docs.github.com/en/get-started/quickstart/contributing-to-projects).
+Users without repository permissions can still contribute to the open-fvs project by creating a fork of this repository in their personal GitHub space.  Users would then add this repository as an upstream remote to keep their local repository updated with the official code base.  Edits made to users local forks can be included in the official repository by making 'Pull Requests' to the `development` branch.  These pull requests will be reviewed by the open-fvs team, and a decision made on it inclusion in the official repository.  More information regarding this process can be obtained by reviewing the [GitHub Quickstart Guide](https://docs.github.com/en/get-started/quickstart), particularly the sections on [forking a repository](https://docs.github.com/en/get-started/quickstart/fork-a-repo), and [Contributing to projects](https://docs.github.com/en/get-started/quickstart/contributing-to-projects).
 
 ### Multiple-Use Source Code Files
 
@@ -44,110 +46,45 @@ The FVS source code is written in ANSI standard Fortran and C. This means FVS ex
 
 This does not, however, mean that there can be no interaction with other languages. Code has been written, and will likely continue to be written, to allow FVS to interface with products written in other languages. This code is typically **not** incorporated into the production FVS code base, but it may reside in the repository in an area designated for it by an Administrator. The custodian of this type of code remains responsible for keeping it compatible with the current FVS code.
 
-## DIRECTORY STRUCTURE
+### Branching Strategy
 
-The open-fvs repository is set up as the primary source code repository for FVS. It is meant to allow for collaborative application development. Repository terminology is (appropriately) based on a tree. The repository itself is the tree, and it has a trunk and branches.
+The branching strategy utilized by the FVS team will closely follow the CIO Standard Branching Strategy with a few minor modifications.  
+![Basic description of CIO branch philosophy and branch protection strategy](CIO_Branch1.png)  
+![Branching structure depiction for incorporating a feature through release](CIO_Branch2.png)  
 
-You need to be careful to work only in your designated part of the repository. Each developer or group of developers is typically given a specific repository directory, known as a branch, to store the source code they modify or develop. A Developer or group of Developers for whom the branch was created becomes the Custodian of that branch. You should typically work **only** within branches created specifically for you.  New branches are typically created to work on a new feature or issue and should be named in a manner that easily identifies the central purpose of that particular branch.
+For a review of Git Branching, please see the documentation at https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging .  
 
-Teams member will then merge their branches into `ESSAdev`, or `FMSCdev`.  These branches will then be merged into the 'open-dev' branch.  Once the `open-dev` branch is stable, updates will then be merged into the `staging` branch.  Once the `staging` branch is ready for the next release, it will be merged into `main` and finally into `FMSCrelease`.  Therefore, the `main` and `FMSCrelease` branches should only ever contain viable, tested code meant for release.  
+All development shall occur in feature, or ‘working’ branches created specifically for the feature, issue, enhancement, or fix that is the propose of the code change.  These temporary branches will be deleted, at least on a quarterly basis once the code changes have been reviewed and either merged with the primary development branch or discarded.  No direct code committals shall occur to the primary developmental, staging, main, or release branches.  Branch protection rules will be set up to enforce this practice.  
+A listing of remote and local branches can be viewed through a call to `git branch -a`.  Users can checkout a remote branch to their local repository by calling `git checkout <BranchName>`.  To create a new feature branch based on a previously checked out or local branch, issue the command `git checkout -b <New-Branch> <SourceBranch>`. This creates and moves the branch pointer to a new branch that is sourced from `<SourceBranch>`.  All work will be done in the new feature branch.  
 
-The overall structure of the open-fvs repository is described below. Different levels within the repository structure are discussed in separate sections.
+It is extremely important to ensure updates made by other users, that have been merged into the primary repository `development` branch have been incorporated into your local `feature` branch and tested, issue the command `git pull origin <ReferenceBranch>`.  This should be done regularly during the development process and is enforced by branch protection rules prior to submitting a pull request.  Code commits and repository push updates should be done by `git push –set-upstream <RemoteName> <New-Branch>` the first time the new branch is added to the remote repository.  
 
-### Tree-Level Branching, Tags, Releases, and Packages
+### Code Committal and Assurance of ‘Clean Code’
 
-The tree level is the top level in the repository. There are several different branches at this level.
+Code will only be committed directly to feature level working branches.  Once the feature is ready to be merged into the primary development branch, a pull request must be created from the feature branch, requesting review from another member of the FVS staff, prior to merging the feature into the primary `development` branch for the repository.  
+![Setting up a Pull Request to Development Branch](SetupPR.png)
 
-**main** - The `main` branch contains the main set of source code from which all subordinate sets of code originated. It contains the most recent stable source code, makefiles, tests, and test outputs. There may be source code contained in `main` that is not yet available in the executables distributed through the FVS website (<http://www.fs.usda.gov/fvs>). Administrators are typically the **only** ones who commit code to `main`, and only after it has passed a series of tests. You should **not** commit code directly to `main` unless an Administrator has given you prior explicit approval to do so.
+Reviewers should add a note to the pull request that the code changes have been reviewed and are ***free of any ‘secrets’, passwords, API keys, usernames, or other potentially confidential or personal identifiable information***. This is a somewhat of a departure from how committals have been done in the past, as staff were permitted to merge branches of their respective repositories without secondary review, and it will result in more work for staff, but this practice will ensure that in the absence of automated tools to preform code scanning, FVS maintains a documentable process of ensuring ‘cleaned code’ and clean commit history is eventually carried over to publicly available open-source code.
+
+### Repository Cleanup After Feature Branch Merge
+
+Once a feature branch has been merged into the primary development branch and no longer needed, it should be deleted from the local repository as well as from the remote repository.  To delete a branch from the local repository, issue the command `git branch -d <Feature_Branch_Name>`.  FVS repository admin will delete the merged branch from the remote repository.  However, users may notice the removed branch will still show up in the list or available remote branches when calling `git branch -a`.  To update the listing of branches on the remote repository, call `git remote update origin --prune`.
+
+### Branching, Tags, Releases, and Packages
+
+**feature-branch** - Developer created branches derived from, and kept in sync with, the `development` branch.  These branches are intended for individual or quarterly feature updates and improvements.  Once ready and tested, pull requests should be made against the `development` branch for the new feature(s) to be included within.
+
+**development** - Ongoing quarterly updates sourced from and a compilation of user `feature-branch`es.  Should be consider the most up to date code, but not necessarily free from errors.
+
+**staging** - Periodically, the `development` branch will be pushed into the `staging` branch.  This branch represent up to date code that has been tested and verified, but may not contain all features and updates that are intended to be included in the next release.
+
+**main** - The `main` branch contains the main set of source code that should included all features and is of release quality. It contains the most recent stable source code, makefiles, tests, and test outputs. There may be source code contained in `main` that is not yet available in the executables distributed through the FVS website (<http://www.fs.usda.gov/fvs>). Administrators are typically the **only** ones who commit code to `main`, and only after it has passed a series of tests. You should **not** commit code directly to `main` unless an Administrator has given you prior explicit approval to do so.
 
 **FMSCrelease** - The `FMSCrelease` branch contains the source code from which the executables are created.  It is updated from the `main` branch on a quarterly basis and should be the source for `Release Tags`.  
 
-**branches** -  `branches` are subdirectories created for a particular developer to store edited source code. The developer for whom a branch was created will be referred to as its custodian. Each branch was originally created as an copy of `main`. You should commit code only to branches for which you are the custodian, or branches for which you have been given the explicit permission of their custodian to commit code. You should **not** commit code to other branches, other directories, or to `main`. Custodians are responsible for all maintenance of their branches, including keeping them updated with edits made to `main`.
-
-The workflow for branches for team developers will be as follows:
-`feature-issue-name` ==> `ESSAdev` or `FMSCdev`
-
-External collaborators should make pull requests of from their fork of the official repository to the `open-dev` branch.
-
-The **Administrators** or assigned custodian will then merge these updates into `open-dev`.  The `open-dev` branch will frequently be merged into `staging` once testing how show the source code in `open-dev` is suitable.
-
-External contributors and collaborators should only make pull requests for their work to be merged into the `open-dev` branch unless other agreements have been made.
-
 **tags** - The `tags` directory contains several copies of `FMSCrelease` as well as other branches as they existed on a particular date or point in development. The `tag` name reflects the date or version number when the tag was created. For example, the `tags` directory named 2012-04-22 is a copy of `main` as it existed on April 22, 2012. The `tags` are created **only** by an **Administrator**, and once created they should **not** be edited in any way.
 
-**Other** - There may be other branches at the tree level in the repository. These were created for special auxiliary projects, and may not be derived from `main`. You should **not** modify any auxiliary directory unless you are its custodian or you have been granted explicit permission from the custodian to do so. If you need to modify the files in one of the auxiliary directories for which you are not the custodian, contact an Administrator to be put in contact with the directory custodian.
-
-### First-Level Subdirectories
-
-Within the tree-level branches are a number of subdirectories, which, in turn, contain files and/or additional subdirectories. The subdirectories immediately within the tree-level branches will be referred to as first-level subdirectories. The subdirectories within the first-level subdirectories will be referred to as second-level, and so on.
-
-As stated earlier, the `main` branch contains the official set of code, and the `branches` were originally created as copies of `main`, so the subdirectory structure in each branch was originally identical to that in `main`. The subdirectory structure described below is for `main`, but it should be fairly universal for branches and tags.
-
-There are many first-level subdirectories. Most were set up to contain source code for a particular part of the FVS model. In this way, related code files are located in the same subdirectory. The subdirectory name is an abbreviated indicator of the part of the model to which its code pertains. For example, the subdirectory named `dbs` contains source code for the database model. It’s not always practical to keep related source code files in the same subdirectory, but you should make every attempt to maintain this type of logical order when modifying code in your branch.
-
-Several of the first-level subdirectories are discussed below. Some have been grouped for discussion purposes.
-
-**common** - The first-level subdirectory `common` contains declarations of variables and arrays used throughout the FVS code as globals. All files in `common` have filenames in all caps, and filename extensions of .F77. This is in contrast to the Fortran source code files in other subdirectories, which have filenames in all lowercase and extensions of .f. The files in the first-level `common` subdirectory are universal in that they can be included in the build for any geographic variant executable. There are other `common` subdirectories within some of the other first-level subdirectories. Those contain declarations of global variables and arrays used in particular variants or model components. Source code files in `common` subdirectories should be reserved **only** for global declarations.
-
-**base** - The `base` subdirectory contains source code used to build the base model of FVS. The files in `base` are universal in that there is nothing in their source code that limits their use to a subset of geographic variants. The files could potentially be used to build any variant. If you modify source code in `base` you should make every attempt to keep it applicable to all variants. If you have to modify a source code file so that it is specific only to a subset of variants, you should move that source code file out of `base` and into the appropriate variant-specific directory. You should also move the original, unedited file to an appropriate variant-specific directory. Contact an Administrator if you are unsure of the appropriate locations for files. You will need to edit the affected source list files to reflect the new file locations.
-
-**Variant-specific subdirectories** - Many of the subdirectories have names with the two-letter designation for a geographic variant of FVS. For example, the subdirectory named `ie` refers to the Inland Empire variant of FVS. Source code contained in the variant-specific subdirectories is used only to build that specific variant or a group of related variants. For information on the FVS variants and their two-letter designations, refer to the FVS website (<https://www.fs.usda.gov/fvs/whatis>).
-
-**Extension subdirectories** - A number of the subdirectories contain source code for an FVS extension. Extensions are model segments that are typically optional to include in an executable. For example, many of the variants can be built with extensions that simulate the effects of insects or disease. The Essential FVS document, available from the FVS website (<https://www.fs.usda.gov/fvs/documents/guides.shtml>), describes the various extensions. For information about the various insect and disease extensions and the variants to which they apply, refer to the Forest Health Protection website (<https://www.fs.usda.gov/foresthealth/applied-sciences/fvs-models>).
-
-There are a few special subdirectories that do not contain source code, and they are described below.
-
-**bin** - The `bin` subdirectory does not contain source code. It contains files used to build executables. The procedure used to build executables is described in the Build Process wiki documents. Developers may need to modify the FVSxx_sourceList.txt files in their branch (where xx is the variant designation), but the files in `main` should **not** be updated. When builds are completed, your local `bin` directory may contain additional subdirectories and files related to the builds, including the executable files. These subdirectories and the files they contain should not be uploaded to the open-fvs repository.
-
-**changeNotes** - The changeNotes subdirectory does not contain source code. It contains text files describing changes made to the source code. These files may be valuable to developers when trying to determine when particular features were changed in the code. You should **not** modify the changeNotes subdirectory in `main` unless an Administrator has given you explicit permission to do so.
-
-**tests** - The `tests` subdirectory does not contain source code. It contains subdirectories and files needed to run tests on executables built with modified code. The required testing process is described in the [Testing](Testing) wiki document.
-
-## PROTOCOLS FOR DOWNLOADING AND UPLOADING FILES
-
-Git client software should always be used when downloading or uploading repository files. Git software has a versioning system, so it knows when files have been modified. Using Git software allows for reverting to previous versions of files if something goes wrong. Refer to the [Downloading Source Code](Downloading-Source-Code) wiki document for instructions for downloading and uploading files.
-
-You will most likely download a local copy of just a part of the repository. For example, you may want a local copy of `main` or your branch. This is accomplished through the Git client software using the `checkout` feature (or equivalent). If you will be working in a branch, you can check out just that branch, creating a local copy of it on your computer. For example if `main` is your current working branch and you wish to create a new branch to work in you would issue the following command.  
-
-     git checkout -b NEW-BRANCH-NAME
-
-To checkout a existing branch you would use the same command, without the `-b flag`.
-
-     git checkout EXISTING-BRANCH-NAME
-
-There is usually no need to check out the every branch withing a repository, which contains tens of thousands of files.
-
-Once you have the local copy of part of the repository, you can automatically download only the files newer than the ones you already have. This is accomplished through the Git client software using the `fetch` and `merge` feature (or equivalent). This will update your local files with any newer files contained in the repository. Protocols related to the update process are provided in the next section of this document.
-
-Uploading files from your local copy to the repository is accomplished through the Git client software using the Commit feature (or equivalent). This will update your local repository with any newer files contained in your local working tree copy. You should always include a “commit note” whenever you commit source code files. Commit notes describe what has been edited, and they make it easier to track down the source of problems encountered later. Once all commits to your local repository have been made, you will need to push the changes up to GitHub.  Protocols related to the commit process are provided in the next section of this document.
-
-## PROTOCOLS FOR WORKING IN A BRANCH
-
-Unless you have been given explicit permission from an Administrator, you should **never** commit code changes directly to `main`. You should only commit to your own branch or to a branch for which you have explicit permission from the custodian to commit code.
-
-If you are a custodian for a branch or if you have explicit permission from a custodian, you are free to modify the files in that branch and commit your edited source code to it. If you don’t have this type of access to a branch, work with an Administrator to obtain access or to create a branch for your project.
-
-All code committed to the repository should be free from known errors and should be capable of building the related executables on at least one operating system prior to being committed. In other words, we don’t want code in the repository that results in known errors or fails to compile or build correctly functioning executables. This protocol allows developers to assume that any failure in the compile or build process or any error in execution was introduced with new edits and did not already exist prior to those edits.
-
-If you are working with other developers on a project, you should all use a common branch to reduce the risk of conflicts that can arise when attempting to merge source code developed separately.
-
-The custodian of a branch should routinely merge `main` into a local copy of the branch to obtain any edits that have been committed to `main`, and then commit the newly updated local copy of the branch to the repository so the branch on the repository contains the updated code as well. This will help to ensure that all updates obtained from that branch are up to date with the latest `main` code.
-
-Before you begin a project that will edit or use source code, it is best to update your local copy of the repository to obtain an exact copy of your branch as it exists in the repository. The easiest way to ensure that your code exactly matches the repository is to simply checkout a new copy of the branch. If you had been working on a prior project with the branch code, it may contain unversioned files that you wish to retain for your project records. In this case, you may prefer to change the name your working copy folder and save it with its associated project. There are also temporary/intermediary folders and files used during the executable build process that contain copies of source files and object files that are unnecessary to retain. These are the `…_buildDir` folders in the bin folder and can be deleted directly or by using the makefile in bin. To use the makefile to clean the repository, while at the command prompt in the bin folder enter command:
-
-     make clean
-
- Temporary folder and object files will be removed and any other extraneous files will remain. For additional information regarding makefile use, please refer to one of the Build Process wiki documents. If you wish to just start fresh and continue to use your existing working copy folder, just delete all of the files in your local copy of the branch and then use Git client software to perform an update, which will copy all repository files to your local copy.
-
-If more than one person is working in a branch, all of you should frequently update your local copy of that branch. This will ensure that everyone is incorporating edits others have made. Git client software should be used for this operation because it will ensure that you have the newest versions of all source code files, and will allow you to access previous versions if needed. When updating your local copy of the branch, if your local copy of a file is an edited version of that same file in the repository, the local copy will be retained. If someone committed an edited version of a file that you have not edited, the edited version will be downloaded. If you have edited a file and someone has committed an edited version of the same file, merging of code is attempted automatically, but you will encounter conflicts if multiple users changed common lines of code. You may need to examine both versions to determine how to resolve the conflict and commit the resolved version to the repository.
-
-You are encouraged to commit code modifications frequently, particularly if others are working in the same branch, but you should **always update** your local copy of the branch **before** committing anything. This will ensure that you are incorporating any edits that others have committed recently. When you have completed edits to source code files and have verified that the code will compile and build correctly functioning executables, use your Git client to update your code.  If any files are downloaded you will need to re-compile, re-build, and re-assess to assure everything still functions correctly. If things don’t build or don’t function correctly, you will need to correct any issues. When you have ensured that correctly functioning executables are built, then do another update to make sure there have been no commits since you have been testing. If none of your local files are updated, then immediately commit and push your edits to the repository. Following this procedure will minimize the possibility of conflicts during the commit process. A brief description of the changes and/or purpose of modification should always be included as a part of the commit process.
-
-If all users of a branch perform frequent updates and commits, any potential conflicts should be easier to resolve.  Your edited code will also be updated in other people’s local copies more frequently, so as long as all branch users update their code regularly you will all be working with the most recent verified code.
-
-Please note that all FVS code is in the public domain, which means it is available to everyone. Anyone who visits the open-fvs repository can view and download code from anywhere within the repository. This means that everyone has access to all of the code that you commit to your branch. It is very possible that someone will take your source code and modify it for their own purposes. There is no way to protect your files from others, and there are no plans to ever offer such a feature. **If you don’t want your code downloaded or viewed by others, don’t put it in this repository**.
-
-Please note that there is no guarantee of any kind that files in the open-fvs repository are safe from deletion, corruption, unauthorized editing, malware, or any other sort of harmful content. You are strongly encouraged to keep local copies of all files you commit to the repository. Attempts are made to ensure that the files stored in the open-fvs repository are correct, complete, and up to date, but there is no guarantee of any level of correctness, completeness, or relevance of the files in the repository or of any product built or derived from these files. In other words, use files from the open-fvs repository at your own risk.
+**Other** - There may be other branches in the repository. These were created for special auxiliary projects, and may not be derived from `main`. You should **not** modify any auxiliary directory unless you are its custodian or you have been granted explicit permission from the custodian to do so. If you need to modify the files in one of the auxiliary directories for which you are not the custodian, contact an Administrator to be put in contact with the directory custodian.
 
 ## PROTOCOLS FOR MERGING YOUR BRANCH INTO TRUNK
 

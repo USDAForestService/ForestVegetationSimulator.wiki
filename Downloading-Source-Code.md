@@ -1,3 +1,5 @@
+# Obtaining the Source Code
+
 ## Introduction
 
 The Forest Vegetation Simulator (FVS) code is comprised of thousands of source files housed in dozens of directories. Trying to understand the code can be intimidating and confusing, but obtaining the code and building the executables is relatively simple if you follow the instructions in the appropriate wiki pages. This wiki focuses on obtaining the code.
@@ -35,27 +37,25 @@ When cloning via the command line or terminal, you will first want to navigate t
 #### Path Example
 
 A repository clone preformed when the following is the active location in the command line or terminal:
-```
-C:/code-repositories
-```
+
+    C:/code-repositories
+
 Would generate the following path for the cloned repository:
-```
-C:/code-repositories/ForestVegetationSimulator
-```
+
+    C:/code-repositories/ForestVegetationSimulator
+
 However a clone preformed in a path named:
-```
-C:/ForestVegetationSimulator
-```
+
+    C:/ForestVegetationSimulator
+
 Would generate the following path for the cloned repository:
-```
-C:/ForestVegetationSimulator/ForestVegetationSimulator
-```
+
+    C:/ForestVegetationSimulator/ForestVegetationSimulator
 
 If cloning your fork of the ForestVegetationSimulator via HTTPS, the command line or terminal command would be:
 
-```
-git clone https://github.com/YOUR-USERNAME/ForestVegetationSimulator.git
-```
+    git clone https://github.com/YOUR-USERNAME/ForestVegetationSimulator.git
+
 Where ```YOUR-USERNAME``` is replaced with your actual GitHub user name.
 
 ### Checkout Using a GUI-Based Client
@@ -70,4 +70,4 @@ Once you have added the official repository as an upstream remote to your local 
 
 ## Contributing Modified Code
 
-Only designated collaborators and teams will be able to commit code changes directly to the official repository. The general user will need to crate 'Pull Requests' from their personal fork in order for their code to be considered for inclusion into the official repository.  These 'Pull Requests' should only be made to the 'open-dev' branch of the repository.  All other Pull requests will be dismissed.  Rules and procedures for commits are covered in the [Repository Protocols](Repository-Protocols) wiki page. **All contributors are expected to read that document and follow the rules it contains**.
+Only designated collaborators and teams will be able to commit code changes directly to the official repository. The general user will need to crate 'Pull Requests' from their personal fork in order for their code to be considered for inclusion into the official repository.  These 'Pull Requests' should only be made to the 'development' branch of the repository.   Rules and procedures for commits are covered in the [Repository Protocols](Repository-Protocols) wiki page. **All contributors are expected to read that document and follow the rules it contains**.

@@ -1,3 +1,5 @@
+# License
+
 Materials produced by employees of the United States Federal Government as part
 of their official duties  are not entitled to domestic copyright protection
 under United States law and are therefore in the U.S. public domain. The Forest

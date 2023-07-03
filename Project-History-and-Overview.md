@@ -1,3 +1,5 @@
+# History and Overview
+
 ## Abstract
 
 The Forest Vegetation Simulator (FVS) and its associated Fire and Fuels Extension (FFE) have been used to provide information required by larger software systems. Interacting with FVS in an automated fashion has been difficult, and simulations with very large numbers of stands, such as those necessary for landscape analyses for fire planning, could take a significant amount of time to process. This project was designed to: (A) develop requirements that consider Service Oriented Architecture and how that may apply to FVS, and how FVS will be used interactively; (B) profile the FVS code to evaluate what takes the most processing time and identify possible areas for program optimization; (C) while optimizing and reducing the size of code, migrate FVS to a modern development framework; (D) identify platforms and systems that meet needs of stakeholders, such as creating dynamic link libraries (DLL); and (E) specify and define the use of new technologies in the next phase of software development.
@@ -70,7 +72,7 @@ API functions have been developed for a wide variety of uses. For example, stopp
 
 ### Dynamic linking
 
-DLLs (Dynamic Link Libraries) are Windows files that provide compiled code that can be used by multiple programs. DLLs serve a similar role to source code library (LIB) files, but whereas the subroutines and functions in LIBs are incorporated at link time into an executable file (EXE), DLLs are not incorporated and are loaded “more or less” only when the EXE is run. This makes it possible to swap DLLs with updated versions without recompiling, and also to share common functionality across different executables. 
+DLLs (Dynamic Link Libraries) are Windows files that provide compiled code that can be used by multiple programs. DLLs serve a similar role to source code library (LIB) files, but whereas the subroutines and functions in LIBs are incorporated at link time into an executable file (EXE), DLLs are not incorporated and are loaded “more or less” only when the EXE is run. This makes it possible to swap DLLs with updated versions without recompiling, and also to share common functionality across different executables.
 
 To enable DLLs in versions compiled for Windows with VS2010, small language-specific changes have been made to the code so that: (a) arguments can be correctly passed between languages (two of the FVS DLL components used by all variants are written in the C language, and a third is written in the C++ language); and (b) subroutines found in the DLLs can be properly tracked in temporary “export” libraries prior to their references being incorporated into the final EXE, when all the components are linked together. At run time this allows FVS to identify where to find the subroutines referred to in different parts of the program.
 
@@ -86,7 +88,7 @@ We now believe that code to take advantage of multi-core computers is best imple
 
 A new technology that was implemented during the project but which was not anticipated at the outset is the use of the open-fvs code repository system. Prior to this project the FVS source code was housed in an internal repository accessible only from inside the Forest Service network. The open-fvs repository was set up to make the source code and related files available so that university, private, other federal, and state organizations who wish to participate in enhancing FVS can do so without the impediments caused by not having access to the Forest Service's internal repository.
 
-A second new technology that was not foreseen at the start of the project is the Cmake system, which allows all FVS to be built and tested using 3 tool chains ([Visual Studio](Build-Process-in-Windows-using-Visual-Studio), [MinGW](Build-Process-in-Windows-using-MinGW) and [Unix](Build-Process-in-Unix)), including 32- and 64-bit versions.
+A second new technology that was not foreseen at the start of the project is the Cmake system, which allows all FVS to be built and tested using 3 tool chains ([Visual Studio](Build-Process-in-Windows-using-Visual-Studio), [MinGW with Cmake](Build-Process-in-Windows-using-Cmake) and [Unix](Build-Process-in-Unix)).
 
 ## Management Implications
 

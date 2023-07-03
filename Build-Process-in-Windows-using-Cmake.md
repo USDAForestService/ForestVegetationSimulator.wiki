@@ -1,6 +1,8 @@
+# Building FVS in Windows Using Cmake
+
 _Don Robinson, [ESSA](http://www.essa.com) Technologies, July 2019_
 
-This wiki documents the process of setting things up on a Windows PC so you can build FVS executables from the source files in the open-fvs repository. Builds of _32-bit_ versions have been tested on a clean WinXP SP3 VM; _64-bit_ builds have been tested on a clean Win7 SP1 VM. For more information on the build process, including information for builds on other platforms please refer to our other build pages for [building in a Unix environment](Build-Process-in-Unix), [building through Visual Studio](Build-Process-in-Windows-using-Visual-Studio), [building with Rtools](Build-Process-Using-Rtools), or the [FAQ](FAQ).
+This wiki documents the process of setting things up on a Windows PC so you can build FVS executables from the source files in the open-fvs repository using the Cmake utility. Builds  _64-bit_ versions have been tested on a clean Win7 SP1 VM. For more information on the build process, including information for builds on other platforms please refer to our other build pages for [building in a Unix environment](Build-Process-in-Unix-Cmake), [building through Visual Studio](Build-Process-in-Windows-using-Visual-Studio), [building in Windows with Make](Build-Process-in-Windows-Using-make), or the [FAQ](FAQ).
 
 ## Contents
 
@@ -15,9 +17,9 @@ This wiki documents the process of setting things up on a Windows PC so you can 
 
 ## Getting the Necessary Tools
 
-You will need Administrator privileges to install the necessary tools, so ensure you have that before proceeding. 
+You will need Administrator privileges to install the necessary tools, so ensure you have that before proceeding.
 
-You will need to install the **MinGW (Minimalist GNU for Windows)** system. Information about MinGW can be found at [www.mingw.org](http://www.mingw.org/)
+The following documentation should work for a number of Unix like shell environments built to run on the Windows platform, MinGW is used here as an example. Information about MinGW can be found at [www.mingw.org](http://www.mingw.org/)
 
 If you are planning on running FVS tests, refer to the Tests wiki page to see additional MingGW components that you may wish to install. After selecting the components you need, they can be downloaded and installed by choosing "Installation &gt; Update Catalogue" from the Installation Manager menu. This will download and install the additional utilities to the MinGW installation directory.
 
@@ -31,15 +33,9 @@ Once the install has begun you will be asked to select 5 options:
 
 These 5 options have been tested but others may also work.
 
-You will also need to modify the PATH environment variable. For _32-bit_ builds, add the MinGW directory, which by default is:
-    
-    C:\MinGW\bin
-
 For _64-bit_ builds, add the MinGW directory to the PATH, which by default (using the 5 selections above) is:
-    
-    C:\Program Files\mingw-w64\x86_64-4.9.0-posix-seh-rt_v3-rev1\mingw64\bin
 
-One way to do this is to right-click the _My Computer_ icon on the Windows desktop and select Properties. Click the Advanced tab, then the Environment Variables button. Locate **PATH** or **Path** from either the User variables or System variables, then click Edit. At the end of the current set of PATH directories add "; C:\MinGW\bin" (in the 32-bit case). Then click OK buttons until you get back to the desktop.
+    C:\Program Files\mingw-w64\x86_64-4.9.0-posix-seh-rt_v3-rev1\mingw64\bin
 
 You will also need to install the **Cmake** software, which can be found at [http://cmake.org](http://cmake.org/cmake/resources/software.html). Download and install the latest version. The Cmake build steps described below have been tested with CMake _Version 2.8_, using _Version 4.8.1_ language compilers installed by MinGW.
 
@@ -52,25 +48,25 @@ Please visit our [Downloading Source Code](Downloading-Source-Code) page to find
 ## Building the MinGW Makefile with Cmake
 
 Open a DOS Command Window and navigate to the directory which contains the FVS code base. If you aren't familiar with the command prompt, click Start &gt; (All) Programs &gt; Accessories &gt; Command Prompt and the Command Window should open to your personal directory. Assuming you have the FVS code base installed as described under [Downloading Source Code](Downloading-Source-Code), use the `cd` command to navigate to the `trunk\bin` directory inside the directory into which you checked out the open-fvs files. If you had placed the files into a directory called `MyFvsFiles` you would type the command as shown below.
-    
+
     cd \MyFvsFiles\trunk\bin
 
 Once you have navigated to the correct directory you are ready to use Cmake to create the MinGW Makefile. If MinGW is installed, Cmake should automatically detect it and build the Makefile for each FVS variant. (If this does not happen automatically, please post the problem so that it can be resolved.)
 
 At the command line type (don't forget the '.' at the end!)
-    
+
     cmake -G"MinGW Makefiles" .
 
 This will begin the creation of MinGW makefiles for _all_ FVS variants. Each variant's Makefile will be placed in a sub-directory like this
-    
+
     \MyFvsFiles\trunk\bin\FVSie_CmakeDir
 
 FVS variant subdirectories are named with the pattern `FVS**_CmakeDir`, where `**` is a 2-letter abbreviation for the variant (e.g., 2-letters `ie` for Inland Empire or `ls` for Lake States) .
 
 Cmake utilizes two kinds of files to create each variant makefile. First, it uses a master script file called **CMakeLists.txt** to control the creation of the makefile. (You are welcome to inspect this file, but editing it is not recommended for beginners.) This master script file utilizes a set of about 20 files in turn - one for each variant - with names like 'FVSie_sourceList.txt'. These files need to exist in the `trunk\bin` directory in order to build the variants.
 
-As Cmake creates each variant makefile you will see something like this: 
-    
+As Cmake creates each variant makefile you will see something like this:
+
     -- Building FVS variant with MinGW
     -- tobuild = <...>/trunk/bin/FVSie_sourceList.txt
     -- The C compiler identification is GNU 4.8.1
@@ -104,14 +100,14 @@ When that is complete, you can proceed to build FVS with the variant sub-directo
 ## Building the Executable for Development &amp; Debugging
 
 At the command-line, `cd` to the directory containing the variant you wish to work with. In the example that follows the Inland Empire variant (ie) is used, and the makefile will be located here:
-    
+
     \MyFvsFiles\trunk\bin\FVSie_CmakeDir\Makefile
 
 At the command-line, type this to begin building the executable:
-    
+
     mingw32-make
 
-The make utility filename is the same for both 32- and 64-bit builds. When complete, you will find these 4 key components in the variant sub-directory:
+When complete, you will find these 4 key components in the variant sub-directory:
 
 **Component Name**    | **Language**
 ----------------------|--------------
@@ -123,11 +119,11 @@ The make utility filename is the same for both 32- and 64-bit builds. When compl
 ## Building the Executable in Batch
 
 Assuming you have a command-prompt in this directory:
-    
+
     \MyFvsFiles\trunk\bin
 
 you can run the DOS batch file shown below to compile all variants in \bin sub-directory. If you wish to modify this batch file for a subset of variants, please make a copy and use your copy.
-    
+
     BuildAll_MinGW.bat
 
 ## Redistributables
@@ -135,27 +131,28 @@ you can run the DOS batch file shown below to compile all variants in \bin sub-d
 FVS executables created with MinGW - the EXE and 3 DLLs - can be freely distributed to others. If these are provided to users who do not have the MinGW system installed (or whose components cannot be found by the PATH variable), the following files will need to be provided. When provided, they can be copied into the directory containing the FVS executable.
 
 **_32-bit_ Component** | **_64-bit_ Component**
+   (not supported)     |
 -----------------------|------------------------
-libgcc_s_dw2-1.dll     | libgcc_s_dw2-1.dll 
-libgfortran-3.dll      | libgfortran-3.dll 
-libquadmath-0.dll      | libquadmath-0.dll 
-libgcc_s_seh-1.dll     | libwinpthread-1.dll 
+libgcc_s_dw2-1.dll     | libgcc_s_dw2-1.dll
+libgfortran-3.dll      | libgfortran-3.dll
+libquadmath-0.dll      | libquadmath-0.dll
+libgcc_s_seh-1.dll     | libwinpthread-1.dll
 
 Note that although the 32- and 64-bit build component DLLs may have the same filename, they are different binary files. 32- and 64-bit DLLs cannot be mixed. On a default _32-bit_ installation, the redistributables can be found here:
-    
+
     C:\MinGW\bin
 
 On a default _64-bit_ installation the redistributables can be found here (assuming the 5 installation options described above):
-    
+
     C:\Program Files\mingw-w64\x86_64-4.9.0-posix-seh-rt_v3-rev1\mingw64\bin
 
-The 32- or 64-bit DLL redistributables must match the 32- or 64-bit version of FVS.
+The 32- or 64-bit DLL redistributables must match the 32- or 64-bit version of FVS.  Only 64-bit versions are currently recommended or supported
 
 ## Switching Between CMake Build Systems
 
 Most of the time you will probably only want to build MinGW makefiles. However, developers may may need to test their code on a non-MinGW system like
 [Visual Studio](Build-Process-in-Windows-using-Visual-Studio) or switch between 32- and 64-bit builds. If you need to do this, you should remove these files and directories before attempting to build with Visual Studio:
-    
+
     directory: CMakeFiles
     file: cmake_install.cmake
     file: CMakeCache.txt
@@ -168,4 +165,4 @@ FVS can interact with many common database formats: SQL, MS Access, MS Excel and
 
 If you wish to interact with a SQL database file using a 32- or 64-bit MinGW build of FVS, 32- and 64-bit versions of the **SQLite3** database software for can be found [here](http://www.ch-werner.de/sqliteodbc). Installation of this software creates a System DSN ODBC driver that can interact with SQLite3 databases having a default `.db` filename suffix.
 
-If 32- or 64-bit Microsoft Office software is installed on your computer, it is also possible to interact directly with Excel and Access files, as described in the FVS Database Extension [documentation](http://www.fs.fed.us/fmsc/ftp/fvs/docs/gtr/DBSUserGuide.pdf). This documentation also describes how to customize database connection parameters. It may be possible to mix 32- and 64-bit versions of FVS and Microsoft Office drivers, but this has not been tested. The Windows OS does not permit simultaneous installation of both 32- and 64-bit ODBC drivers for Excel or Access.
+If 32- or 64-bit Microsoft Office software is installed on your computer, it is also possible to interact directly with Excel and Access files, as described in the FVS Database Extension [documentation](https://www.fs.usda.gov/fmsc/ftp/fvs/docs/gtr/DBSUserGuide.pdf). This documentation also describes how to customize database connection parameters. It may be possible to mix 32- and 64-bit versions of FVS and Microsoft Office drivers, but this has not been tested. The Windows OS does not permit simultaneous installation of both 32- and 64-bit ODBC drivers for Excel or Access.

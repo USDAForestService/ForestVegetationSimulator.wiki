@@ -1,3 +1,5 @@
+# rFVS R Package
+
 ## Introduction
 
 This Wiki page discusses the use of FVS within the [R System for Statistical Computing](http://www.r-project.org/). As stated in the discussion of the [FVS Application Program Interface](FVS_API), using FVS as a _shared library_ requires that the library be loaded and called from a parent program -- here, the parent is R.
@@ -17,8 +19,6 @@ This is **_experimental work_** that is subject to change, particularly with res
 
 ### DLL Architecture and SQLite Data Format
 
-You must match the FVS DLL architecture: run 32-bit R if you have 32-bit FVS DLLs and 64-bit R if you have built FVS as 64-bit.
-
 The FVS DLLs [distributed by the FVS staff](http://www.fs.usda.gov/fvs/software/complete.php) are 64 bit, and require that you use the 64-bit version of R 4.0.0 or newer. These DLLs (installed to ../FVS/FVSbin) are also "SQLite-direct", meaning that your input data must be in SQLite format ( .db). The new FVS interface converts valid non-SQLite databases types into the required .db format. Once uploaded and installed you can download the database needed for your rFVS runs. The general process is to:
 
 1) Upload and install the database by going to Upload Data > Upload inventory data and perform Steps 1 & 2.
@@ -26,7 +26,7 @@ The FVS DLLs [distributed by the FVS staff](http://www.fs.usda.gov/fvs/software/
 
 ### DLL provenance
 
-`rFVS` is able to make use of DLLs created with the rTools ([BuildProcess Rtools](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-Using-Rtoolss)) tool chain or the tool chains based on Cmake: [MinGW](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Windows-using-MinGW) and [Unix-alike](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Unix).  Note that the FVS staff generally uses the Rtool tools and therefore they are well maintained.
+`rFVS` is able to make use of DLLs created with the rTools ([BuildProcess Rtools](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Windows-Using-make)) tool chain or the tool chains based on Cmake: [MinGW](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Windows-using-Cmake) and [Unix-alike](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Unix-Cmake).  Note that the FVS staff generally uses the make utility with Rtools and therefore they are well maintained.
 
 So far, it has _**not**_ been possible to use `rFVS` with DLLs created with the [Visual Studio 2010 tool chain](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Windows-using-Visual-Studio). The low level incompatibility is related to differences in the way API references are stored by  different compilers: upper-case for VS2010 and lower-case for all others. Another possible incompatibility may be differences in the location of underscore decorations in the binaries. In any case, it is simple for Visual Studio developers to create deployable components with MinGW or Unix tools after developing with VS2010.
 
@@ -46,7 +46,7 @@ The second step is to load the FVS shared library. A function has been provided 
 The preceding command assumes that program `FVSie` has been built as a shared library using the [rTools tool chain](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-Using-Rtools).
 
 As an alternative way to load the shared libraries, the relative or complete path name of the bin can be specified. This step may be important if you are working within [R Studio](http://www.rstudio.com/), which might define the working directory differently from the `<open-fvs-interface>/rFVS/R` path. Documentation for this function is provided below.
-    
+
     fvsLoad("FVSie", bin="<open-fvs>/trunk/bin")
 
 ## rFVS Function Reference
@@ -54,7 +54,7 @@ As an alternative way to load the shared libraries, the relative or complete pat
 The following is a list of the R functions that call [FVS API](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-API) member functions as needed; consult the API for more information on the functions used.
 
 ### fvsAddActivity(year,activity,parms=NULL)
-    
+
     fvsAddActivity(year,activity,parms=NULL)
 
 Add an an FVS Activity to the activity schedule.
@@ -64,7 +64,7 @@ Add an an FVS Activity to the activity schedule.
 Argument Name | Description
 --------------|------------
 `year`        | Year the activity is scheduled to be accomplished
-`activity`    | Can be either an FVS activity code (which is a number recognized by the FVS activity processing code) or a character string corresponding the FVS keyword used to schedule the activity. If a keyword is specified, this function translates it to the necessary numeric code. Not all of the possible keyword/code pairs are programmed, but those that control the harvesting logic plus the establishment model PLANT and NATURAL keywords are. 
+`activity`    | Can be either an FVS activity code (which is a number recognized by the FVS activity processing code) or a character string corresponding the FVS keyword used to schedule the activity. If a keyword is specified, this function translates it to the necessary numeric code. Not all of the possible keyword/code pairs are programmed, but those that control the harvesting logic plus the establishment model PLANT and NATURAL keywords are.
 `parms`       | Numeric vector of parameters (if any are needed) associated with the keyword. These must be in order and have values FVS can use. Error checking is not done as is the case when keywords are entered into FVS via the keyword file.
 
 **Return value:**
@@ -72,7 +72,7 @@ Argument Name | Description
 An integer flag with the value 0 if the activity was added and 1 if there was some error.
 
 ### fvsAddTrees(newtrees)
-    
+
     fvsAddTrees(newtrees)
 
 Add new tree records to an existing simulation. Designed to be used to simulate regeneration establishment.
@@ -86,7 +86,7 @@ Name      | Description
 `dbh`     | Diameter breast height (inches)
 `species` | FVS numeric species code
 `ht`      | Height (feet)
-`cratio`  | Crown ratio (proportion of height in live crown
+`cratio`  | Crown ratio (proportion of height in live crown)
 `plot`    | FVS numeric plot index
 `tpa`     | Trees per acre
 
@@ -95,7 +95,7 @@ Name      | Description
 A scalar integer with the return code from FVS where 0 signals trees were added and 1 signals an error.
 
 ### fvsCompositeSum(sumList)
-    
+
     fvsCompositeSum(sumList)
 
 **Argument:**
@@ -116,7 +116,7 @@ Name       | Description
 Also see: [fvsSetupSummary(sumTable)](rFVS#fvssetupsummarysumtable)
 
 ### fvsGetDims()
-    
+
     fvsGetDims()
 
 **Return value:**
@@ -124,7 +124,7 @@ Also see: [fvsSetupSummary(sumTable)](rFVS#fvssetupsummarysumtable)
 A named vector of integers as follows: `ntrees, ncycles, nplots, maxtrees, maxspecies, maxplots, maxcycles`.
 
 ### fvsGetSVSDims()
-    
+
     fvsGetSVSDims()
 
 **Return value:**
@@ -132,7 +132,7 @@ A named vector of integers as follows: `ntrees, ncycles, nplots, maxtrees, maxsp
 A named vector of integers as follows: `nsvsobjs, ndeadobjs, ncwdobjs, mxsvsobjs, mxdeadobjs, mxcwdobjs`.
 
 ### fvsGetEventMonitorVariables(vars)
-    
+
     fvsGetEventMonitorVariables(vars)
 
 **Argument:**
@@ -141,12 +141,12 @@ A scalar or vector of strings whereby each string names an FVS Event Monitor for
 
 **Return value:**
 
-A named vector of values. The values will be NA if they were not defined. 
+A named vector of values. The values will be NA if they were not defined.
 
 Also see: [fvsSetEventMonitorVariables(vars)](rFVS#fvsseteventmonitorvariablesvars)
 
 ### fvsGetRestartcode()
-    
+
     fvsGetRestartcode()
 
 Provides an R interface to [Fortran function fvsGetRestartcode](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-API#stop-points).
@@ -156,7 +156,7 @@ Provides an R interface to [Fortran function fvsGetRestartcode](https://github.c
 The FVS [restart codes](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-API#stop-points) (integer).
 
 ### fvsGetSpeciesCodes()
-    
+
     fvsGetSpeciesCodes()
 
 **Return value:**
@@ -164,7 +164,7 @@ The FVS [restart codes](https://github.com/USDAForestService/ForestVegetationSim
 A matrix of character strings with one row for each species and three columns. The column names `fvs, fia, plant` correspond to the three kinds of species codes used in FVS. The order is exactly as presented in the FVS variant which means, for example, that row 1 corresponds to the internal FVS species index number 1, row 2 for species 2 and so on.
 
 ### fvsGetStandIDs()
-    
+
     fvsGetStandIDs()
 
 **Return value:**
@@ -172,7 +172,7 @@ A matrix of character strings with one row for each species and three columns. T
 A named vector of three strings with names `standid`, `standcn`, and `mgmtid`.
 
 ### fvsGetSummary()
-    
+
     fvsGetSummary()
 
 **Return value:**
@@ -182,7 +182,7 @@ A matrix of integer values with one row for each completed FVS cycle. The column
 Also see: [fvsSetupSummary(sumTable)](rFVS#fvssetupsummarysumtable) and [fvsCompositeSum(sumList)](rFVS#fvscompositesumsumlist)
 
 ### fvsGetSpeciesAttrs(vars)
-    
+
     fvsGetSpeciesAttrs(vars)
 
 **Argument:**
@@ -191,7 +191,7 @@ A vector of strings whereby each string names an attribute to be returned. The n
 
 Attribute Name         | Description
 -----------------------|------------
-`spccf `               | CCF for each species, recomputed in FVS so setting will likely have no effect
+`spccf`               | CCF for each species, recomputed in FVS so setting will likely have no effect
 `spsdi`                | SDI maximums for each species
 `spsiteindx`           | Species site indices
 
@@ -220,7 +220,7 @@ Attribute Name       | Description
 `ht`                 | Height (feet)
 `htg`                | Height growth scaled to cycle length (feet)
 `crwdth`             | Crown width (feet)
-`cratio`             | Crown ratio (proportion of height in live crown
+`cratio`             | Crown ratio (proportion of height in live crown)
 `age`                | Tree age
 `plot`               | FVS numeric plot index
 `tcuft`              | Total cubic volume
@@ -229,7 +229,7 @@ Attribute Name       | Description
 `ptbal`              | Point basal area in larger trees (sq ft/acre)
 `bapctile`           | Percentile in the distribution of tree basal area
 `defect`             | Defect coded as 11223344 as described below
-`mgmtcd `            | Tree value class or management code (1, 2, or 3)
+`mgmtcd`            | Tree value class or management code (1, 2, or 3)
 `plotsize`           | Size of plot tree was sampled from
 `crownwt0`           | Weight of foliage (pounds)
 `crownwt1`           | Weight of 0-.25 inch crown material (pounds)
@@ -254,7 +254,7 @@ seventh and eighth digits | applied board foot defect percent
 Also see: [fvsSetTreeAttrs(vars)](rFVS#fvssettreeattrsvars)
 
 ### fvsInteractRun (...)
-    
+
     fvsInteractRun (...)
 
 This function is used to provide for functional interaction between R and FVS. Most of the arguments (all those listed in the table below), when specified, refer to names of [stop points](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-API#stop-points); each provides R code that is run when the stop point is reached. One additional optional argument may be added that that is `trace=[TRUE|FALSE]`. When `trace=TRUE` is specified, informative messages are output during the function call. Setting `trace=FALSE` has the same effect as not specifying it at all.
@@ -288,7 +288,7 @@ The objects in this returned list are also a named lists. Each contains the valu
 Also see: [fvsRun()](rFVS#fvsrun)
 
 ### fvsLoad(fvsProgram,bin="../../trunk/bin")
-    
+
     fvsLoad(fvsProgram,bin="../../trunk/bin")
 
 This function loads the FVS dynamic library specified in the first argument. It has the side effect of creating an object in the R global environment called `.FVSLOADEDLIBRARY` that contains the names of the libraries loaded by the call. If `.FVSLOADEDLIBRARY` exists when this function is called, the libraries that are already loaded are unloaded prior to the specified libraries being loaded.
@@ -298,12 +298,12 @@ This function loads the FVS dynamic library specified in the first argument. It 
 A copy of `.FVSLOADEDLIBRARY` is invisibly returned.
 
 ### fvsRun()
-    
+
     fvsRun(stopPointCode=NA,stopPointYear=NA)
 
 **Arguments:**
 
-Note: If one of these arguments is left as NA (the default), then both are ignored. That is, you must code both or neither. 
+Note: If one of these arguments is left as NA (the default), then both are ignored. That is, you must code both or neither.
 
 Argument Name   | Description
 ----------------|------------
@@ -312,12 +312,12 @@ Argument Name   | Description
 
 **Return value:**
 
-A return code from FVS, see [Return code state](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-API#return-code-state). 
+A return code from FVS, see [Return code state](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-API#return-code-state).
 
 If the return code is zero, then it is often very useful to use [fvsGetRestartcode()](rFVS#fvsgetrestartcode) to fetch the [restart code](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-API#stop-points) that resulted in FVS returning. When fvsRun() is called again, it will continue processing where it left off. Repeating the call to fvsRun() until it is non-zero is how to create a simple simulation.
 
 ### fvsSetCmdLine(cl = NULL)
-    
+
     fvsSetCmdLine(cl = NULL)
 
 Sets the command line to the values listed of the [FVS Command Line](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-Command-Line) _and_ opens files for input as indicted by the values found. This routine can result in the FVS [return code state](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-API#return-code-state) to be reset.
@@ -331,10 +331,10 @@ A character string that contains the command line arguments. If NULL (the defaul
 The passed argument is returned.
 
 ### fvsSetEventMonitorVariables(vars)
-    
+
     fvsSetEventMonitorVariables(vars)
 
-This function sets the values of Event Monitor variables. Generally, however, many of the variables are reset to by FVS when the Event Monitor is called each cycle (before and after simulated harvests). This is especially true of those automatic variables defined during the first and second calls to the Event Monitor (consult FVS documentation). Therefore setting the value of these variables may be in effective in meeting useful goals. 
+This function sets the values of Event Monitor variables. Generally, however, many of the variables are reset to by FVS when the Event Monitor is called each cycle (before and after simulated harvests). This is especially true of those automatic variables defined during the first and second calls to the Event Monitor (consult FVS documentation). Therefore setting the value of these variables may be in effective in meeting useful goals.
 
 One use of this function is to set user-defined variables (those traditionally defined using the FVS Compute keyword). If a Event Monitor variable that has the name given in the names attribute of the `vars` argument is not found, one is created. If a user-defined variable has already been defined, it is given a new value when this function is called.
 
@@ -349,7 +349,7 @@ A named vector of values. The values will be NA if they were not defined.
 Also see: [fvsGetEventMonitorVariables(vars)](rFVS#fvsgeteventmonitorvariablesvars)
 
 ### fvsSetSpeciesAttrs(vars)
-    
+
     fvsSetSpeciesAttrs(vars)
 
 **Argument:**
@@ -363,17 +363,17 @@ Use the variable names listed for [fvsGetSpeciesAttrs(vars)](rFVS#fvsgetspeciesa
 
 **Return value:**
 
-A scalar integer return code where 0 signals OK and 1 signals an error). 
+A scalar integer return code where 0 signals OK and 1 signals an error).
 
 Also see: [fvsGetSpeciesAttrs(vars)](rFVS#fvsgetspeciesattrsvars)
 
 ### fvsSetTreeAttrs(vars)
-    
+
     fvsSetTreeAttrs(vars)
 
 **Argument:**
 
-A named list of vectors (or a dataframe) where each vector (or column) is: 
+A named list of vectors (or a dataframe) where each vector (or column) is:
 
   1. of numeric type
   2. has no NAs
@@ -387,20 +387,20 @@ A scalar integer return code where 0 signals OK and 1 signals an error (or warni
 Also see: [fvsGetTreeAttrs(vars)](rFVS#fvsgettreeattrsvars)
 
 ### fvsSetupSummary(sumTable)
-    
+
     fvsSetupSummary(sumTable)
 
 Adds extra data to the summary statistics table returned by function `fvsGetSummary()`. The extra data include new columns showing total production of trees and volume plus new rows so that years with removals have two data points, one for before and the after the harvest.
 
 **Argument:**
-A matrix as returned by [fvsGetSummary()](rFVS#fvsgetsummary) or the summary table returned by [fvsCompositeSum(sumList)](rFVS#fvscompositesumsumList). 
+A matrix as returned by [fvsGetSummary()](rFVS#fvsgetsummary) or the summary table returned by [fvsCompositeSum(sumList)](rFVS#fvscompositesumsumList).
 
 **Return value:**
 
-A matrix with additional columns and rows (if there were harvests in the run). 
+A matrix with additional columns and rows (if there were harvests in the run).
 
 ### fvsUnitConversion(name)
-    
+
     fvsUnitConversion(name)
 
 **Argument:**
@@ -413,7 +413,7 @@ A scalar numeric value; NA if the name is not valid.
 
 ## Run Examples
 
-Example code is like a photograph: a few lines of working code are worth a 1,000 words of explanation. Note that these examples are all run with program FVSie, it is left as an exercise to adapt them to your situation. 
+Example code is like a photograph: a few lines of working code are worth a 1,000 words of explanation. Note that these examples are all run with program FVSie, it is left as an exercise to adapt them to your situation.
 
 ### Example 1 Simple run
 
@@ -449,7 +449,7 @@ The goal of the run is to capture two types of data from FVS so that it can be u
 The tree-by-tree data are captured using a function we specify (as shown in the example code).
 
 The R code below assumes that the same set up steps used in [Example 1](rFVS#example-1-simple-run) are used up to the `fvsSetCmdLine()` command.
-    
+
     :::R
     # specify the keyword file
     
@@ -478,7 +478,7 @@ The R code below assumes that the same set up steps used in [Example 1](rFVS#exa
 Here, the captured `output` is used to create plots. The first set is a panel of six height/diameter scatter plots corresponding to the three management alternatives and two points in time captured in the `output` data frame.
 
 Here are the commands to make the scatter plots:
-    
+
     :::R
     # separate the tree list information from the summary statistics so that
     # the following code is easier to follow.
@@ -508,7 +508,7 @@ Here are the commands to make the scatter plots:
 The second plots show standing cubic volume and total production of total cubic volume over time. There are three plots, one for each alternative. The plots share the same scaling; also note that not all of the simulations are the same length.
 
 The summary statistics table provided by FVS is not set up for simple plotting. The function `fvsSetupSummary()` (described above) is used to compute a matrix of values suitable for plotting.
-    
+
     :::R
     # set up the summary statistics tables for plotting
     sumToPlot <- lapply(summaryStats,fvsSetupSummary)
