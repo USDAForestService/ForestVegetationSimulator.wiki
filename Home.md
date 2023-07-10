@@ -1,10 +1,10 @@
 # What is FVS?
 
-The Forest Vegetation Simulator (FVS) is a family of individual-tree, distance-independent, forest growth simulation models.  If is a system of highly integrated analytical tools that is based upon a body of scientific research and experience.  Since the development of the first model for northern Idaho in 1973, FVS has evolved into a collection of 'variants' which represent different geographic areas across the county.  FVS can simulate a wide range of silvicultural treatments for most major forest tree species, forest types, and stand conditions.
+The Forest Vegetation Simulator (FVS) is a family of individual-tree, distance-independent, forest growth simulation models.  It is a system of highly integrated analytical tools that is based upon a body of scientific research and experience.  Since the development of the first model for northern Idaho in 1973, FVS has evolved into a collection of 'variants' which represent different geographic areas across the county.  FVS can simulate a wide range of silvicultural treatments for most major forest tree species, forest types, and stand conditions.
 
-The FVS Staff of the [Forest Management Service Center FMSC](https://www.fs.usda.gov/forestmanagement/aboutus/fmsc.shtml) in Fort Collins, Colorado, maintains, supports, develops and provides training for FVS.
+The FVS Staff of the [Forest Management Service Center (FMSC)](https://www.fs.usda.gov/forestmanagement/aboutus/fmsc.shtml) in Fort Collins, Colorado, maintains, supports, develops, and provides training for FVS.
 
-More information, such as training materials, videos, and documents can be found on [our website](https://www.fs.usda.gov/fvs/).
+More information, such as training materials, videos, and documents, can be found on [our website](https://www.fs.usda.gov/fvs/).
 
 If you are new to GitHub, [GitHub Docs](https://docs.github.com/en) has several articles and tutorials for getting started.  For working internally and externally as a collaborator, please pay special attention to the sections on:
 
