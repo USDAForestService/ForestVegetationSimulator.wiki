@@ -130,14 +130,14 @@ Get a snap shot of the simulation of the current stand. (The return code reporte
 
 Argument   | Definition
 -----------|----------------------------------------
-`summary`  | returned vector of 20 integer words that hold summary statistic attributes.
+`summary`  | returned vector of 22 integer words that hold summary statistic attributes.
 `icycle`   | requested cycle number corresponding to the summary statistics desired.
 `ncycle`   | returned number of cycles defined for the run.
 `maxrow`   | returned maximum value of ncycle (and icycle).
-`maxcol`   | returned length of summary (20 words).
+`maxcol`   | returned length of summary (22 words).
 `rtnCode`  | returned status code for this call where 0=OK, 1=an error.
 
-The 20 returned summary values are as follows (Differences for eastern variants are described in parentheses. See [FVS documentation](https://www.fs.usda.gov/fvs/documents/index.shtml) for more details).
+The 22 returned summary values are as follows (Differences for eastern variants are described in parentheses. See [FVS documentation](https://www.fs.usda.gov/fvs/documents/index.shtml) for more details).
 
 _summary_ index | Name      | Definition
 ----------------|-----------|----------------------------------------
@@ -161,6 +161,8 @@ _summary_ index | Name      | Definition
 `18`            | `ForTyp`  | Forest type code
 `19`            | `SizeCls` | Size class code
 `20`            | `StkCls`  | Stocking class code
+`21`            | `SCuFt`   | Total sawlog cubic foot volume
+`22`            | `RSCuFt`  | Removed sawlog cubic foot volume
 
 ## FVS Species Attributes
 
@@ -236,7 +238,8 @@ _name_ values | Definition
 `htg`       | Height growth (feet)
 `id`        | Internal tree identification number
 `mcuft`     | Merchantable cubic feet
-`mgmtcd`   | Tree value class or management code (1, 2, or 3)
+`scuft`     | sawlog cubic foot volume
+`mgmtcd`    | Tree value class or management code (1, 2, or 3)
 `mort`      | Trees per acre predicted to die.
 `plot`      | FVS internal numeric sub plot code
 `plotsize`  | Size of plot tree was sampled from
@@ -244,7 +247,7 @@ _name_ values | Definition
 `special`   | The value of FVS variable ISPECL used to hold the severity codes when damage code is 54
 `species`   | FVS internal numeric species code
 `tcuft`     | Total cubic feet
-`tpa`      | Trees per acre represented by the tree record.
+`tpa`       | Trees per acre represented by the tree record.
 
 Defect code | Definition
 ------------|-------------------------------------

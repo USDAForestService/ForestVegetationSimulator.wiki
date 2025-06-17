@@ -4,9 +4,7 @@
 
 PyFVS provides an interface to the FVS shared library in a Pythonic manner. From Python the full FVS API is available (similar to the R). Additionally, all FVS common data and arrays can be accessed at run-time. PyFVS utilizes the F2PY toolset for wrapping the FVS code in a Python C extension module.
 
-Development and maintenance for this API is currently unsupported and has been tagged as archival.  This code base can be restored by creating a new branch based off the archive/pyFVS tag.
-
-     git checkout -b NEW_BRANCH_NAME archive/pyFVS 
+Development and maintenance for this API is currently unsupported and has been tagged as archival.  This code base can be obtained by downloading the source code from the [archive/pyFVS tag](https://github.com/USDAForestService/ForestVegetationSimulator/releases/tag/archive%2FPyFVS).
 
 ## Usage Example
 
