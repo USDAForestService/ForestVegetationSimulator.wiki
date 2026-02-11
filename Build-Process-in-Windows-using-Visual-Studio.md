@@ -1,4 +1,6 @@
-_Don Robinson, [ESSA Technologies](http://www.essa.com), October 2021_
+_Don Robinson, [ESSA Technologies](http://www.essa.com), February 2026_
+
+**UPDATE: This page is being updated to reflect the development of modern tools to build FVS variants. The original Visual Studio 2010 and Intel 2011 compiler are virtually impossible to find, and the update will document the use of Visual Studio 2022 (Version 17), Intel OneAPI (Version 2025.3) and Cmake (Version 4.2.1). We expect to have a working update available by the end of March, 2026, at which point this page will be fully updated.**
 
 This wiki documents the process of setting things up on a Windows PC so you can build FVS executables from the source files in the open-fvs repository. Builds of 32-bit  and 64-bit builds have been tested on Windows 7-10. For more information on the build process, including information for builds on other platforms please refer to [building FVS in a Unix environment](Build-Process-in-Unix-Cmake), [building in Windows with Cmake](Build-Process-in-Windows-using-Cmake) or the [FAQ](FAQ).
 
