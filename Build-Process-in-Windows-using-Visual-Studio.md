@@ -67,31 +67,31 @@ Cmake will then begin to build the environment and tools for VS22 for the chosen
 -- The Fortran compiler identification is IntelLLVM 2025.3.0 with MSVC-like command-line<br />
 -- Detecting C compiler ABI info<br />
 -- Detecting C compiler ABI info - done<br />
--- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe - skipped<br />
+-- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/2022/... <br />
 -- Detecting C compile features<br />
 -- Detecting C compile features - done<br />
 -- Detecting CXX compiler ABI info<br />
 -- Detecting CXX compiler ABI info - done<br />
--- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe - skipped<br />
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/2022/... br />
 -- Detecting CXX compile features<br />
 -- Detecting CXX compile features - done<br />
 -- Detecting Fortran compiler ABI info<br />
 -- Detecting Fortran compiler ABI info - done<br />
 -- Determine Intel Fortran Compiler Implicit Link Path<br />
 -- Determine Intel Fortran Compiler Implicit Link Path - done<br />
--- Check for working Fortran compiler: C:/Program Files (x86)/Intel/oneAPI/compiler/2025.3/bin/ifx.exe - skipped<br />
+-- Check for working Fortran compiler: C:/Program Files (x86)/Intel/oneAPI/compiler/... <br />
 -- Configuring done (84.7s)<br />
 -- Generating done (1.5s)<br />
--- Build files have been written to: C:/code-repositories/ForestVegetationSimulator/bin/FVSbc_CmakeDir<br />
+-- Build files have been written to: C:/code-repositories/ForestVegetationSimulator... <br />
 -- Configuring done (86.9s)<br />
 -- Generating done (0.4s)<br />
 -- Build files have been written to: C:/code-repositories/ForestVegetationSimulator/bin<br />
 
-In Visual Studio terminology, a "solution" (file suffix: SLN) is a master file that orchestrates the compiling of the FVS source files into component DLLs, ultimately creating an executable program. Cmake creates FVS variant subdirectories named with the pattern `FVS**_CmakeDir`, where  `**` is a 2-letter abbreviation for the variant (e.g., `bc` for BC or `pn` for Pacific Northwest). In this example the variant SLN is created and placed here:
+In Visual Studio parlance a "solution" (file suffix: SLN) is a master file that orchestrates the compiling of the FVS source files into component DLLs, ultimately creating an executable program. Cmake creates FVS variant subdirectories named with the pattern `FVS**_CmakeDir`, where  `**` is a 2-letter abbreviation for the variant (e.g., `bc` for BC or `pn` for Pacific Northwest). In this example the variant SLN is created and placed here:
  
 C:/code-repositories/ForestVegetationSimulator/bin/FVSbc_CmakeDir
  
-Cmake utilizes two kinds of input files to create to create each SLN file. First, it uses a master script file called **CMakeLists.txt** (already described) to control the creation of variant SLNs. Second it uses a file that lists all the source code files needed by the variant. In this example the source code listing file is **FVSbc_sourceList.txt”. These two files should not be edited without having a backup!
+Cmake utilizes two kinds of input files to create to create each SLN file. First, it uses a master script file called **CMakeLists.txt** (already described) to control the creation of variant SLNs. Second it uses a file that lists all the source code files needed by the variant. In this example the source code listing file is **FVSbc_sourceList.txt”**. These two files should not be edited without having a backup!
 
 ## Building the Executable for Development &amp; Debugging
 
@@ -101,14 +101,14 @@ Once the SLN has been created you can proceed to customizing the environment for
 
 Double-click on FVS.sln to start Visual Studio. After it starts you will see that the Solution contains the sub-projects shown below:
 
-**Project Name** | **Exclude After 1st Build** | **Language** | **Output**
----------------- | --------------------------- | ------------ | ----------
-All_BUILD        | Yes (optional)              | \-           | \-
-FVS_bc          | No                          | FORTRAN      | **_FVS_bc.dll_**
-FVSbc           | No                          | FORTRAN      | **_FVSbc.exe_**
-FVSfofem         | No                          | C/C++            | **_FVSfofem.dll_**
-FVSsql           | No                          | C            | _**FVSsql.dll**_
-ZERO_CHECK       | Yes (optional)              | \-           | \-
+**Project Name** |  | **Language** | **Output**
+---------------- |  | ------------ | ----------
+CMakePredefinedTargets| | \-           | \-
+FVS_bc           | | FORTRAN      | **_FVS_bc.dll_**
+FVSbc            || FORTRAN      | **_FVSbc.exe_**
+FVSfofem         || C/C++            | **_FVSfofem.dll_**
+FVSsql           || C            | _**FVSsql.dll**_
+
 
 The Visual Studio Solution Explorer tree control will let you see each project component. You can navigate around this tree control to locate source code of various kinds. The bulk of the FVS code will be in the FVS_bc project.
 
