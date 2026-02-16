@@ -35,23 +35,30 @@ Your development work will likely mean that you will eventually merge your work 
 
 Please visit [Downloading Source Code](Downloading-Source-Code) to find out about Git clients and the FVS code base.
 
+In the case of the two Canadian FVS variants (FVS-BC and FVS-ON) the source code is not currently synchronized with the GitHub code base and cannot be forked or cloned from the official repository. If you want to build either of these variants the relevant FVS code base is found at this [link](https://drive.google.com/drive/folders/14pqzy46Iys2z7xw7pugH_bBSHBY6VrOS?usp=sharing).
+
+Using either GitHub or the stand-alone Canadian variant repository as your source, the FVS code can be downloaded to your local computer as described on the [Downloading Source Code](Downloading-Source-Code) page. For consistency the examples on this page assume that you place the base of the source code in this directory.
+
+C:/code-repositories/ForestVegetationSimulator
+
 ## Building the Visual Studio Solution (SLN) with Cmake
 
-Open a DOS Command Window and navigate to the directory which contains the FVS code base. If you aren't familiar with the command prompt, click Start &gt; (All) Programs &gt; Accessories &gt; Command Prompt and the Command Window should open to your personal directory. Assuming you have the FVS code base installed as described in [Downloading Source Code](Downloading-Source-Code), use the `cd` command to navigate to the `trunk\bin` directory inside the directory into which you checked out the open-fvs files. If you had placed the files into a directory called `MyFvsFiles` you would type the command as shown below.
+With Windows Explorer navigate to the directory holding the FVS code base and open a command prompt terminal window  (commonly Windows PowerShell). Assuming you have the FVS code base installed as shown above, navigate to the `/bin` directory.
+ 
+C:/code-repositories/ForestVegetationSimulator/bin
 
-    cd \MyFvsFiles\trunk\bin
+Once you have navigated to this directory you are ready to use Cmake to create a VS22 solution file. Unlike the other FVS build-systems the Cmake build-chain does not currently build the entire suite of FVS variants. Only one variant is built at a time. To build the 64-bit version of an FVS variant there are two steps to follow. First, if you want to build a solution for a specific FVS variant and not the default FVS-BC variant, edit Line 22 of the file CMakeLists.txt, substituting the variant you wish to build (e.g., changing FVSbc_sourceList.txt to FVSpn_sourceList.txt to build the FVS-PN variant:
 
-Once you have navigated to the correct directory you are ready to use Cmake to create a VS2010 solution file. If VS2010/Intel is installed, Cmake should automatically detect it and build the tools for VS2010. (If this does not happen automatically, please post the problem so that it can be resolved.)
+20   # --- 2. VARIANT PROCESSING LOGIC ---
+21   # Define which variant to build (e.g., FVSpn, FVSbc)
+22   file(GLOB tobuild FVSbc_sourceList.txt)
 
-If you are building a VS2010 solution for a _32-bit_ version of FVS, type the following at the command line type (don't forget the '.' at the end!)
 
-    cmake -G"Visual Studio 10" .
+Next, type the following at the command line (including the '.' at the end):
 
-If you are building a solution for a _64-bit_ version of FVS, type the following at the command line (including the '.'):
+![alt](url)
 
-    cmake -G"Visual Studio 10 Win64" .
-
-It is not currently possible to have Cmake create a VS2010 solution that can toggle between building 32- and 64-bit versions of FVS within the same solution. For further specifics about 32- and 64-bit versions of FVS, see Redistributables.
+Cmake will then begin to build the environment and tools for VS22 for the chosen variant. If this does not happen automatically, please post the problem so that it can be resolved. As the VS22 solution is created, the command-line environment will echo a number of actions and internal checks.
 
 Either of these Cmake commands will begin the creation of VS2010 solution files (suffix: SLN) for _all_ FVS variants, depending on how the GLOB tobuild command is set up in CMakeLists.txt. In Visual Studio parlance, a "solution" creates one or more software systems based on projects that are the components of the solution. In this case of FVS, an executable file is the principal software system that is created, but 3 component DLLs are also created. Each variant's SLN will be placed in a sub-directory whose name is based on the variant name. The example below shows the q-flavor (SQLite version 3) for the FVS-BC variant:
 
