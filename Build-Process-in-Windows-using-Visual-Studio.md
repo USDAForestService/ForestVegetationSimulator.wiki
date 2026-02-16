@@ -53,12 +53,41 @@ Once you have navigated to this directory you are ready to use Cmake to create a
 21   # Define which variant to build (e.g., FVSpn, FVSbc)
 22   file(GLOB tobuild FVSbc_sourceList.txt)
 
-
 Next, type the following at the command line (including the '.' at the end):
 
-![alt](url)
+Cmake -G"Visual Studio 17 2022" .
 
 Cmake will then begin to build the environment and tools for VS22 for the chosen variant. If this does not happen automatically, please post the problem so that it can be resolved. As the VS22 solution is created, the command-line environment will echo a number of actions and internal checks.
+
+PS C:\code-repositories\ForestVegetationSimulator\bin> Cmake -G"Visual Studio 17 2022" .
+-- CMake version: 4.2.1
+-- Building FVS for Windows (Visual Studio/Intel)
+-- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26200.
+-- The C compiler identification is MSVC 19.44.35222.0
+-- The CXX compiler identification is MSVC 19.44.35222.0
+-- The Fortran compiler identification is IntelLLVM 2025.3.0 with MSVC-like command-line
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting Fortran compiler ABI info
+-- Detecting Fortran compiler ABI info - done
+-- Determine Intel Fortran Compiler Implicit Link Path
+-- Determine Intel Fortran Compiler Implicit Link Path - done
+-- Check for working Fortran compiler: C:/Program Files (x86)/Intel/oneAPI/compiler/2025.3/bin/ifx.exe - skipped
+-- Configuring done (84.7s)
+-- Generating done (1.5s)
+-- Build files have been written to: C:/code-repositories/ForestVegetationSimulator/bin/FVSbc_CmakeDir
+-- Configuring done (86.9s)
+-- Generating done (0.4s)
+-- Build files have been written to: C:/code-repositories/ForestVegetationSimulator/bin
+
 
 Either of these Cmake commands will begin the creation of VS2010 solution files (suffix: SLN) for _all_ FVS variants, depending on how the GLOB tobuild command is set up in CMakeLists.txt. In Visual Studio parlance, a "solution" creates one or more software systems based on projects that are the components of the solution. In this case of FVS, an executable file is the principal software system that is created, but 3 component DLLs are also created. Each variant's SLN will be placed in a sub-directory whose name is based on the variant name. The example below shows the q-flavor (SQLite version 3) for the FVS-BC variant:
 
