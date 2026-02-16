@@ -87,46 +87,15 @@ Cmake will then begin to build the environment and tools for VS22 for the chosen
 -- Generating done (0.4s)<br />
 -- Build files have been written to: C:/code-repositories/ForestVegetationSimulator/bin<br />
 
-Either of these Cmake commands will begin the creation of VS2010 solution files (suffix: SLN) for _all_ FVS variants, depending on how the GLOB tobuild command is set up in CMakeLists.txt. In Visual Studio parlance, a "solution" creates one or more software systems based on projects that are the components of the solution. In this case of FVS, an executable file is the principal software system that is created, but 3 component DLLs are also created. Each variant's SLN will be placed in a sub-directory whose name is based on the variant name. The example below shows the q-flavor (SQLite version 3) for the FVS-BC variant:
-
-    \MyFvsFiles\trunk\bin\qFVSbc_CmakeDir
-
-FVS variant subdirectories are named with the pattern `FVS**_CmakeDir`, where  `**` is a 2-letter abbreviation for the variant (e.g., 2-letters `ie` for Inland Empire or `ls` for Lake States).
-
-Cmake utilizes two kinds of files to create to create each SLN file. First, it uses a master script file called **CMakeLists.txt** to control the creation of each variant SLN. (You are welcome to inspect this file, but editing it is not recommended for beginners.) This master script file utilizes a set of about 20 files in turn - one for each variant - with names like 'FVSbc_sourceList.txt'. These files need to exist in the `trunk\bin` directory in order to build the variants.
-
-As Cmake creates each variant SLN you will see something like this:
-
-    -- Building for: Visual Studio 10
-    -- tobuild = <...>/trunk/bin/FVSbc_sourceList.txt
-    -- Building FVS variant with VS10/Intel
-    -- The C compiler identification is MSVC 16.0.40219.1
-    -- Check for working C compiler using: Visual Studio 10
-    -- Check for working C compiler using: Visual Studio 10 -- works
-    -- Detecting C compiler ABI info
-    -- Detecting C compiler ABI info - done
-    -- Check for working Fortran compiler using: Visual Studio 10
-    -- Check for working Fortran compiler using: Visual Studio 10  -- works
-    -- Detecting Fortran compiler ABI info
-    -- Detecting Fortran compiler ABI info - done
-    -- Determine Intel Fortran Compiler Implicit Link Path
-    -- Determine Intel Fortran Compiler Implicit Link Path -- done
-    -- Checking whether ifort supports Fortran 90
-    -- Checking whether ifort supports Fortran 90 -- yes
-    -- slfn = FVSbc_sourceList.txt prgName= FVSbc
-    -- FVSvariant = FVSbc
-    -- Configuring done
-    -- Generating done
-    -- Build files have been written to: <...>/trunk/bin/FVSbc_CmakeDir
-    -- Configuring done
-    -- Generating done
-    -- Build files have been written to: <...>/trunk/bin
-
-When that is complete, you can proceed to customize each variant SLN file to build FVS. You only need to repeat the step of creating an SLN file if the underlying set of FVS source files change. Afterward, you can just rebuild the variants you need, based on periodic updates to the source code.
+In Visual Studio terminology, a "solution" (file suffix: SLN) is a master file that orchestrates the compiling of the FVS source files into component DLLs, ultimately creating an executable program. Cmake creates FVS variant subdirectories named with the pattern `FVS**_CmakeDir`, where  `**` is a 2-letter abbreviation for the variant (e.g., `bc` for BC or `pn` for Pacific Northwest). In this example the variant SLN is created and placed here:
+ 
+C:/code-repositories/ForestVegetationSimulator/bin/FVSbc_CmakeDir
+ 
+Cmake utilizes two kinds of input files to create to create each SLN file. First, it uses a master script file called **CMakeLists.txt** (already described) to control the creation of variant SLNs. Second it uses a file that lists all the source code files needed by the variant. In this example the source code listing file is **FVSbc_sourceList.txt”. These two files should not be edited without having a backup!
 
 ## Building the Executable for Development &amp; Debugging
 
-Using Windows Explorer, navigate to the directory containing the variant SLN file you wish to work with. In the example that follows the BC variant (`bc`) is used throughout, and the SLN file will be located here:
+Once the SLN has been created you can proceed to customizing the environment for development and debugging. Using Windows Explorer, navigate to the directory containing the variant SLN file you wish to work with. In the example that follows the BC variant (`bc`) is used throughout, and the SLN file will be located here:
 
     \MyFvsFiles\trunk\bin\FVSbc_CmakeDir\FVS.sln
 
