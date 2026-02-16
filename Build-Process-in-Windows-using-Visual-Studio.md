@@ -51,13 +51,13 @@ Once you have navigated to this directory you are ready to use Cmake to create a
 
 20   # --- 2. VARIANT PROCESSING LOGIC ---<br />
 21   # Define which variant to build (e.g., FVSpn, FVSbc)<br />
-22   file(GLOB tobuild FVSbc_sourceList.txt)<br />
+22   file(GLOB tobuild **FVSbc_sourceList.txt**)<br />
 
 Next, type the following at the command line (including the '.' at the end):
 
-Cmake -G"Visual Studio 17 2022" .
+    cmake -G"Visual Studio 17 2022" .
 
-Cmake will then begin to build the environment and tools for VS22 for the chosen variant. If this does not happen automatically, please post the problem so that it can be resolved. As the VS22 solution is created, the command-line environment will echo a number of actions and internal checks.
+Cmake will then begin to build the environment and tools for VS22 for the chosen variant. If this does not happen automatically, please post the problem so that it can be resolved. As the VS22 solution is created, the command-line environment will echo a number of actions and internal checks. (Long lines below have been truncated.)
 
 -- CMake version: 4.2.1<br />
 -- Building FVS for Windows (Visual Studio/Intel)<br />
@@ -72,7 +72,7 @@ Cmake will then begin to build the environment and tools for VS22 for the chosen
 -- Detecting C compile features - done<br />
 -- Detecting CXX compiler ABI info<br />
 -- Detecting CXX compiler ABI info - done<br />
--- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/2022/... br />
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/2022/... <br />
 -- Detecting CXX compile features<br />
 -- Detecting CXX compile features - done<br />
 -- Detecting Fortran compiler ABI info<br />
@@ -91,28 +91,28 @@ In Visual Studio parlance a "solution" (file suffix: SLN) is a master file that 
  
 C:/code-repositories/ForestVegetationSimulator/bin/FVSbc_CmakeDir
  
-Cmake utilizes two kinds of input files to create to create each SLN file. First, it uses a master script file called **CMakeLists.txt** (already described) to control the creation of variant SLNs. Second it uses a file that lists all the source code files needed by the variant. In this example the source code listing file is **FVSbc_sourceList.txt”**. These two files should not be edited without having a backup!
+Cmake utilizes two kinds of input files to create to create each SLN file. First, it uses a master script file called **CMakeLists.txt** (already described) to control the creation of variant SLNs. Second it uses a file that lists all the source code files needed by the variant. In this example the source code listing file is **FVSbc_sourceList.txt**. These two files should not be edited without having a backup!
 
 ## Building the Executable for Development &amp; Debugging
 
 Once the SLN has been created you can proceed to customizing the environment for development and debugging. Using Windows Explorer, navigate to the directory containing the variant SLN file you wish to work with. In the example that follows the BC variant (`bc`) is used throughout, and the SLN file will be located here:
 
-    \MyFvsFiles\trunk\bin\FVSbc_CmakeDir\FVS.sln
+C:/code-repositories/ForestVegetationSimulator/bin/FVSbc_CmakeDir
 
 Double-click on FVS.sln to start Visual Studio. After it starts you will see that the Solution contains the sub-projects shown below:
 
-**Project Name** |  | **Language** | **Output**
----------------- |  | ------------ | ----------
-CMakePredefinedTargets| | \-           | \-
-FVS_bc           | | FORTRAN      | **_FVS_bc.dll_**
-FVSbc            || FORTRAN      | **_FVSbc.exe_**
-FVSfofem         || C/C++            | **_FVSfofem.dll_**
-FVSsql           || C            | _**FVSsql.dll**_
+**Project Name**        | **Language** | **Output**
+----------------------- | ------------ | ----------
+CMakePredefinedTargets  | \-           | \-
+FVS_bc                  | FORTRAN      | FVS_bc.dll
+FVSbc                   | FORTRAN      | FVSbc.exe
+FVSfofem                | C/C++        | FVSfofem.dll
+FVSsql                  | C            | FVSsql.dll
 
+The first listed project is CMakePredefinedTargets. It is used by Visual Studio and Cmake to perform internal checks and should be left as-is. The four 4 later projects beginning with ‘FVS’ contain the source code for the variant. The Visual Studio Solution Explorer tree control will let you see and interact with the source code in each project component. The bulk of the FVS code is in the _FVS_bc_ project, with _FVSfofem_ holding many parts of the FFE and _FVSsql_ holding code that controls low-level connections for SQLite database connectivity. Note that the _FVSbc_ project is different from the -_FVS\_bc_ project. The first builds the final executable; the second builds the DLL which contains most of the model code and is linked to the executable, along with other DLL components.
+ 
+After building the variant with Visual Studio (from the menu: Build > Build Solution) it is easy to speed up the coding and debugging process by providing a response file that incorporates the file names and responses usually entered by typing at the command line. This is easy to do by creating a response file using any valid file name (e.g., 'qbc01.rsp') or alternatively by providing command-line arguments. To set this up, right-click the FVSbc project in the Solution Explorer tree and select **Properties**. From the tree-control highlight **Debugging** and modify the Command Arguments to provide input redirection. 
 
-The Visual Studio Solution Explorer tree control will let you see each project component. You can navigate around this tree control to locate source code of various kinds. The bulk of the FVS code will be in the FVS_bc project.
-
-Before trying to compile the FVSbc variant you should right-click the **FVSbc** project and select **Set as StartUp Project**. It will then appear in bold font (as shown above). Note that the FVSbc project is different from the FVS_bc project. The first of these builds the final executable; the second builds the DLL which contains most of the model code (and is linked to the executable, along with other DLL components).
 
 **This feature of Cmake could use some improvement** The Cmake program does not automatically place the F77 include files in the proper sequence needed to compile correctly. To correct this, you will probably need to edit the order in which these files are accessed. To do this for the BC variant, right click on the FVS_bc component and select Properties > Fortran > General > Additional Include Directories. The select the Edit... option from the drop-down list and re-order the include files as shown below. The moved block of line is shown in bold face:
 
