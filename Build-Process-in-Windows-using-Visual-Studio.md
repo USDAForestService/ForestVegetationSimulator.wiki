@@ -50,7 +50,7 @@ With Windows Explorer navigate to the directory holding the FVS code base and op
  
 C:/code-repositories/ForestVegetationSimulator/bin
 
-Once you have navigated to this directory you are ready to use Cmake to create a VS22 solution file. Unlike the other FVS build-systems the Cmake build-chain does not currently build the entire suite of FVS variants. Only one variant is built at a time. To build the 64-bit version of an FVS variant there are two steps to follow. First, if you want to build a solution for a specific FVS variant and not the default FVS-BC variant, edit Line 22 of the file CMakeLists.txt, substituting the variant you wish to build (e.g., changing FVSbc_sourceList.txt to FVSpn_sourceList.txt to build the FVS-PN variant:
+Once you have navigated to this directory you are ready to use Cmake to create a VS22 solution file. Unlike the other FVS build-systems the Cmake build-chain does not currently build the entire suite of FVS variants. Only one variant is built at a time. To build the 64-bit version of an FVS variant there are two steps to follow. First, if you want to build a solution for a specific FVS variant and not the default FVS-BC variant, edit Line 22 of the file **CMakeLists.txt**, substituting the line to create variant you wish to build (e.g., changing FVSbc_sourceList.txt to FVSpn_sourceList.txt to build the FVS-PN variant):
 
 20   # --- 2. VARIANT PROCESSING LOGIC ---<br />
 21   # Define which variant to build (e.g., FVSpn, FVSbc)<br />
