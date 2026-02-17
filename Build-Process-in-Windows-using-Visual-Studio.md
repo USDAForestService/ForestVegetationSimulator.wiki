@@ -94,13 +94,13 @@ In Visual Studio parlance a "solution" (file suffix: SLN) is a master file that 
  
 C:/code-repositories/ForestVegetationSimulator/bin/FVSbc_CmakeDir
  
-Cmake utilizes two kinds of input files to create to create each SLN file. First, it uses a master script file called **CMakeLists.txt** (already described) to control the creation of variant SLNs. Second it uses a file that lists all the source code files needed by the variant. In this example the source code listing file is **FVSbc_sourceList.txt**. These two files should not be edited without having a backup!
+Cmake utilizes two kinds of input files to create each SLN file. First, it uses a master script file called **CMakeLists.txt** (already described) to control the creation of variant SLNs. Second it uses a file that lists all the source code files needed by the variant. In this example the source code listing file is **FVSbc_sourceList.txt**. These two files should not be edited without having a backup!
 
 ## Building the Executable for Development &amp; Debugging
 
 Once the SLN has been created you can proceed to customizing the environment for development and debugging. Using Windows Explorer, navigate to the directory containing the variant SLN file you wish to work with. In the example that follows the BC variant (`bc`) is used throughout, and the SLN file will be located here:
 
-C:/code-repositories/ForestVegetationSimulator/bin/FVSbc_CmakeDir
+C:/code-repositories/ForestVegetationSimulator/bin/FVSbc_CmakeDir/FVS.sln
 
 Double-click on FVS.sln to start Visual Studio. After it starts you will see that the Solution contains the sub-projects shown below:
 
