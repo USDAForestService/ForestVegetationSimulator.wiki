@@ -109,70 +109,20 @@ FVSbc                   | FORTRAN      | FVSbc.exe
 FVSfofem                | C/C++        | FVSfofem.dll
 FVSsql                  | C            | FVSsql.dll
 
-The first listed project is CMakePredefinedTargets. It is used by Visual Studio and Cmake to perform internal checks and should be left as-is. The four 4 later projects beginning with ‘FVS’ contain the source code for the variant. The Visual Studio Solution Explorer tree control will let you see and interact with the source code in each project component. The bulk of the FVS code is in the _FVS_bc_ project, with _FVSfofem_ holding many parts of the FFE and _FVSsql_ holding code that controls low-level connections for SQLite database connectivity. Note that the _FVSbc_ project is different from the -_FVS\_bc_ project. The first builds the final executable; the second builds the DLL which contains most of the model code and is linked to the executable, along with other DLL components.
+The first listed project is CMakePredefinedTargets. It is used by Visual Studio and Cmake to perform internal checks and should be left as-is. The four 4 later projects beginning with ‘FVS’ contain the source code for the variant. The Visual Studio Solution Explorer tree control will let you see and interact with the source code in each project component. The bulk of the FVS code is in the _FVS\_bc_ project, with _FVSfofem_ holding many parts of the FFE and _FVSsql_ holding code that controls low-level connections for SQLite database connectivity. Note that the _FVSbc_ project is different from the _FVS\_bc_ project. The first builds the final executable; the second builds the DLL which contains most of the model code and is linked to the executable, along with other DLL components.
  
 After building the variant with Visual Studio (from the menu: Build > Build Solution) it is easy to speed up the coding and debugging process by providing a response file that incorporates the file names and responses usually entered by typing at the command line. This is easy to do by creating a response file using any valid file name (e.g., 'qbc01.rsp') or alternatively by providing command-line arguments. To set this up, right-click the FVSbc project in the Solution Explorer tree and select **Properties**. From the tree-control highlight **Debugging** and modify the Command Arguments to provide input redirection. 
-
-
-**This feature of Cmake could use some improvement** The Cmake program does not automatically place the F77 include files in the proper sequence needed to compile correctly. To correct this, you will probably need to edit the order in which these files are accessed. To do this for the BC variant, right click on the FVS_bc component and select Properties > Fortran > General > Additional Include Directories. The select the Edit... option from the drop-down list and re-order the include files as shown below. The moved block of line is shown in bold face:
-
-    C:\open-fvs\trunk\bin\FVSbc_CmakeDir
-    C:\open-fvs\trunk\bin\FVSbc_CmakeDir\$(ConfigurationName)
-    C:\open-fvs\trunk\bin\FVSbc_CmakeDir\..\..\canada\bc
-    C:\open-fvs\trunk\bin\FVSbc_CmakeDir\..\..\canada\bc\$(ConfigurationName)
-    C:\open-fvs\trunk\bin\FVSbc_CmakeDir\..\..\common
-    C:\open-fvs\trunk\bin\FVSbc_CmakeDir\..\..\common\$(ConfigurationName)**
-
-When you start Visual Studio, the first build of the variant should include all projects, but subsequent builds do not need to repeatedly perform the same internal checks. An example of a component that can be excluded after the first build is ZERO_CHECK. This  component only needs to be created once. In Visual Studio such non-essential projects can be unloaded by right-clicking the project and selecting **Unload Project** after the first successful build.  The image shown above shows these to run-once sub-projects as unloaded. After unloading, you can also remove the unloaded projects if you wish.
-
-It is often helpful to further automate the coding and debugging process by providing a response file that reproduces the file names entered by typing at the command line, making it unnecessary to repeatedly type input and output file names. This is easy to do by creating a response file using any valid file name (e.g. 'qbc01.rsp'). Then right-click the FVSbc project in the Solution Explorer tree and select **Properties**. From the tree-control highlight **Debugging** and modify the Command Arguments to provide input redirection.
-
-## Building the Executable in Batch
-
-Assuming you have a command-prompt in this directory:
-
-    \MyFvsFiles\trunk\bin
-
-you can run the command-line batch file shown below to compile Release versions of all variants in the \bin sub-directory. If you wish to modify this batch file for a subset of variants or Debug versions, please make a copy and use your copy.
-
-    BuildAll_VS10.bat
-
 ## Redistributables
-
-FVS executables created with VS2010/Intel - the EXE and 3 DLLs - can be freely distributed to others. If these are provided to users who do not have the Intel Fortran compiler installed (or whose components cannot be found by the PATH variable), the following files will need to be provided. When provided, they can be copied into the directory containing the FVS executable. Please note the restriction on distributing certain _Debug_ DLLs.
-
-**Component**    | **Debug** | **Release** | **Redistributable**
------------------|-----------|-------------| -------------------
-libifcoremd.dll  | X         | X   | Yes
-libifcoremdd.dll | X         |             | No
-libifportmd.dll  | X         | X           | Yes
-libmmdd.dll      | X         |             | No
-libmmd.dll       | X         | X           | Yes
-svml_dispmd.dll  | X         | X           | Yes
-
-On a default Intel installation building a _32-bit_ version of FVS, the release-mode redistributables can be found in one of these locations:
-
-    C:\Program Files\Common Files\Intel\Shared Libraries\redist\ia32\compiler
-    C:\Program Files\Common Files\Intel\ComposerXE-2011\redist\ia32\compiler
-
-On a default Intel installation building a _64-bit_ version of FVS, the release-mode redistributables can be found here:
-
-    C:\Program Files (x86)\Intel\Composer XE\redist\intel64\compiler
-
-The 32- or 64-bit DLL redistributables must match the 32- or 64-bit version of FVS.
-
+ 
+FVS executables created with Visual Studio can be distributed to others, but the complexity of the environment and under-the-hood Intel libraries make it challenging. A better approach is to work with common source code and testing files.
+ 
 ## Switching Between CMake Build Systems
-
-Most of the time you will probably only want to build Visual Studio Solution (SLN) files. However, developers will  sometimes need to test their code on a non-VS2010 system like [MinGW](Build-Process-in-Windows-using-MinGW) or switch between 32- and 64-bit builds. If you need to do this, you should remove these files and directories before attempting to build with an alternative toolchain:
-
+ 
+Most of the time you will probably only want to build Visual Studio Solution (SLN) files. However, developers may sometimes need to test their code on a non Visual Studio environment like [MinGW](Build-Process-in-Windows-using-MinGW). If you need to do this, you should remove these files and directories before attempting to use CMake to build with an alternative toolchain:
+ 
     directory: CMakeFiles
     file: cmake_install.cmake
     file: CMakeCache.txt
-
-These files and directories contain information that is stored by CMake the first time it is run, and will "lock" CMake into always creating VS2010 solutions. Removing them allows CMake to create other kinds of build systems.
-
-## Working with Databases
-
-FVS has recently been updated to adopt the [SQLite](https://www.sqlite.org) open-source database format. SQLite is the standard database used by all the q-flavor variants  (the name of the master file that contains all the variant's source code filenames begins with the letter 'q').  If you wish to interact with a SQLite database, no special drivers are needed; only the q-flavor compiled model. You may need to work with 3rd party  tools to work with SQLite databases.
-
-Earlier non-q versions  can interact with many common database formats: SQL, MS Access, MS Excel and probably others using the ODBC protocols. These non-q flavors require special ODBC software drivers to enable input and output, and there are some limitations based on combinations of operating system, FVS tool chain and 32/64 bit versions of drivers. In all cases, there is a greater chance of first-time success if there is consistency in the use of 32- or 64-bit components, as these are the configurations that have been tested. That said, FVS support for  legacy non-q database I/O is receiving less emphasis than the q-flavor variants using SQLite. If you wish to interact with a SQL database file using a 32- or 64-bit VS2010/Intel build of FVS, 32- and 64-bit versions of the **SQLite3** database software for can be found [here](http://www.ch-werner.de/sqliteodbc). Installation of this software creates a System DSN ODBC driver that can interact with SQLite3 databases having a default `.db` filename suffix.  If 32- or 64-bit Microsoft Office software is installed on your computer, it is also possible to interact directly with Excel and Access files, as described in the FVS Database Extension [documentation](https://www.fs.usda.gov/fmsc/ftp/fvs/docs/gtr/DBSUserGuide.pdf). This documentation also describes how to customize database connection parameters. It may be possible to mix 32- and 64-bit versions of FVS and Microsoft Office drivers, but this has not been tested. The Windows OS does not permit simultaneous installation of both 32- and 64-bit ODBC drivers for Excel or Access.
+ 
+These files and directories contain information that is stored by CMake the first time it is run, and will "lock" CMake into always creating VS22 solutions. Removing them allows CMake to create other kinds of build systems.
+ 
