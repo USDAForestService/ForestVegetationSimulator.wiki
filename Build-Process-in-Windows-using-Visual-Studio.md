@@ -46,13 +46,13 @@ C:/code-repositories/ForestVegetationSimulator
 
 ## Building the Visual Studio Solution with Cmake
 
-With Windows Explorer navigate to the directory holding the FVS code base. Right-click and select Terminal window to open a command-line window. Assuming you have the FVS code base installed as shown above, change directory to the `/bin` directory:
+With Windows Explorer navigate to the directory holding your downloaded code base. Assuming you downloaded as shown above, change directory to the `/bin` directory:
  
 C:/code-repositories/ForestVegetationSimulator/bin
 
-Once your command-line session is in this directory you are ready to use Cmake to create a VS22 solution. Unlike the other FVS build-systems the Cmake build-chain does not currently build the entire suite of FVS variants: only one variant is built at a time.
+Right-click anywhere in the Explorer window and select Terminal to open a command line window. Once you are in this directory you are ready to use Cmake to create a VS22 solution. Unlike the other FVS build-systems the Cmake build-chain does not currently build the entire suite of FVS variants: only one variant is built at a time.
 
-To build the FVS variant there are two steps to follow. First, if you want to build a solution for a specific FVS variant and not the default FVS-BC variant, edit Line 22 of the file **CMakeLists.txt**, changing the line to create the variant you wish to build (e.g., changing FVSbc_sourceList.txt to FVSpn_sourceList.txt to build the FVS-PN variant):
+To build the FVS variant there are two steps to follow. First, if you want to build a solution for a specific FVS variant and not the default FVS-BC variant, edit Line 22 of the file **CMakeLists.txt**, changing the line to specify the variant you wish to build. For example, using the collection of FVS??_sourceList.txt files as your template, you can change FVSbc_sourceList.txt to FVSpn_sourceList.txt to build the FVS-PN variant:
 
 20   # --- 2. VARIANT PROCESSING LOGIC ---<br />
 21   # Define which variant to build (e.g., FVSpn, FVSbc)<br />
