@@ -30,9 +30,11 @@ Click on the filename to begin installation. During the installation of Visual S
 Click on the filename to begin installation. During the installation of OneAPI you will need to check the box verifying that you have VS22 installed. This will ensure that the IDE linkages are provided by Intel to Visual Studio. Next ensure that you are installing both the Base Toolkit and the HPC Toolkit. The Base Toolkit is a prerequisite for most other Intel components and includes the necessary core libraries. The HPC Toolkit is needed to include the Fortran and C++ compilers.
 
 **Cmake (Version 4.2.1) ([Download](https://drive.google.com/file/d/138z8K3YfcU1AnqpeF8IHF7A3aw8iYpjY/view?usp=sharing))**
-Click on the filename to begin installation. This Cmake release supports the most recent versions of VS22 and Intel OneAPI. During installation, use the option to “C++ Cmake tools for Windows” to integrate with the Visual Studio. If requested, select the option the “Add Cmake to the system PATH”.
+Click on the filename to begin installation. This Cmake release supports the most recent versions of VS22 and Intel OneAPI. During installation, select the option “C++ Cmake tools for Windows” to enable integration with Visual Studio. If requested, select the option the “Add Cmake to the system PATH”.
 
-Your development work will likely mean that you will eventually merge your work into the trunk code. Please see the [Testing](Testing) wiki to learn about the requirements for testing model behavior prior to integrating code. Note that creating and running FVS tests requires the following (Unix) utilities: `make, echo, grep, diff` and `rm`. Also note that FVS builds made with `make` remain the gold standard for FVS users. Builds made with Visual Studio must therefore provide the same responses to the test cases.
+Your development work will likely mean that you will eventually merge your work into the trunk code. Please see the [Testing](Testing) wiki to learn about the requirements for testing model behavior prior to integrating code. Note that creating and running FVS tests requires the following (Unix) utilities: `make, echo, grep, diff` and `rm`.
+
+Also note that FVS builds made with `make` remain the gold standard for FVS users and integration with FVSonline. Builds made with Visual Studio must therefore provide the same responses to the test cases.
 
 ## Getting the Source Files
 
