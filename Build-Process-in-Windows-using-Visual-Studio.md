@@ -3,13 +3,13 @@ _Don Robinson, [ESSA Technologies](http://www.essa.com), February 2026_
 **UPDATE**<br/> 
 _This page is being updated to reflect the development of modern Visual Studio tools to build, develop and debug FVS variants. Early versions of Visual Studio 2010 and the companion Intel 2011 Fortran compiler originally developed to work with FVS are now virtually impossible to find, and this update will document the use of current free tools: Visual Studio 2022 (Version 17), Intel OneAPI (Version 2025.3) and Cmake (Version 4.2.1). The content on this page is currently in **DRAFT** format. We expect to have a finalized update available by the end of March, 2026, at which point this note will be removed._
 
-This wiki documents the process of using Microsoft Visual Studio 2022 on a Windows PC so you can build, develop, test and debug FVS executables from the source files. The installation and configuration of the Visual Studio environment and related tools are described below, and create 64-bit FVS variants under Windows 10/11. Other software configurations may be possible, but only the 64-bit builds made with Visual Studio 2022 under Windows 10/11 have been tested. For more information on the build process, including information for builds on other platforms please refer to [building FVS in a Unix environment](Build-Process-in-Unix-Cmake), [building in Windows with Cmake](Build-Process-in-Windows-using-Cmake) or the [FAQ](FAQ).
+This page documents the process of using Microsoft Visual Studio 2022 on a Windows PC to build, develop, test and debug FVS executables from the source files. The installation and configuration of the Visual Studio environment and related tools are described below, and create 64-bit FVS variants under Windows 10/11. Other software configurations may be possible, but only 64-bit builds made with Visual Studio 2022 under Windows 10/11 have been tested. For more information on the build process, including information for builds on other platforms please refer to [building FVS in a Unix environment](Build-Process-in-Unix-Cmake), [building in Windows with Cmake](Build-Process-in-Windows-using-Cmake) or the [FAQ](FAQ).
 
 ## Contents
 
 * Getting the Necessary Tools
 * Getting the Source Files
-* Building the Visual Studio Solution (SLN) with Cmake
+* Building the Visual Studio Solution with Cmake
 * Building the Executable for Development &amp; Debugging
 * Building the Executable in Batch
 * Redistributables
@@ -17,9 +17,9 @@ This wiki documents the process of using Microsoft Visual Studio 2022 on a Windo
 
 ## Getting the Necessary Tools
 
-You will need Administrator privileges to install the necessary tools, so ensure you have that before proceeding. You will also need about 5gb of storage for the install packs and installed software. Finally, the install packs listed below are stored on a Google drive and you may see virus-related warnings before downloading. 
+You will need Administrator privileges to install the necessary tools, so ensure you have that before proceeding. You will also need about 5gb of storage for the install packs and installed software. Finally, the install packs listed below are stored on a Google drive and you may see virus-related precautionary warnings before downloading. 
 
-Visual Studio provides a modern and intuitive environment for developing and debugging FVS. Three free software tools are required:  **Microsoft Visual Studio 2022** (“VS22”), **Intel OneAPI** and **Cmake**. Because these tools depend on one another and because each is under quasi-independent development, there is no guarantee that arbitrary combinations of all releases of all tools - past present and future - will work together.  For this reason we recommend using the versions noted on this page. The executable install packs in the hyperlinks below have all been downloaded from their official download page and reposted to our private location, and have been tested and shown to work together. It is sometimes possible to have different versions of a tool installed (e.g. Visual Studio 2017 and 2022). We caution that this adds complexity to the configuration of your computer, and this page does not describe those situations or problems that may occur.
+Visual Studio provides an intuitive environment for developing and debugging FVS. Three free software tools are required:  **Microsoft Visual Studio 2022** (“VS22”), **Intel OneAPI** and **Cmake**. Because these tools depend on one another and because each is under quasi-independent development, there is no guarantee that arbitrary combinations of all releases of all tools - past present and future - will work together.  For this reason we recommend using the versions noted on this page. The executable install packs in the hyperlinks below have all been downloaded from their official download page and reposted to our private location, and have been tested and shown to work together. It is sometimes possible to have different versions of a tool installed (e.g. Visual Studio 2017 and 2022). We caution that this adds complexity to the configuration of your computer, and this page does not describe those situations or problems that may occur.
 
 To ensure the smooth integration of Visual Studio, Intel OneAPI and Cmake, you should follow the installation sequence shown below. Installing Visual Studio _**before**_ the Intel toolkit is critical because the Intel installer detects existing Visual Studio versions as it installs the necessary IDE plug-ins and compiler integrations. Installation of Cmake does not depend on either Visual Studio or Intel products being installed beforehand.
 
@@ -42,23 +42,25 @@ Please visit [Downloading Source Code](Downloading-Source-Code) to find out abou
 
 In the case of the two Canadian FVS variants (FVS-BC and FVS-ON) the source code is not currently synchronized with the GitHub code base and cannot be forked or cloned from the official repository. If you want to build either of these variants the relevant FVS code base is found at this [link](https://drive.google.com/drive/folders/14pqzy46Iys2z7xw7pugH_bBSHBY6VrOS?usp=sharing).
 
-Using either GitHub or the stand-alone Canadian variant repository as your source, the FVS code can be downloaded to your local computer as described on the [Downloading Source Code](Downloading-Source-Code) page. For consistency the examples on this page assume that you place the base of the source code in this directory.
+Using either GitHub or the stand-alone Canadian variant repository as your source, the FVS code can be downloaded as described on the [Downloading Source Code](Downloading-Source-Code) page. For consistency, the examples on this page assume that you place the base of the source code in this directory:
 
 C:/code-repositories/ForestVegetationSimulator
 
-## Building the Visual Studio Solution (SLN) with Cmake
+## Building the Visual Studio Solution with Cmake
 
-With Windows Explorer navigate to the directory holding the FVS code base and open a command prompt terminal window  (commonly Windows PowerShell). Assuming you have the FVS code base installed as shown above, navigate to the `/bin` directory.
+With Windows Explorer navigate to the directory holding the FVS code base. Right-click and select Terminal window to open a command-line window. Assuming you have the FVS code base installed as shown above, change directory to the `/bin` directory:
  
 C:/code-repositories/ForestVegetationSimulator/bin
 
-Once you have navigated to this directory you are ready to use Cmake to create a VS22 solution file. Unlike the other FVS build-systems the Cmake build-chain does not currently build the entire suite of FVS variants. Only one variant is built at a time. To build the 64-bit version of an FVS variant there are two steps to follow. First, if you want to build a solution for a specific FVS variant and not the default FVS-BC variant, edit Line 22 of the file **CMakeLists.txt**, substituting the line to create variant you wish to build (e.g., changing FVSbc_sourceList.txt to FVSpn_sourceList.txt to build the FVS-PN variant):
+Once your command-line session is in this directory you are ready to use Cmake to create a VS22 solution. Unlike the other FVS build-systems the Cmake build-chain does not currently build the entire suite of FVS variants: only one variant is built at a time.
+
+To build the FVS variant there are two steps to follow. First, if you want to build a solution for a specific FVS variant and not the default FVS-BC variant, edit Line 22 of the file **CMakeLists.txt**, substituting the line to create variant you wish to build (e.g., changing FVSbc_sourceList.txt to FVSpn_sourceList.txt to build the FVS-PN variant):
 
 20   # --- 2. VARIANT PROCESSING LOGIC ---<br />
 21   # Define which variant to build (e.g., FVSpn, FVSbc)<br />
 22   file(GLOB tobuild **FVSbc_sourceList.txt**)<br />
 
-Next, type the following at the command line (including the '.' at the end):
+Next type the following at the command line (including the '.' at the end):
 
     cmake -G"Visual Studio 17 2022" .
 
