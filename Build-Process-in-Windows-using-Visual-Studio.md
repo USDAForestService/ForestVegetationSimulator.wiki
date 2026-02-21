@@ -11,9 +11,7 @@ This page documents the process of using Microsoft Visual Studio 2022 on a Windo
 * Getting the Source Files
 * Building the Visual Studio Solution with Cmake
 * Building the Executable for Development &amp; Debugging
-* Building the Executable in Batch
-* Redistributables
-* Switching Between CMake Build Systems
+* Switching Between Cmake Build Systems
 
 ## Getting the Necessary Tools
 
@@ -54,7 +52,7 @@ C:/code-repositories/ForestVegetationSimulator/bin
 
 Once your command-line session is in this directory you are ready to use Cmake to create a VS22 solution. Unlike the other FVS build-systems the Cmake build-chain does not currently build the entire suite of FVS variants: only one variant is built at a time.
 
-To build the FVS variant there are two steps to follow. First, if you want to build a solution for a specific FVS variant and not the default FVS-BC variant, edit Line 22 of the file **CMakeLists.txt**, substituting the line to create variant you wish to build (e.g., changing FVSbc_sourceList.txt to FVSpn_sourceList.txt to build the FVS-PN variant):
+To build the FVS variant there are two steps to follow. First, if you want to build a solution for a specific FVS variant and not the default FVS-BC variant, edit Line 22 of the file **CMakeLists.txt**, changing the line to create the variant you wish to build (e.g., changing FVSbc_sourceList.txt to FVSpn_sourceList.txt to build the FVS-PN variant):
 
 20   # --- 2. VARIANT PROCESSING LOGIC ---<br />
 21   # Define which variant to build (e.g., FVSpn, FVSbc)<br />
@@ -64,41 +62,41 @@ Next type the following at the command line (including the '.' at the end):
 
     cmake -G"Visual Studio 17 2022" .
 
-Cmake will then begin to build the environment and tools for VS22 for the chosen variant. If this does not happen automatically, please post the problem so that it can be resolved. As the VS22 solution is created, the command-line environment will echo a number of actions and internal checks. (Long lines below have been truncated.)
+Cmake will then begin to build the environment and tools for VS22 for the chosen variant. If this does not happen automatically, please post the problem so that it can be resolved. As the VS22 solution is created the command-line environment will echo a number of actions and internal checks. (Long lines below have been truncated.)
 
--- CMake version: 4.2.1<br />
--- Building FVS for Windows (Visual Studio/Intel)<br />
--- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26200.<br />
--- The C compiler identification is MSVC 19.44.35222.0<br />
--- The CXX compiler identification is MSVC 19.44.35222.0<br />
--- The Fortran compiler identification is IntelLLVM 2025.3.0 with MSVC-like command-line<br />
+-- CMake version: 4.2.1<br/>
+-- Building FVS for Windows (Visual Studio/Intel)<br/>
+-- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26200.<br/>
+-- The C compiler identification is MSVC 19.44.35222.0<br/>
+-- The CXX compiler identification is MSVC 19.44.35222.0<br/>
+-- The Fortran compiler identification is IntelLLVM 2025.3.0 with MSVC-like command-line<br/>
 -- Detecting C compiler ABI info<br />
--- Detecting C compiler ABI info - done<br />
--- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/2022/... <br />
+-- Detecting C compiler ABI info - done<br/>
+-- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/2022/... <br/>
 -- Detecting C compile features<br />
--- Detecting C compile features - done<br />
--- Detecting CXX compiler ABI info<br />
--- Detecting CXX compiler ABI info - done<br />
--- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/2022/... <br />
+-- Detecting C compile features - done<br/>
+-- Detecting CXX compiler ABI info<br/>
+-- Detecting CXX compiler ABI info - done<br/>
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/2022/... <br/>
 -- Detecting CXX compile features<br />
--- Detecting CXX compile features - done<br />
--- Detecting Fortran compiler ABI info<br />
--- Detecting Fortran compiler ABI info - done<br />
+-- Detecting CXX compile features - done<br/>
+-- Detecting Fortran compiler ABI info<br/>
+-- Detecting Fortran compiler ABI info - done<br/>
 -- Determine Intel Fortran Compiler Implicit Link Path<br />
--- Determine Intel Fortran Compiler Implicit Link Path - done<br />
+-- Determine Intel Fortran Compiler Implicit Link Path - done<br/>
 -- Check for working Fortran compiler: C:/Program Files (x86)/Intel/oneAPI/compiler/... <br />
--- Configuring done (84.7s)<br />
--- Generating done (1.5s)<br />
--- Build files have been written to: C:/code-repositories/ForestVegetationSimulator... <br />
--- Configuring done (86.9s)<br />
--- Generating done (0.4s)<br />
--- Build files have been written to: C:/code-repositories/ForestVegetationSimulator/bin<br />
+-- Configuring done (84.7s)<br/>
+-- Generating done (1.5s)<br/>
+-- Build files have been written to: C:/code-repositories/ForestVegetationSimulator... <br/>
+-- Configuring done (86.9s)<br/>
+-- Generating done (0.4s)<br/>
+-- Build files have been written to: C:/code-repositories/ForestVegetationSimulator/bin<br/>
 
 In Visual Studio parlance a "solution" (file suffix: SLN) is a master file that orchestrates the compiling of the FVS source files into component DLLs, ultimately creating an executable program. Cmake creates FVS variant subdirectories named with the pattern `FVS**_CmakeDir`, where  `**` is a 2-letter abbreviation for the variant (e.g., `bc` for BC or `pn` for Pacific Northwest). In this example the variant SLN is created and placed here:
  
 C:/code-repositories/ForestVegetationSimulator/bin/FVSbc_CmakeDir
  
-Cmake utilizes two kinds of input files to create each SLN file. First, it uses a master script file called **CMakeLists.txt** (already described) to control the creation of variant SLNs. Second it uses a file that lists all the source code files needed by the variant. In this example the source code listing file is **FVSbc_sourceList.txt**. These two files should not be edited without having a backup!
+Cmake utilizes two kinds of input files to create each SLN file. (These two files should not be edited without having a backup!) First, it uses a master script file called **CMakeLists.txt** (already described) to control the creation of variant SLNs. Second it uses a file that lists all the source code files needed by the variant. In this example the source code listing file is **FVSbc_sourceList.txt**.
 
 ## Building the Executable for Development &amp; Debugging
 
@@ -118,7 +116,7 @@ FVSsql                  | C            | FVSsql.dll
 
 The first listed project is CMakePredefinedTargets. It is used by Visual Studio and Cmake to perform internal checks and should be left as-is. The four 4 later projects beginning with ‘FVS’ contain the source code for the variant. The Visual Studio Solution Explorer tree control will let you see and interact with the source code in each project component. The bulk of the FVS code is in the _FVS\_bc_ project, with _FVSfofem_ holding many parts of the FFE and _FVSsql_ holding code that controls low-level connections for SQLite database connectivity. Note that the _FVSbc_ project is different from the _FVS\_bc_ project. The first builds the final executable; the second builds the DLL which contains most of the model code and is linked to the executable, along with other DLL components.
  
-After building the variant with Visual Studio (from the menu: Build > Build Solution) it is easy to speed up the coding and debugging process by providing a response file that incorporates the file names and responses usually entered by typing at the command line. This is easy to do by creating a response file using any valid file name (e.g., 'qbc01.rsp') or alternatively by providing [command-line arguments](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-Command-Line). To set this up, right-click the _FVSbc_ project in the Solution Explorer tree and select **Properties**. From the tree-control highlight **Debugging** and modify the Command Arguments to provide input redirection. 
+After building the variant with Visual Studio (from the menu: Build > Build Solution) it is easy to speed up the coding and debugging process by automatically providing a [command-line argument](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-Command-Line). To set this up, right-click the _FVSbc_ project in the Solution Explorer tree and select **Properties**. From the tree-control highlight **Debugging** and modify the Command Arguments to provide input redirection. 
 ## Redistributables
  
 FVS executables created with Visual Studio can be distributed to others, but the complexity of the environment and under-the-hood Intel libraries make it challenging. A better approach is to work with common source code and testing files.
