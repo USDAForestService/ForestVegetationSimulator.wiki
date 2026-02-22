@@ -11,6 +11,7 @@ This page documents the process of using Microsoft Visual Studio 2022 on a Windo
 * Getting the Source Files
 * Building the Visual Studio Solution with Cmake
 * Building the Executable for Development &amp; Debugging
+* Redistributables
 * Switching Between Cmake Build Systems
 
 ## Getting the Necessary Tools
@@ -54,9 +55,9 @@ Right-click anywhere in the Explorer window and select "Open in Terminal" to ope
 
 To build the FVS variant there are two steps to follow. First, if you want to build a solution for a specific FVS variant and not the default FVS-BC variant, edit Line 22 of the file **CMakeLists.txt**, changing the line to specify the variant you wish to build. For example, using the collection of FVS??_sourceList.txt files as your template, you can change FVSbc_sourceList.txt to FVSpn_sourceList.txt to build the FVS-PN variant:
 
-20   # --- 2. VARIANT PROCESSING LOGIC ---<br />
-21   # Define which variant to build (e.g., FVSpn, FVSbc)<br />
-22   file(GLOB tobuild **FVSbc_sourceList.txt**)<br />
+20   # --- 2. VARIANT PROCESSING LOGIC ---<br/>
+21   # Define which variant to build (e.g., FVSpn, FVSbc)<br/>
+22   file(GLOB tobuild **FVSbc_sourceList.txt**)<br/>
 
 Next type the following at the command line (including the '.' at the end):
 
@@ -70,7 +71,7 @@ Cmake will then begin to build the environment and tools for VS22 for the chosen
 -- The C compiler identification is MSVC 19.44.35222.0<br/>
 -- The CXX compiler identification is MSVC 19.44.35222.0<br/>
 -- The Fortran compiler identification is IntelLLVM 2025.3.0 with MSVC-like command-line<br/>
--- Detecting C compiler ABI info<br />
+-- Detecting C compiler ABI info<br/>
 -- Detecting C compiler ABI info - done<br/>
 -- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/2022/... <br/>
 -- Detecting C compile features<br />
@@ -78,13 +79,13 @@ Cmake will then begin to build the environment and tools for VS22 for the chosen
 -- Detecting CXX compiler ABI info<br/>
 -- Detecting CXX compiler ABI info - done<br/>
 -- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/2022/... <br/>
--- Detecting CXX compile features<br />
+-- Detecting CXX compile features<br/>
 -- Detecting CXX compile features - done<br/>
 -- Detecting Fortran compiler ABI info<br/>
 -- Detecting Fortran compiler ABI info - done<br/>
--- Determine Intel Fortran Compiler Implicit Link Path<br />
+-- Determine Intel Fortran Compiler Implicit Link Path<br/>
 -- Determine Intel Fortran Compiler Implicit Link Path - done<br/>
--- Check for working Fortran compiler: C:/Program Files (x86)/Intel/oneAPI/compiler/... <br />
+-- Check for working Fortran compiler: C:/Program Files (x86)/Intel/oneAPI/compiler/... <br/>
 -- Configuring done (84.7s)<br/>
 -- Generating done (1.5s)<br/>
 -- Build files have been written to: C:/code-repositories/ForestVegetationSimulator... <br/>
@@ -114,9 +115,11 @@ FVSbc                   | FORTRAN      | FVSbc.exe
 FVSfofem                | C/C++        | FVSfofem.dll
 FVSsql                  | C            | FVSsql.dll
 
-The first listed project is CMakePredefinedTargets. It is used by Visual Studio and Cmake to perform internal checks and should be left as-is. The four 4 later projects beginning with ‘FVS’ contain the source code for the variant. The Visual Studio Solution Explorer tree control will let you see and interact with the source code in each project component. The bulk of the FVS code is in the _FVS\_bc_ project, with _FVSfofem_ holding many parts of the FFE and _FVSsql_ holding code that controls low-level connections for SQLite database connectivity. Note that the _FVSbc_ project is different from the _FVS\_bc_ project. The first builds the final executable; the second builds the DLL which contains most of the model code and is linked to the executable, along with other DLL components.
+The first listed project is CMakePredefinedTargets. It is used by Visual Studio and Cmake to perform internal checks and should be left as-is. The four 4 projects beginning with ‘FVS’ contain the source code for the variant. The Visual Studio Solution Explorer tree control lets you see and interact with the source code in each project component. The bulk of the FVS code is in the _FVS\_bc_ project, with _FVSfofem_ holding many parts of the FFE and _FVSsql_ holding code that controls low-level connections for SQLite database connectivity. Note that the _FVSbc_ project is different from the _FVS\_bc_ project. The first builds the final executable; the second builds the DLL which contains most of the model code and is linked to the executable, along with other DLL components.
  
-After building the variant with Visual Studio (from the menu: Build > Build Solution) it is easy to speed up the coding and debugging process by automatically providing a [command-line argument](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-Command-Line). To set this up, right-click the _FVSbc_ project in the Solution Explorer tree and select **Properties**. From the tree-control highlight **Debugging** and modify the Command Arguments to provide input redirection. 
+After building the variant with Visual Studio (from the menu: Build > Build Solution) it is easy to speed up the coding and debugging process by automatically providing a [command-line argument](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-Command-Line). To set this up, right-click the _FVSbc_ project in the Solution Explorer tree and select **Properties**. From the tree-control highlight **Debugging** and modify the Command Argument to provide input redirection. If you have an FVS keyword file called **mytest.key** in the `/bin` then the command line argument is
+
+--keywordfile=\"mytest.key\"
 
 ## Redistributables
  
