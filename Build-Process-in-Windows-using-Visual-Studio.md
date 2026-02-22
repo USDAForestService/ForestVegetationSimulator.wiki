@@ -123,7 +123,7 @@ Once the SLN has been created you can customize your Visual Studio environment f
 
 ## Redistributables
  
-FVS executables created with Visual Studio can be distributed to others, but the complexity of the environment and under-the-hood Intel libraries make it challenging. Fore sharing code the best approach is to work with common source code and testing files. For sharing executables the recommended approach is to build the variant using the [make] [https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Windows-Using-make] build system, which results in the simplest output one EXE and one DLL.
+FVS executables created with Visual Studio can be distributed to others, but the complexity of the environment and under-the-hood Intel libraries make it challenging. Fore sharing code the best approach is to work with common source code and testing files. For sharing executables the recommended approach is to build the variant using the [make] (https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Windows-Using-make) build system, which results in the simplest output one EXE and one DLL.
 
 ## Switching Between CMake Build Systems
  
