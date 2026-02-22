@@ -50,7 +50,7 @@ With Windows Explorer navigate to the directory holding your downloaded code bas
  
 C:/code-repositories/ForestVegetationSimulator/bin
 
-Then right-click anywhere in the Explorer window and select Terminal to open a command line window in the directory. Once you are in this directory you are ready to use Cmake to create a VS22 solution. Unlike the other FVS build-systems the Cmake build-chain does not currently build the entire suite of FVS variants: only one variant is built at a time.
+Right-click anywhere in the Explorer window and select "Open in Terminal" to open a command line window in the directory. Once you are in this directory you are ready to use Cmake to create a VS22 solution. Unlike the other FVS build-systems the Cmake build-chain does not currently build the entire suite of FVS variants: only one variant is built at a time.
 
 To build the FVS variant there are two steps to follow. First, if you want to build a solution for a specific FVS variant and not the default FVS-BC variant, edit Line 22 of the file **CMakeLists.txt**, changing the line to specify the variant you wish to build. For example, using the collection of FVS??_sourceList.txt files as your template, you can change FVSbc_sourceList.txt to FVSpn_sourceList.txt to build the FVS-PN variant:
 
@@ -104,7 +104,7 @@ Once the SLN has been created you can proceed to customizing the environment for
 
 C:/code-repositories/ForestVegetationSimulator/bin/FVSbc_CmakeDir/FVS.sln
 
-Double-click on FVS.sln to start Visual Studio. After it starts you will see that the Solution contains the sub-projects shown below:
+Double-click on FVS.sln to start Visual Studio. After it starts you will see that the Solution contains the sub-projects shown below. The table shows the project name, programming language and output file after building:
 
 **Project Name**        | **Language** | **Output**
 ----------------------- | ------------ | ----------
@@ -117,6 +117,7 @@ FVSsql                  | C            | FVSsql.dll
 The first listed project is CMakePredefinedTargets. It is used by Visual Studio and Cmake to perform internal checks and should be left as-is. The four 4 later projects beginning with ‘FVS’ contain the source code for the variant. The Visual Studio Solution Explorer tree control will let you see and interact with the source code in each project component. The bulk of the FVS code is in the _FVS\_bc_ project, with _FVSfofem_ holding many parts of the FFE and _FVSsql_ holding code that controls low-level connections for SQLite database connectivity. Note that the _FVSbc_ project is different from the _FVS\_bc_ project. The first builds the final executable; the second builds the DLL which contains most of the model code and is linked to the executable, along with other DLL components.
  
 After building the variant with Visual Studio (from the menu: Build > Build Solution) it is easy to speed up the coding and debugging process by automatically providing a [command-line argument](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-Command-Line). To set this up, right-click the _FVSbc_ project in the Solution Explorer tree and select **Properties**. From the tree-control highlight **Debugging** and modify the Command Arguments to provide input redirection. 
+
 ## Redistributables
  
 FVS executables created with Visual Studio can be distributed to others, but the complexity of the environment and under-the-hood Intel libraries make it challenging. A better approach is to work with common source code and testing files.
