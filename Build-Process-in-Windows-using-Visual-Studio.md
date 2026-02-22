@@ -51,7 +51,7 @@ With Windows Explorer navigate to the directory holding your downloaded code bas
  
 C:/code-repositories/ForestVegetationSimulator/bin
 
-Right-click anywhere in the Explorer window and select "Open in Terminal" to open a command line window in the directory. Once you are in this directory you are ready to use Cmake to create a VS22 solution. Unlike the other FVS build-systems the Cmake build-chain does not currently build the entire suite of FVS variants: only one variant is built at a time.
+Once you are in this directory you are ready to use Cmake to create a VS22 solution. Right-click anywhere in the Explorer window and select "Open in Terminal" to open a command line window in the directory. Unlike the other FVS build-systems the Cmake build-chain does not currently build the entire suite of FVS variants: only one variant is built at a time.
 
 To build the FVS variant there are two steps to follow. First, if you want to build a solution for a specific FVS variant and not the default FVS-BC variant, edit Line 22 of the file **CMakeLists.txt**, changing the line to specify the variant you wish to build. For example, using the collection of FVS??_sourceList.txt files as your template, you can change FVSbc_sourceList.txt to FVSpn_sourceList.txt to build the FVS-PN variant:
 
