@@ -101,7 +101,7 @@ Cmake utilizes two kinds of input files to create each SLN file. (These two file
 
 ## Building the Executable for Development &amp; Debugging
 
-Once the SLN has been created you can proceed to customizing the environment for development and debugging. Using Windows Explorer, navigate to the directory containing the variant SLN file you wish to work with. In the example that follows the BC variant (`bc`) is used throughout, and the SLN file will be located here:
+Using Windows Explorer, navigate to the directory containing the variant SLN file you wish to work with. In the example that follows the BC variant (`bc`) is used throughout, and the SLN file will be located here:
 
 C:/code-repositories/ForestVegetationSimulator/bin/FVSbc_CmakeDir/FVS.sln
 
@@ -117,7 +117,7 @@ FVSsql                  | C            | FVSsql.dll
 
 The first listed project is CMakePredefinedTargets. It is used by Visual Studio and Cmake to perform internal checks and should be left as-is. The four 4 projects beginning with ‘FVS’ contain the source code for the variant. The Visual Studio Solution Explorer tree control lets you see and interact with the source code in each project component. The bulk of the FVS code is in the _FVS\_bc_ project, with _FVSfofem_ holding many parts of the FFE and _FVSsql_ holding code that controls low-level connections for SQLite database connectivity. Note that the _FVSbc_ project is different from the _FVS\_bc_ project. The first builds the final executable; the second builds the DLL which contains most of the model code and is linked to the executable, along with other DLL components.
  
-After building the variant with Visual Studio (from the menu: Build > Build Solution) it is easy to speed up the coding and debugging process by automatically providing a [command line argument](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-Command-Line). To set this up, right-click the _FVSbc_ project in the Solution Explorer tree and select **Properties** at the bottom of the list. From the Properties window choose  **Debugging** and modify the Command Argument to provide a command line. For example if you have an FVS keyword file called **mytest.key** in the `/bin` then the command line argument is
+Once the SLN has been created you can customize your Visual Studio environment for development and debugging. After building the variant with Visual Studio (from the VS22 menu: Build > Build Solution) it is easy to speed up the coding and debugging process by automatically providing a [command line argument](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/FVS-Command-Line). To set this up, right-click the _FVSbc_ project in the Solution Explorer tree and select **Properties** at the bottom of the list. From the Properties window choose  **Debugging** and modify the Command Argument to provide a command line. For example if you have an FVS keyword file called **mytest.key** in the `/bin` then the command line argument is
 
 --keywordfile=\"mytest.key\"
 
