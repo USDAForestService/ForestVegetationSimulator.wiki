@@ -123,8 +123,8 @@ Once the SLN has been created you can customize your Visual Studio environment f
 
 ## Redistributables
  
-FVS executables created with Visual Studio can be distributed to others, but the complexity of the environment and under-the-hood Intel libraries make it challenging. Fore sharing code the best approach is to work with common source code and testing files. For sharing executables the recommended approach is to build the variant using the [make] (Build-Process-in-Windows-Using-make) build system, which results in the simplest output one EXE and one DLL.
- 
+FVS executables created with Visual Studio can be distributed to others, but the complexity of the environment and under-the-hood Intel libraries make it challenging. Fore sharing code the best approach is to work with common source code and testing files. For sharing executables the recommended approach is to build the variant using the [make] [https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Windows-Using-make] build system, which results in the simplest output one EXE and one DLL.
+
 ## Switching Between CMake Build Systems
  
 Most of the time you will probably only want to build Visual Studio Solution (SLN) files. However, developers may sometimes need to test their code on a non Visual Studio environment like [MinGW](Build-Process-in-Windows-using-MinGW). If you need to do this, you should remove these files and directories before attempting to use CMake to build with an alternative toolchain:
