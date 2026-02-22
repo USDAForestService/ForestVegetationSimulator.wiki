@@ -123,7 +123,11 @@ After building the variant with Visual Studio (from the menu: Build > Build Solu
 
 ## Redistributables
  
-FVS executables created with Visual Studio can be distributed to others, but the complexity of the environment and under-the-hood Intel libraries make it challenging. A better approach is to work with common source code and testing files.
+FVS executables created with Visual Studio can be distributed to others, but the complexity of the environment and under-the-hood Intel libraries make it challenging. Fore sharing code the best approach is to work with common source code and testing files. For sharing executables the recommended approach is to build the EXE and DLL using the `make`build-system,
+[building in Windows with Cmake](Build-Process-in-Windows-using-Cmake)
+
+
+which results in the simplest output content.
  
 ## Switching Between CMake Build Systems
  
