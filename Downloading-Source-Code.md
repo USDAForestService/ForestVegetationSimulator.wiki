@@ -28,6 +28,9 @@ Once you have created a fork of the official repository, you will need to clone 
 
 If you intend to be a contributor to the official repository, you will want to make sure to keep your local repository and fork synced with the official repository.  You will also want to read the section below on how to contribute your modified code to the official repository.
 
+**NOTE on Canadian variants**<br/>
+In the case of the two Canadian FVS variants (FVS-BC and FVS-ON) the source code is not currently synchronized with the GitHub code base and cannot be forked or cloned from the official repository. If you want to build either of these variants the relevant FVS code base is found at this [link](https://drive.google.com/drive/folders/14pqzy46Iys2z7xw7pugH_bBSHBY6VrOS?usp=sharing).
+
 ### Cloning Using a Command-Line Client
 
 Repositories can be cloned from the command line or terminal using a few different protocols such as HTTPS or SSH.  More information regarding these protocols can be found in this [GitHub doc](https://docs.github.com/en/get-started/getting-started-with-git/about-remote-repositories).  
