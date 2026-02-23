@@ -2,7 +2,7 @@
 
 _Don Robinson, [ESSA](http://www.essa.com) Technologies, July 2019_
 
-This wiki documents the process of setting things up on a Windows PC so you can build FVS executables from the source files in the open-fvs repository using the Cmake utility. Builds  _64-bit_ versions have been tested on a clean Win7 SP1 VM. For more information on the build process, including information for builds on other platforms please refer to our other build pages for [building in a Unix environment](Build-Process-in-Unix-Cmake), [building through Visual Studio](Build-Process-in-Windows-using-Visual-Studio), [building in Windows with Make](Build-Process-in-Windows-Using-make), or the [FAQ](FAQ).
+This wiki documents the process of setting things up on a Windows PC so you can build FVS executables from the source files in the open-fvs repository using the Cmake utility with **MinGW**. Builds  _64-bit_ versions have been tested on a clean Win7 SP1 VM. For more information on the build process, including information for builds on other platforms please refer to our other build pages for [building in a Unix environment](Build-Process-in-Unix-Cmake), [building through Visual Studio](Build-Process-in-Windows-using-Visual-Studio), [building in Windows with Make](Build-Process-in-Windows-Using-make), or the [FAQ](FAQ).
 
 ## Contents
 
