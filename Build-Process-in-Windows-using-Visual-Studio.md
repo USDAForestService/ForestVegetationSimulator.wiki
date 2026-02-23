@@ -118,7 +118,7 @@ The first listed project is CMakePredefinedTargets. It is used by Visual Studio 
  
 Once the SLN has been created you can customize your Visual Studio environment for development and debugging. After building the variant with Visual Studio (from the VS22 menu: Build > Build Solution) it is easy to speed up the coding and debugging process by automatically providing a [command line argument](FVS-Command-Line). To set this up, right-click the _FVSie_ project in the Solution Explorer tree and select **Properties** at the bottom of the list. From the Properties window choose  **Debugging** and modify the Command Argument to provide a command line. For example if you have an FVS keyword file called **mytest.key** in the `/bin` then the command line argument is:
 
-<ul>--keywordfile=\"mytest.key\"</ul>
+<ul>--keywordfile="mytest.key"</ul>
 
 ## Redistributables
  
