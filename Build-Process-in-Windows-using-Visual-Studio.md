@@ -37,11 +37,7 @@ Also note that FVS builds made with [make](Build-Process-in-Windows-Using-make) 
 
 ## Getting the Source Files
 
-Please visit [Downloading Source Code](Downloading-Source-Code) to find out about Git clients and the FVS code base.
-
-In the case of the two Canadian FVS variants (FVS-BC and FVS-ON) the source code is not currently synchronized with the GitHub code base and cannot be forked or cloned from the official repository. If you want to build either of these variants the relevant FVS code base is found at this [link](https://drive.google.com/drive/folders/14pqzy46Iys2z7xw7pugH_bBSHBY6VrOS?usp=sharing).
-
-Using either GitHub or the stand-alone Canadian variant repository as your source, the FVS code can be downloaded as described on the [Downloading Source Code](Downloading-Source-Code) page. For consistency, the examples on this page assume that you place the base of the source code in this directory:
+Please visit [Downloading Source Code](Downloading-Source-Code) to find out about Git clients and the FVS code base. For consistency, the examples on this page assume that you have downloaded and placed the source code in this directory:
 
 <ul>C:/code-repositories/ForestVegetationSimulator</ul>
 
