@@ -130,7 +130,7 @@ FVS executables created with Visual Studio can be distributed to others, but the
 
 ## Switching Between CMake Build Systems
  
-Most of the time you will probably only want to build Visual Studio Solution (SLN) files. However, developers may sometimes need to test their code on a non Visual Studio environment like [MinGW](Build-Process-in-Windows-using-MinGW). If you need to do this, you should remove these files and directories before attempting to use CMake to build with an alternative toolchain:
+Most of the time you will probably only want to build Visual Studio Solution (SLN) files. However, developers may sometimes need to test their code on a non Visual Studio environment like [MinGW](Build-Process-in-Windows-using-Cmake). If you need to do this, you should remove these files and directories before attempting to use CMake to build with an alternative toolchain:
  
 <ul>
 directory: CMakeFiles<br/>
