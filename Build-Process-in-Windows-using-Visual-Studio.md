@@ -1,7 +1,5 @@
 _Don Robinson, [ESSA Technologies](http://www.essa.com), February 2026_
 
-<span style="color:#228B22;">ForestGreen text</span>
-
 **UPDATE**<br/> 
 _This page is being updated to reflect the development of modern Visual Studio tools to build, develop and debug FVS variants. Early versions of Visual Studio 2010 and the companion Intel 2011 Fortran compiler originally developed to work with FVS are now virtually impossible to find, and this update will document the use of current free tools: Visual Studio 2022 (Version 17), Intel OneAPI (Version 2025.3) and Cmake (Version 4.2.1). The content on this page is currently in **DRAFT** format. We expect to have a finalized update available by the end of March, 2026, at which point this note will be removed._
 
