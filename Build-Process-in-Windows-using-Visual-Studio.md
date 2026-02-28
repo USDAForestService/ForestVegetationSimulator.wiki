@@ -57,7 +57,7 @@ To change the variant from the default FVS-IE (Inland Empire) variant you will e
 <ul>
 20   # --- 2. VARIANT PROCESSING LOGIC ---<br/>
 21   # Define which variant to build (e.g., FVSie, FVSpn)<br/>
-22   file(GLOB tobuild **FVSpn_sourceList.txt**)<br/>
+22   file(GLOB tobuild **FVSpn_sourceList.txt**) <br/>
 </ul>
 
 ### Running Cmake
