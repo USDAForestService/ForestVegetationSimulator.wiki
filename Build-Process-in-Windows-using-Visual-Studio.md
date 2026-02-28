@@ -56,8 +56,8 @@ To change the variant from the default FVS-IE (Inland Empire) variant you will e
 
 <ul>
 20   # --- 2. VARIANT PROCESSING LOGIC ---<br/>
-21   # Define which variant to build (e.g., FVSie, FVSpn)<br/>
-22   file(GLOB tobuild **FVSpn_sourceList.txt**) <br/>
+21   # Define which variant to build (e.g., FVSie, FVSpn) <br/>
+22   file(GLOB tobuild FVSpn_sourceList.txt) <br/>
 </ul>
 
 ### Running Cmake
@@ -89,6 +89,8 @@ Cmake will then begin to build the environment and tools for VS22 for the chosen
 -- Determine Intel Fortran Compiler Implicit Link Path<br/>
 -- Determine Intel Fortran Compiler Implicit Link Path - done<br/>
 -- Check for working Fortran compiler: C:/Program Files (x86)/Intel/oneAPI/compiler/... <br/>
+-- Checking for critical include file collisions (.F77, .inc, .h)... <br/>
+-- SUCCESS: No critical include collisions detected. <br/>
 -- Configuring done (86.9s)<br/>
 -- Generating done (0.4s)<br/>
 -- Build files have been written to: C:/code-repositories/ForestVegetationSimulator/bin...<br/>
