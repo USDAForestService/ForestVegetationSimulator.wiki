@@ -1,9 +1,9 @@
-_Don Robinson, [ESSA Technologies](http://www.essa.com), February 2026_
+_Don Robinson, [ESSA Technologies](http://www.essa.com), March 2026_
 
 **UPDATE**<br/> 
-_This page is being updated to reflect the development of Visual Studio tools to build, develop and debug FVS variants using Visual Studio 2022, Intel OneAPI and Cmake; all of which are free. The content on this page is currently in **DRAFT** format. We expect to have a finalized update available by the end of March, 2026, at which point this note will be removed._
+_This page is being updated to reflect the development of Visual Studio to build, develop and debug FVS variants using Visual Studio 2022, Intel OneAPI and Cmake; all of which are free. The content on this page is currently in **DRAFT** format. We expect to have a finalized update available by the end of March, 2026, at which point this note will be removed._
 
-This page documents the process of using Microsoft Visual Studio 2022 on a Windows PC to build, develop, test and debug FVS executables from the source files. The installation and configuration of the Visual Studio environment and related tools are described below, and create 64-bit FVS variants under Windows 11. Other software configurations may be possible, but only 64-bit builds made with Visual Studio 2022 under Windows 11 have been tested. For more information on the other supported build process please refer to [make](Build-Process-in-Windows-Using-make).
+This page documents the process of using Microsoft Visual Studio and related software to build, develop and debug FVS executables from the source files. The installation and configuration of the Visual Studio environment and related tools are described below, and create 64-bit FVS variants under Windows 11. Other software configurations may be possible, but only 64-bit builds made with Visual Studio 2022 under Windows 11 have been tested. For more information on the other supported build process please refer to [make](Build-Process-in-Windows-Using-make).
 
 ## Contents
 
@@ -12,7 +12,7 @@ This page documents the process of using Microsoft Visual Studio 2022 on a Windo
 * [Building the Visual Studio Solution with Cmake](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Windows-using-Visual-Studio/_edit#building-the-visual-studio-solution-with-cmake)
 * [Building the Executable for Development &amp; Debugging](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Windows-using-Visual-Studio/_edit#building-the-executable-for-development--debugging)
 * [Redistributables](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Windows-using-Visual-Studio/_edit#redistributables)
-* [Switching Between CMake Build Systems](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Windows-using-Visual-Studio/_edit#switching-between-cmake-build-systems)
+* [Switching Between Cmake Build Systems](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Windows-using-Visual-Studio/_edit#switching-between-cmake-build-systems)
 
 ## Getting the Necessary Tools
 
@@ -25,7 +25,7 @@ To ensure the smooth integration of Visual Studio, Intel OneAPI and Cmake, you s
 **Visual Studio 2022 (Version 17) ([Official Download](https://aka.ms/vs/17/release/vs_community.exe); [Alternative Download](https://drive.google.com/file/d/1b7FPzjbwSCqv84JGsb5oXTT97_JlmSGZ/view?usp=sharing))**
 Click on the filename to begin installation. During installation you will be presented with options to include a variety of components. You should select the option “Desktop Development with C++”, which ensures that the underlying C/C++ compiler tools and other components are installed. This selection is required so that the subsequent installation of Intel OneAPI will work with Windows. 
 
-**Intel OneAPI  (Version 2025.3.0) (Official Download; [Alternative Download](https://drive.google.com/file/d/1DGBBZ9SLXScAZBi03FT4p08qOpDY3-v2/view?usp=sharing))**
+**Intel OneAPI  (Version 2025.3.0) ([Official Download (choose 2025.3.0)](https://www.intel.com/content/www/us/en/developer/tools/oneapi/base-toolkit-download.html?packages=oneapi-toolkit&oneapi-toolkit-os=windows&oneapi-win=offline); [Alternative Download](https://drive.google.com/file/d/1DGBBZ9SLXScAZBi03FT4p08qOpDY3-v2/view?usp=sharing))**
 Click on the filename to begin installation. During the installation you will need to check the box verifying that you have VS22 installed. This will ensure that the IDE linkages are provided by Intel to Visual Studio. Next ensure that you are installing both the Base Toolkit and the HPC Toolkit. The Base Toolkit is a prerequisite for most other Intel components and includes the necessary core libraries. The HPC Toolkit is needed to include the Fortran and C++ compilers.
 
 **Cmake (Version 4.2.1) ([Official Download](https://github.com/Kitware/CMake/releases/download/v4.2.1/cmake-4.2.1-windows-x86_64.msi); [Alternative Download](https://drive.google.com/file/d/138z8K3YfcU1AnqpeF8IHF7A3aw8iYpjY/view?usp=sharing))**
@@ -124,11 +124,11 @@ Once the SLN has been created you can customize your Visual Studio environment f
 
 ## Redistributables
  
-FVS executables created with Visual Studio can be distributed to others, but the complexity of the environment and under-the-hood Intel libraries make it challenging. For sharing development tasks the best approach is to work with common source code and testing files. For sharing executables the recommended approach is to build the variant using the recommended [make](Build-Process-in-Windows-Using-make) build system, which results in the simplest output one EXE and one DLL.
+FVS executables created with Visual Studio can be distributed to others, but the complexity of the environment and under-the-hood Intel libraries make it challenging. For sharing development tasks the best approach is to work with common source code and testing files. For sharing executables the recommended approach is to build the variant using the recommended [make](Build-Process-in-Windows-Using-make) build system, which results in the simplest output: one EXE and one DLL.
 
-## Switching Between CMake Build Systems
+## Switching Between Cmake Build Systems
  
-Most of the time you will probably want to build Visual Studio Solution (SLN) files with the configuration described here. However, developers may sometimes need to modify the configuration of Visual Studio environment. If you need to do this, you should remove these files and directories before attempting to use CMake to build with modified configuration:
+Most of the time you will probably want to build Visual Studio Solution (SLN) files with the configuration described here. However, developers may sometimes need to modify the configuration of Visual Studio environment. If you need to do this, you should remove these files and directories before attempting to use Cmake to build with modified configuration:
  
 <ul>
 directory: CMakeFiles<br/>
@@ -136,5 +136,5 @@ file: cmake_install.cmake<br/>
 file: CMakeCache.txt<br/>
 </ul>
  
-These files and directories contain information that is stored by CMake the first time it is run, and will "lock" CMake into always creating VS22 solutions. Removing them allows CMake to create other kinds of build systems.
+These files and directories contain information that is stored by Cmake the first time it is run, and will "lock" Cmake into always creating VS22 solutions. Removing them allows Cmake to create other kinds of build systems.
  
