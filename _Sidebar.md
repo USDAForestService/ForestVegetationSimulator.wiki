@@ -18,8 +18,6 @@
 ## Building FVS
 
 * [Build Process in Windows using Make](Build-Process-in-Windows-Using-make) **Recommended**
-* [Build Process in Windows using Cmake](Build-Process-in-Windows-using-Cmake)
-* [Build Process in Unix using Cmake](Build-Process-in-Unix-Cmake)
 * [Build Process Using Visual Studio](Build-Process-in-Windows-using-Visual-Studio)  
 
 ## Using FVS
