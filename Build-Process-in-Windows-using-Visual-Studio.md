@@ -1,34 +1,34 @@
 _Don Robinson, [ESSA Technologies](http://www.essa.com), February 2026_
 
 **UPDATE**<br/> 
-_This page is being updated to reflect the development of modern Visual Studio tools to build, develop and debug FVS variants. Early versions of Visual Studio 2010 and the companion Intel 2011 Fortran compiler originally developed to work with FVS are now virtually impossible to find, and this update will document the use of current free tools: Visual Studio 2022, Intel OneAPI and Cmake. The content on this page is currently in **DRAFT** format. We expect to have a finalized update available by the end of March, 2026, at which point this note will be removed._
+_This page is being updated to reflect the development of Visual Studio tools to build, develop and debug FVS variants using Visual Studio 2022, Intel OneAPI and Cmake; all of which are free. The content on this page is currently in **DRAFT** format. We expect to have a finalized update available by the end of March, 2026, at which point this note will be removed._
 
-This page documents the process of using Microsoft Visual Studio 2022 on a Windows PC to build, develop, test and debug FVS executables from the source files. The installation and configuration of the Visual Studio environment and related tools are described below, and create 64-bit FVS variants under Windows 10/11. Other software configurations may be possible, but only 64-bit builds made with Visual Studio 2022 under Windows 10/11 have been tested. For more information on the build process, including information for builds on other platforms please refer to [building FVS in a Unix environment](Build-Process-in-Unix-Cmake), [building in Windows with Cmake](Build-Process-in-Windows-using-Cmake) or the [FAQ](FAQ).
+This page documents the process of using Microsoft Visual Studio 2022 on a Windows PC to build, develop, test and debug FVS executables from the source files. The installation and configuration of the Visual Studio environment and related tools are described below, and create 64-bit FVS variants under Windows 11. Other software configurations may be possible, but only 64-bit builds made with Visual Studio 2022 under Windows 11 have been tested. For more information on the other supported build process please refer to [make](Build-Process-in-Windows-Using-make).
 
 ## Contents
 
-* Getting the Necessary Tools
-* Getting the Source Files
-* Building the Visual Studio Solution with Cmake
-* Building the Executable for Development &amp; Debugging
-* Redistributables
-* Switching Between Cmake Build Systems
+* [Getting the Necessary Tools](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Windows-using-Visual-Studio/_edit#getting-the-necessary-tools)
+* [Getting the Source Files](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Windows-using-Visual-Studio/_edit#getting-the-source-files)
+* [Building the Visual Studio Solution with Cmake](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Windows-using-Visual-Studio/_edit#building-the-visual-studio-solution-with-cmake)
+* [Building the Executable for Development &amp; Debugging](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Windows-using-Visual-Studio/_edit#building-the-executable-for-development--debugging)
+* [Redistributables](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Windows-using-Visual-Studio/_edit#redistributables)
+* [Switching Between CMake Build Systems](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Build-Process-in-Windows-using-Visual-Studio/_edit#switching-between-cmake-build-systems)
 
 ## Getting the Necessary Tools
 
 You will need Administrator privileges to install the necessary tools, so ensure you have that before proceeding. You will also need about 5gb of storage for the install packs and installed software. Finally, the install packs listed below are stored on a Google drive and you may see virus-related precautionary warnings before downloading. 
 
-Visual Studio provides an intuitive environment for developing and debugging FVS. Three free software tools are required:  **Microsoft Visual Studio 2022** (“VS22”), **Intel OneAPI** and **Cmake**. Because these tools depend on one another and because each is under quasi-independent development, there is no guarantee that arbitrary combinations of all releases of all tools - past present and future - will work together.  For this reason we recommend using the versions noted on this page. The executable install packs found at the hyperlinks below have all been downloaded from their respective official download pages and reposted to our private location, and have been tested and shown to work together. Because they are hosted by [ESSA Technologies](http://www.essa.com) on a shared Google Drive you may receive a warning that the file cannot be scanned for viruses by Google. This message can be ignored. Finally, it is sometimes possible to have different versions of a tool installed (e.g. Visual Studio 2017 and 2022). We caution that this adds complexity to the configuration of your computer, and this page does not describe those situations or problems that may occur. 
+Visual Studio provides an intuitive environment for developing and debugging FVS. Three free software tools are required:  **Microsoft Visual Studio 2022** (“VS22”), **Intel OneAPI** and **Cmake**. Because these tools depend on one another and because each is under quasi-independent development, there is no guarantee that arbitrary combinations of all releases of all tools - past present and future - will work together.  For this reason we recommend using the versions provided on this page. Knowing that developers may remove or hide earlier versions of their software, the executable install packs found at the hyperlinks below provide a link to the official download. In case they are unavailable copies have reposted to our private location, and have been tested and shown to work together. Because they are hosted by [ESSA Technologies](http://www.essa.com) on a shared Google Drive you may receive a warning that the file cannot be scanned for viruses by Google. This message can be ignored, but you are welcome to scan the download with any tools you prefer. Finally, it is sometimes possible to have different versions of a tool installed (e.g. Visual Studio 2017 and 2022). We caution that this adds complexity to the configuration of your computer, and this page does not describe those situations or problems that may occur. 
 
 To ensure the smooth integration of Visual Studio, Intel OneAPI and Cmake, you should follow the installation sequence shown below. Installing Visual Studio _**before**_ the Intel toolkit is critical because the Intel installer detects existing Visual Studio versions as it installs the necessary IDE plug-ins and compiler integrations. Installation of Cmake does not depend on either Visual Studio or Intel products being installed beforehand.
 
-**Visual Studio 2022 (Version 17)  ([Download](https://drive.google.com/file/d/1b7FPzjbwSCqv84JGsb5oXTT97_JlmSGZ/view?usp=sharing))**
+**Visual Studio 2022 (Version 17) ([Official Download](https://aka.ms/vs/17/release/vs_community.exe); [Alternative Download](https://drive.google.com/file/d/1b7FPzjbwSCqv84JGsb5oXTT97_JlmSGZ/view?usp=sharing))**
 Click on the filename to begin installation. During installation you will be presented with options to include a variety of components. You should select the option “Desktop Development with C++”, which ensures that the underlying C/C++ compiler tools and other components are installed. This selection is required so that the subsequent installation of Intel OneAPI will work with Windows. 
 
-**Intel OneAPI  (Version 2025.3.0) ([Download](https://drive.google.com/file/d/1DGBBZ9SLXScAZBi03FT4p08qOpDY3-v2/view?usp=sharing))**
+**Intel OneAPI  (Version 2025.3.0) (Official Download; [Alternative Download](https://drive.google.com/file/d/1DGBBZ9SLXScAZBi03FT4p08qOpDY3-v2/view?usp=sharing))**
 Click on the filename to begin installation. During the installation you will need to check the box verifying that you have VS22 installed. This will ensure that the IDE linkages are provided by Intel to Visual Studio. Next ensure that you are installing both the Base Toolkit and the HPC Toolkit. The Base Toolkit is a prerequisite for most other Intel components and includes the necessary core libraries. The HPC Toolkit is needed to include the Fortran and C++ compilers.
 
-**Cmake (Version 4.2.1) ([Download](https://drive.google.com/file/d/138z8K3YfcU1AnqpeF8IHF7A3aw8iYpjY/view?usp=sharing))**
+**Cmake (Version 4.2.1) ([Official Download](https://github.com/Kitware/CMake/releases/download/v4.2.1/cmake-4.2.1-windows-x86_64.msi); [Alternative Download](https://drive.google.com/file/d/138z8K3YfcU1AnqpeF8IHF7A3aw8iYpjY/view?usp=sharing))**
 Click on the filename to begin installation. This Cmake release supports the most recent versions of VS22 and Intel OneAPI. During installation select the option “C++ Cmake tools for Windows” to enable integration with Visual Studio. If requested, select the option the “Add Cmake to the system PATH”.
 
 Your development work may mean that you will eventually merge your work into the trunk code. Please see the [Testing](Testing) wiki to learn about the requirements for testing model behavior prior to integrating code.
@@ -128,7 +128,7 @@ FVS executables created with Visual Studio can be distributed to others, but the
 
 ## Switching Between CMake Build Systems
  
-Most of the time you will probably only want to build Visual Studio Solution (SLN) files. However, developers may sometimes need to test their code on a non Visual Studio environment like [MinGW](Build-Process-in-Windows-using-Cmake). If you need to do this, you should remove these files and directories before attempting to use CMake to build with an alternative toolchain:
+Most of the time you will probably want to build Visual Studio Solution (SLN) files with the configuration described here. However, developers may sometimes need to modify the configuration of Visual Studio environment. If you need to do this, you should remove these files and directories before attempting to use CMake to build with modified configuration:
  
 <ul>
 directory: CMakeFiles<br/>
