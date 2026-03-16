@@ -25,7 +25,8 @@ To ensure the smooth integration of Visual Studio, Intel OneAPI and Cmake, you s
 **Visual Studio 2022 (Version 17) ([Official Download](https://aka.ms/vs/17/release/vs_community.exe); [Alternative Download](https://drive.google.com/file/d/1b7FPzjbwSCqv84JGsb5oXTT97_JlmSGZ/view?usp=sharing))**
 Click on the filename to begin installation. During installation you will be presented with options to include a variety of components. You should select the option “Desktop Development with C++”, which ensures that the underlying C/C++ compiler tools and other components are installed. This selection is required so that the subsequent installation of Intel OneAPI will work with Windows. 
 
-**Intel OneAPI  (Version 2025.3.0) ([Official Download \[choose 2025.3.0)\]](https://www.intel.com/content/www/us/en/developer/tools/oneapi/base-toolkit-download.html?packages=oneapi-toolkit&oneapi-toolkit-os=windows&oneapi-win=offline); [Alternative Download](https://drive.google.com/file/d/1DGBBZ9SLXScAZBi03FT4p08qOpDY3-v2/view?usp=sharing))**
+**Intel OneAPI (Version 2025.3.1) ([Official Download](https://www.intel.com/content/www/us/en/developer/tools/oneapi/hpc-toolkit-download.html?packages=hpc-toolkit&hpc-toolkit-os=windows&hpc-toolkit-win=offline); [Alternative Download]( 
+https://drive.google.com/file/d/1VGj8jsiV0VjyKFvK3LrAMDnpXXmxSepL/view?usp=sharing)**
 Click on the filename to begin installation. During the installation you will need to check the box verifying that you have VS22 installed. This will ensure that the IDE linkages are provided by Intel to Visual Studio. Next ensure that you are installing both the Base Toolkit and the HPC Toolkit. The Base Toolkit is a prerequisite for most other Intel components and includes the necessary core libraries. The HPC Toolkit is needed to include the Fortran and C++ compilers.
 
 **Cmake (Version 4.2.1) ([Official Download](https://github.com/Kitware/CMake/releases/download/v4.2.1/cmake-4.2.1-windows-x86_64.msi); [Alternative Download](https://drive.google.com/file/d/138z8K3YfcU1AnqpeF8IHF7A3aw8iYpjY/view?usp=sharing))**
@@ -61,39 +62,68 @@ To change the variant from the default FVS-IE (Inland Empire) variant you will e
 </ul>
 
 ### Running Cmake
-Next open a command-line session in the `/bin` directory by right-clicking anywhere in the Explorer window and selecting "Open in Terminal". Type the following at the command line (including the '.' at the end):
+Next open a command-line session in the `/bin` directory by right-clicking anywhere in the Explorer window and selecting "Open in Terminal". If this opens a **PowerTools** command-line session, type 'cmd.exe' to open a **DOS-type** command-line session. Then type the following to initialize the VS22/OneAPI environment:
+
+    "C:\Program Files (x86)\Intel\oneAPI\setvars.bat" intel64 vs2022
+
+The batch file will then set up the build environment and tools that further integrate Intel OneAPI and VS22. The command-line environment will echo a number of actions and internal checks:
+
+<ul>
+:: initializing oneAPI environment...<br/>
+    Initializing Visual Studio command-line environment...<br/>
+    Visual Studio version 17.14.28 environment configured.<br/>
+    "C:\Program Files\Microsoft Visual Studio\2022\Community\"<br/>
+    Visual Studio command-line environment initialized for: 'x64'<br/>
+:  advisor -- latest<br/>
+:  compiler -- latest<br/>
+:  dal -- latest<br/>
+:  dev-utilities -- latest<br/>
+:  dnnl -- latest<br/>
+:  dpcpp-ct -- latest<br/>
+:  dpl -- latest<br/>
+:  ipp -- latest<br/>
+:  ippcp -- latest<br/>
+:  mkl -- latest<br/>
+:  ocloc -- latest<br/>
+:  tbb -- latest<br/>
+:  umf -- latest<br/>
+:  vtune -- latest<br/>
+:: oneAPI environment initialized ::<br/>
+</ul>
+
+Once the VS22/OneAPI environment integration has completed, type the following at the command line (including the '.' at the end):
 
     cmake -G"Visual Studio 17 2022" .
 
 Cmake will then begin to build the environment and tools for VS22 for the chosen variant. If this does not happen automatically, please post the problem so that it can be resolved. As Cmake runs the VS22 solution is created and the command-line environment will echo a number of actions and internal checks. (Long lines below have been truncated.)
 
 <ul>
--- CMake version: 4.2.1<br/>
--- Building FVS for Windows (Visual Studio/Intel)<br/>
--- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26200.<br/>
--- The C compiler identification is MSVC 19.44.35222.0<br/>
--- The CXX compiler identification is MSVC 19.44.35222.0<br/>
--- The Fortran compiler identification is IntelLLVM 2025.3.0 with MSVC-like command-line<br/>
--- Detecting C compiler ABI info<br/>
--- Detecting C compiler ABI info - done<br/>
--- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/2022/... <br/>
--- Detecting C compile features<br />
--- Detecting C compile features - done<br/>
--- Detecting CXX compiler ABI info<br/>
--- Detecting CXX compiler ABI info - done<br/>
--- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/2022/... <br/>
--- Detecting CXX compile features<br/>
--- Detecting CXX compile features - done<br/>
--- Detecting Fortran compiler ABI info<br/>
--- Detecting Fortran compiler ABI info - done<br/>
--- Determine Intel Fortran Compiler Implicit Link Path<br/>
--- Determine Intel Fortran Compiler Implicit Link Path - done<br/>
--- Check for working Fortran compiler: C:/Program Files (x86)/Intel/oneAPI/compiler/... <br/>
--- Checking for critical include file collisions (.F77, .inc, .h)... <br/>
--- SUCCESS: No critical include collisions detected. <br/>
--- Configuring done (86.9s)<br/>
--- Generating done (0.4s)<br/>
--- Build files have been written to: C:/code-repositories/ForestVegetationSimulator/bin...<br/>
+ -- CMake version: 4.2.1<br/>
+ -- Building FVS for Windows (Visual Studio/Intel)<br/>
+ -- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26200.<br/>
+ -- The C compiler identification is MSVC 19.44.35222.0<br/>
+ -- The CXX compiler identification is MSVC 19.44.35222.0<br/>
+ -- The Fortran compiler identification is IntelLLVM 2025.3.0 with MSVC-like command-line<br/>
+ -- Detecting C compiler ABI info<br/>
+ -- Detecting C compiler ABI info - done<br/>
+ -- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/2022/... <br/>
+ -- Detecting C compile features<br />
+ -- Detecting C compile features - done<br/>
+ -- Detecting CXX compiler ABI info<br/>
+ -- Detecting CXX compiler ABI info - done<br/>
+ -- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/2022/... <br/>
+ -- Detecting CXX compile features<br/>
+ -- Detecting CXX compile features - done<br/>
+ -- Detecting Fortran compiler ABI info<br/>
+ -- Detecting Fortran compiler ABI info - done<br/>
+ -- Determine Intel Fortran Compiler Implicit Link Path<br/>
+ -- Determine Intel Fortran Compiler Implicit Link Path - done<br/>
+ -- Check for working Fortran compiler: C:/Program Files (x86)/Intel/oneAPI/compiler/... <br/>
+ -- Checking for critical include file collisions (.F77, .inc, .h)... <br/>
+ -- SUCCESS: No critical include collisions detected. <br/>
+ -- Configuring done (86.9s)<br/>
+ -- Generating done (0.4s)<br/>
+ -- Build files have been written to: C:/code-repositories/ForestVegetationSimulator/bin...<br/>
 </ul>
 
 In Visual Studio parlance a "solution" (file suffix: SLN) is a master file that orchestrates the compiling of the FVS source files into component DLLs, ultimately creating an executable program. In this example the FVS-IE variant SLN is created and placed here:
