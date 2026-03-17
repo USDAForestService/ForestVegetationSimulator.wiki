@@ -100,9 +100,9 @@ Cmake will then begin to build the environment and tools for VS22 for the chosen
  -- CMake version: 4.2.1<br/>
  -- Building FVS for Windows (Visual Studio/Intel)<br/>
  -- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26200.<br/>
- -- The C compiler identification is MSVC 19.44.35222.0<br/>
- -- The CXX compiler identification is MSVC 19.44.35222.0<br/>
- -- The Fortran compiler identification is IntelLLVM 2025.3.0 with MSVC-like command-line<br/>
+ -- The C compiler identification is MSVC 19.44.35224.0<br/>
+ -- The CXX compiler identification is MSVC 19.44.35224.0<br/>
+ -- The Fortran compiler identification is IntelLLVM 2025.3.2 with MSVC-like command-line<br/>
  -- Detecting C compiler ABI info<br/>
  -- Detecting C compiler ABI info - done<br/>
  -- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/2022/... <br/>
