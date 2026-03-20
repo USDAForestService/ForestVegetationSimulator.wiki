@@ -70,7 +70,7 @@ The batch file will then set up the build environment and tools that further int
 <ul>
 :: initializing oneAPI environment...<br/>
     Initializing Visual Studio command-line environment...<br/>
-    Visual Studio version 17.14.28 environment configured.<br/>
+    Visual Studio version 17.14.29 environment configured.<br/>
     "C:\Program Files\Microsoft Visual Studio\2022\Community\"<br/>
     Visual Studio command-line environment initialized for: 'x64'<br/>
 :  advisor -- latest<br/>
