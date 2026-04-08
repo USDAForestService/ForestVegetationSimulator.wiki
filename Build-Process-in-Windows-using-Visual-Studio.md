@@ -1,7 +1,4 @@
-_Don Robinson, [ESSA Technologies](http://www.essa.com), March 2026_
-
-**UPDATE**<br/> 
-_This page is being updated to reflect the development of Visual Studio to build, develop and debug FVS variants using Visual Studio 2022, Intel OneAPI and Cmake; all of which are free. The content on this page is currently in **DRAFT** format. We expect to have a finalized update available by the end of March, 2026, at which point this note will be removed._
+_Don Robinson, [ESSA Technologies](http://www.essa.com), April 2026_
 
 This page documents the process of using Microsoft Visual Studio and related software to build, develop and debug FVS executables from the source files. The installation and configuration of the Visual Studio environment and related tools are described below, and create 64-bit FVS variants under Windows 11. Other software configurations may be possible, but only 64-bit builds made with Visual Studio 2022 under Windows 11 have been tested. For more information on the other supported build process please refer to [make](Build-Process-in-Windows-Using-make).
 
