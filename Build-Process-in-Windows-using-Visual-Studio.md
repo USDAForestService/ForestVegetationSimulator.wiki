@@ -67,7 +67,7 @@ The batch file will then set up the build environment and tools that further int
 <ul>
 :: initializing oneAPI environment...<br/>
     Initializing Visual Studio command-line environment...<br/>
-    Visual Studio version 18.5.0 environment configured.<br/>
+    Visual Studio version 18.5.1 environment configured.<br/>
     "C:\Program Files\Microsoft Visual Studio\18\Community\"<br/>
     Visual Studio command-line environment initialized for: 'x64'<br/>
 :  advisor -- latest<br/>
@@ -117,10 +117,10 @@ Cmake will then begin to build the environment and tools for VS26 for the chosen
 -- Check for working Fortran compiler: C:/Program Files (x86)/Intel/oneAPI/compiler/2025.3/bin...<br/>
 -- Configuring done (31.8s)<br/>
 -- Generating done (0.4s)<br/>
--- Build files have been written to: C:/open-fvs-essadev/ESSAdev/bin/FVSpn_CmakeDir<br/>
+-- Build files have been written to: C:/code-repositories/ForestVegetationSimulator/bin/FVSpn_CmakeDir<br/>
 -- Configuring done (32.2s)<br/>
 -- Generating done (0.1s)<br/>
--- Build files have been written to: C:/open-fvs-essadev/ESSAdev/bin<br/>
+-- Build files have been written to: C:/code-repositories/ForestVegetationSimulator/bin<br/>
 </ul>
 
 In Visual Studio parlance a "solution" (file suffix: SLNX or SLN) is a master file that orchestrates the compiling of the FVS source files into component DLLs, ultimately creating an executable program. In this example the FVS-PN variant SLN is created and placed here:
