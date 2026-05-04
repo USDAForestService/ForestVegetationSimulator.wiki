@@ -1,4 +1,4 @@
-_Don Robinson, [ESSA Technologies](http://www.essa.com), May2026_
+_Don Robinson, [ESSA Technologies](http://www.essa.com), May 2026_
 
 This page documents the process of using Microsoft Visual Studio and related software to build, develop and debug FVS executables from the source files. The installation and configuration of the Visual Studio environment and related tools are described below, and create 64-bit FVS variants under Windows 11. Other software configurations may be possible, but only 64-bit builds made with Visual Studio 2026 under Windows 11 have been tested. For more information on the other supported build process please refer to [make](Build-Process-in-Windows-Using-make).
 
