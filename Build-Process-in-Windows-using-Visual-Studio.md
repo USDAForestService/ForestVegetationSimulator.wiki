@@ -1,4 +1,4 @@
-_Don Robinson, [ESSA Technologies](http://www.essa.com), April 2026_
+_Don Robinson, [ESSA Technologies](http://www.essa.com), May2026_
 
 This page documents the process of using Microsoft Visual Studio and related software to build, develop and debug FVS executables from the source files. The installation and configuration of the Visual Studio environment and related tools are described below, and create 64-bit FVS variants under Windows 11. Other software configurations may be possible, but only 64-bit builds made with Visual Studio 2026 under Windows 11 have been tested. For more information on the other supported build process please refer to [make](Build-Process-in-Windows-Using-make).
 
@@ -15,15 +15,15 @@ This page documents the process of using Microsoft Visual Studio and related sof
 
 You will need Administrator privileges to install the necessary tools, so ensure you have that before proceeding. You will also need about 5gb of storage for the install packs and installed software. Finally, the install packs listed below are stored on a Google drive and you may see virus-related precautionary warnings before downloading. 
 
-Visual Studio provides an intuitive environment for developing and debugging FVS. Three free software tools are required:  **Microsoft Visual Studio 2026** (VS26), **Intel OneAPI** and **Cmake**. Because these tools depend on one another and because each is under quasi-independent development, there is no guarantee that arbitrary combinations of all releases of all tools - past present and future - will work together.  For this reason we recommend using the **Alternative Download** links provided on this page. The executable install packs found at the **Official Download** hyperlinks below provide a link to the official download. However, since developers may remove or hide earlier versions of their software when they update, the Official Download versions may change without notice, resulting in incompatible and untested tool combinations. To address this we have copied the tested versions to our private **Alternative Download** location hosted by [ESSA Technologies](http://www.essa.com) on a shared Google Drive. If you choose the Alternative Download you may receive a warning that the file cannot be scanned for viruses by Google. This message can be ignored, but you are welcome to scan the download with any tools you prefer. Finally, it is sometimes possible to have different versions of a tool installed (e.g. Visual Studio 2022 and 2026). We caution that this adds complexity to the configuration of your computer, and this page does not describe those situations or problems that may occur. 
+Visual Studio provides an intuitive environment for developing and debugging FVS. Three free software tools are required:  **Microsoft Visual Studio 2026** (VS26), **Intel OneAPI** and **Cmake**. Because these tools depend on one another and because each is under quasi-independent development, there is no guarantee that arbitrary combinations of all releases of all tools - past present and future - will work together.  For this reason we recommend using the **Alternative Download** links provided on this page. The executable install packs found at the **Official Download** hyperlinks below provide a link to the official download. However, since developers may remove or hide earlier versions of their software when they update, the Official Download versions may change without notice, resulting in incompatible and untested tool combinations. To address this we have copied the tested versions to our private **Alternative Download** location hosted by [ESSA Technologies](http://www.essa.com) on a shared Google Drive. If you choose the Alternative Download you may receive a warning that the file cannot be scanned for viruses by Google. This message can be ignored, but you are welcome to scan the download with any tools you prefer. Finally, it is sometimes permissible to have different versions of a tool installed (e.g. Visual Studio 2022 and 2026). We caution that this adds complexity to the configuration of your computer, and this page does not describe those situations or problems that may occur. 
 
 To ensure the smooth integration of Visual Studio, Intel OneAPI and Cmake, you should follow the installation sequence shown below. Installing Visual Studio _**before**_ the Intel toolkit is critical because the Intel installer detects existing Visual Studio versions as it installs the necessary IDE plug-ins and compiler integrations. Installation of Cmake does not depend on either Visual Studio or Intel products being installed beforehand.
 
-**Visual Studio 2026 (Version 18) ([Official Download](https://visualstudio.microsoft.com/downloads/); [Alternative Download](https://drive.google.com/file/d/1jR9_gnA6H2drYu5tZzWNgl4RwGVqqqGB/view?usp=sharing))** Click on the filename to begin installation. During installation you will be presented with options to include a variety of components. You should select the option “Desktop Development with C++”, which ensures that the underlying C/C++ compiler tools and other components are installed. This selection is required so that the subsequent installation of Intel OneAPI will work with Windows. 
+**Visual Studio 2026 (Version 18) ([Official Download](https://visualstudio.microsoft.com/downloads/); [Alternative Download](https://drive.google.com/file/d/1vAKb7h-9YP2ugQpJHOomvMhrt6BSuZDw/view?usp=sharing))** Click on the filename to begin installation. During installation you will be presented with options to include a variety of components. You should select the option “Desktop Development with C++”, which ensures that the underlying C/C++ compiler tools and other components are installed. This selection is required so that the subsequent installation of Intel OneAPI will work with Windows. 
 
-**Intel OneAPI (Version 2025.3.1) ([Official Download](https://www.intel.com/content/www/us/en/developer/tools/oneapi/hpc-toolkit-download.html); [Alternative Download]( 
-https://drive.google.com/file/d/1VGj8jsiV0VjyKFvK3LrAMDnpXXmxSepL/view?usp=sharing)**
-Click on the filename to begin installation of the HPC Toolkit. During the installation you will need to check the box verifying that you have VS26 installed. This will ensure that the IDE linkages are provided by Intel to Visual Studio.
+**Intel OneAPI Toolkit (Version 2026.0.0) ([Official Download](https://www.intel.com/content/www/us/en/developer/tools/oneapi/oneapi-toolkit-download.html); [Alternative Download](
+https://drive.google.com/file/d/1mpdAHkpq4YazGtAkLjBFGu3j-baVBZKa/view?usp=sharing)**
+Click on the filename to begin installation of the OneAPI Toolkit. During the installation you will need to check the box verifying that you have VS26 installed. This will ensure that the IDE linkages are provided by Intel to Visual Studio.
 
 **Cmake (Version 4.3.1) ([Official Download](https://cmake.org/files/v4.3/cmake-4.3.1-windows-x86_64.msi); [Alternative Download](https://drive.google.com/file/d/1DT5Om7owcNKzfzMQyOKQxYA2-nw64iA3/view?usp=sharing))**
 Click on the filename to begin installation. This Cmake release supports the most recent versions of VS26 and Intel OneAPI. During installation select the option “C++ Cmake tools for Windows” to enable integration with Visual Studio. If requested, select the option the “Add Cmake to the system PATH”.
@@ -99,7 +99,7 @@ Cmake will then begin to build the environment and tools for VS26 for the chosen
 -- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26200.<br/>
 -- The C compiler identification is MSVC 19.50.35729.0<br/>
 -- The CXX compiler identification is MSVC 19.50.35729.0<br/>
--- The Fortran compiler identification is IntelLLVM 2025.3.2 with MSVC-like command-line<br/>
+-- The Fortran compiler identification is IntelLLVM 2026.0.0 with MSVC-like command-line<br/>
 -- Detecting C compiler ABI info<br/>
 -- Detecting C compiler ABI info - done<br/>
 -- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools...<br/>
@@ -114,7 +114,7 @@ Cmake will then begin to build the environment and tools for VS26 for the chosen
 -- Detecting Fortran compiler ABI info - done<br/>
 -- Determine Intel Fortran Compiler Implicit Link Path<br/>
 -- Determine Intel Fortran Compiler Implicit Link Path - done<br/>
--- Check for working Fortran compiler: C:/Program Files (x86)/Intel/oneAPI/compiler/2025.3/bin...<br/>
+-- Check for working Fortran compiler: C:/Program Files (x86)/Intel/oneAPI/compiler/2026.0/bin...<br/>
 -- Configuring done (31.8s)<br/>
 -- Generating done (0.4s)<br/>
 -- Build files have been written to: C:/code-repositories/ForestVegetationSimulator/bin/FVSpn_CmakeDir<br/>
@@ -145,7 +145,17 @@ FVSsql                  | C            | FVSsql.dll
 
 The first listed project is CMakePredefinedTargets. It is used by Visual Studio and Cmake to perform internal checks and should be left as-is. The four 4 projects beginning with ‘FVS’ contain the source code for the variant. The Visual Studio Solution Explorer tree control lets you see and interact with the source code in each project component. The bulk of the FVS code is in the _FVS\_pn_ project, with _FVSfofem_ holding many parts of the FFE and _FVSsql_ holding code that controls low-level connections for SQLite database connectivity. Note that the _FVSpn_ project is different from the _FVS\_pn_ project. The first builds the final executable; the second builds the DLL which contains most of the model code and is linked to the executable, along with other DLL components.
  
-Once the SLN has been created you can customize your Visual Studio environment for development and debugging. After building the variant with Visual Studio (from the VS26 menu: Build > Build Solution) it is easy to speed up the coding and debugging process by automatically providing a [command line argument](FVS-Command-Line). To set this up, right-click the _FVSpn_ project in the Solution Explorer tree and select **Properties** at the bottom of the list. From the Properties window choose  **Debugging** and modify the Command Argument to provide a command line. For example if you have an FVS keyword file called **mytest.key** in the `/bin` then the command line argument is:
+Once the SLN has been created there are three steps you should follow to ensure that Visual Studio provides a functional development and debugging environment.
+
+1. Begin by building your FVS variant, verifying that it builds from the source code without error. With Visual Studio open, select _Build > Build Solution _to compile and build the entire model. Visual Studio should report something like:
+
+<ul>
+-- x TBA<br/>
+-- x TBA<br/>
+</ul>
+
+2. Visual Studio provides a "Marketplace" of many 3rd-party tools that support code development and debugging. In this Marketplace Intel provides the _Fortran Expression Evaluator_ (FEE) to support watching and changing Fortran arrays, strings and complex derived types. Check that the FEE is present and installed. Search for "Fortran" and then install it if is not yet installed.
+3. You can optionally configure the Solution to speed up the coding and debugging process by automatically providing a [command line argument](FVS-Command-Line). To set this up, right-click the _FVSpn_ project in the Solution Explorer tree and select **Properties** at the bottom of the list. From the Properties window choose  **Debugging** and modify the Command Argument to provide a command line. For example if you have an FVS keyword file called **mytest.key** in the `/bin` then the command line argument is:
 
 <ul>--keywordfile="mytest.key"</ul>
 
