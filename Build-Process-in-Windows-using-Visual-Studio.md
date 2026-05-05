@@ -150,12 +150,11 @@ Once the SLN has been created there are three steps you should follow to ensure 
 1. Begin by building your FVS variant, verifying that it builds from the source code without error. With Visual Studio open, select _Build > Build Solution _to compile and build the entire model. Visual Studio should report something like:
 
 <ul>
--- x TBA<br/>
--- x TBA<br/>
+   ========== Build: 5 succeeded, 0 failed, 0 up-to-date, 1 skipped ==========<br/>
 </ul>
 
 2. Visual Studio provides a "Marketplace" of many 3rd-party tools that support code development and debugging. In this Marketplace Intel provides the _Fortran Expression Evaluator_ (FEE) to support watching and changing Fortran arrays, strings and complex derived types. Check that the FEE is present and installed. Search for "Fortran" and then install it if is not yet installed.
-3. You can optionally configure the Solution to speed up the coding and debugging process by automatically providing a [command line argument](FVS-Command-Line). To set this up, right-click the _FVSpn_ project in the Solution Explorer tree and select **Properties** at the bottom of the list. From the Properties window choose  **Debugging** and modify the Command Argument to provide a command line. For example if you have an FVS keyword file called **mytest.key** in the `/bin` then the command line argument is:
+3. You can optionally configure your Solution to speed up the coding and debugging process by automatically providing a [command line argument](FVS-Command-Line). To set this up, right-click the _FVSpn_ project in the Solution Explorer tree and select **Properties** at the bottom of the list. From the Properties window choose  **Debugging** and modify the Command Argument to provide a command line. For example if you have an FVS keyword file called **mytest.key** in the `/bin` then the command line argument is:
 
 <ul>--keywordfile="mytest.key"</ul>
 
