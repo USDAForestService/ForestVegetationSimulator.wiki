@@ -49,7 +49,7 @@ With Windows Explorer navigate to the directory holding your downloaded code bas
 There are two steps to follow next: (a) selecting a variant to build, and (b) running Cmake.
 
 ### Selecting a variant
-To change the variant from the default FVS-IE (Inland Empire) variant you will edit the master Cmake script (**CMakeLists.txt**) changing Line 19 of that file to specify the variant you wish to build. There are over 20 variants that can be built, each with a corresponding **FVS\*\*_sourceList.txt** file in the `/bin` directory, where '\*\*' is the two-letter variant code. Using this set of available files as your guide, change the default **FVSie_sourceList.txt** to the variant you want to build. For example, use a text editor and change Line 20 of **CMakeLists.txt** from **FVSie_sourceList.txt** to **FVSpn_sourceList.txt** to build the FVS-PN (Pacific Northwest) variant. Then save and close the file. It will then look like this:
+To change the variant from the default FVS-IE (Inland Empire) variant you will edit the master Cmake script (**CMakeLists.txt**) changing Line 20 of that file to specify the variant you wish to build. There are over 20 variants that can be built, each with a corresponding **FVS\*\*_sourceList.txt** file in the `/bin` directory, where '\*\*' is the two-letter variant code. Using this set of available files as your guide, change the default **FVSie_sourceList.txt** to the variant you want to build. For example, use a text editor and change Line 20 of **CMakeLists.txt** from **FVSie_sourceList.txt** to **FVSpn_sourceList.txt** to build the FVS-PN (Pacific Northwest) variant. Then save and close the file. It will then look like this:
 
 <ul>
 18   # --- 2. VARIANT PROCESSING LOGIC ---<br/>
