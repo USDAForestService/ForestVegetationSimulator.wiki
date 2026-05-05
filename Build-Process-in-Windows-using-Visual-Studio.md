@@ -67,7 +67,7 @@ The batch file will then set up the build environment and tools that further int
 <ul>
 :: initializing oneAPI environment...<br/>
     Initializing Visual Studio command-line environment...<br/>
-    Visual Studio version 18.5.1 environment configured.<br/>
+    Visual Studio version 18.5.2 environment configured.<br/>
     "C:\Program Files\Microsoft Visual Studio\18\Community\"<br/>
     Visual Studio command-line environment initialized for: 'x64'<br/>
 :  advisor -- latest<br/>
