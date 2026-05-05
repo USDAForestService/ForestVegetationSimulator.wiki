@@ -97,8 +97,8 @@ Cmake will then begin to build the environment and tools for VS26 for the chosen
 -- CMake version: 4.3.1<br/>
 -- Building FVS for Windows (Visual Studio/Intel)<br/>
 -- Selecting Windows SDK version 10.0.26100.0 to target Windows 10.0.26200.<br/>
--- The C compiler identification is MSVC 19.50.35729.0<br/>
--- The CXX compiler identification is MSVC 19.50.35729.0<br/>
+-- The C compiler identification is MSVC 19.50.35730.0<br/>
+-- The CXX compiler identification is MSVC 19.50.35730.0<br/>
 -- The Fortran compiler identification is IntelLLVM 2026.0.0 with MSVC-like command-line<br/>
 -- Detecting C compiler ABI info<br/>
 -- Detecting C compiler ABI info - done<br/>
