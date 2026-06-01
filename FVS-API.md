@@ -18,7 +18,9 @@ Specifying the name of the keyword file is done by setting the `--keywordfile` a
 
 ## API Reference
 
-What follows is the definition of subroutines designed to be called by the parent programs. On some operating systems, depending on how the FVS library is built, many routines within FVS, besides those listed below, could be called. It would be easy to destroy the simulation if FVS routines are called out of order. Users are encouraged to take a minimalist approach, yet by all means do take an approach! Users are also reminded that metric FVS variants (currently the Canadian FVS-BC and FVS-ON) use the conventional imperial units "under the hood" while implementing metric units in all inputs and outputs. When the API is used to fetch or assign internal FVS variables, those variables may need to be manually converted from imperial-to-metric when fetched, or from metric-to-imperial when assigned.
+What follows is the definition of subroutines designed to be called by the parent programs. On some operating systems, depending on how the FVS library is built, many routines within FVS, besides those listed below, could be called. It would be easy to destroy the simulation if FVS routines are called out of order. Users are encouraged to take a minimalist approach, yet by all means do take an approach!
+
+Users are also reminded that **metric FVS variants** (currently the Canadian FVS-BC and FVS-ON) use the conventional imperial units "under the hood" while implementing metric units in all inputs and outputs. When the API is used to fetch or assign internal FVS variables, those variables may need to be manually converted from imperial-to-metric when fetched, or from metric-to-imperial when assigned.
 
 ## Command Line
 
