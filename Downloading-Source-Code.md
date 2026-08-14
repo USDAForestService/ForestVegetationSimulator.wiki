@@ -61,6 +61,8 @@ If cloning your fork of the ForestVegetationSimulator via HTTPS, the command lin
 
 Where ```YOUR-USERNAME``` is replaced with your actual GitHub user name.
 
+NOTE: FVS utilizes the National Volume Estimator Library (NVEL) as a submodule.  Any command line based clone should include --recurse-submodules flag to ensure the submodule is also cloned with the FVS codebase.
+
 ### Checkout Using a GUI-Based Client
 
 Git GUI clients, including those built into the popular IDEs and code editing software, vary considerably.  Generally speaking, GUI clients would have a dialog box where the user can enter the url of the desired repository to clone.  Please review the documentation for your GUI of choice for specifics.
