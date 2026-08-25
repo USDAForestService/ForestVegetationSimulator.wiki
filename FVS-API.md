@@ -458,7 +458,7 @@ Argument | Definition
 
     subroutine fvsGetICCode(rtnCode)
 
-Fetch the integer code returned when FVS exits. A value of 0 means that no serious errors occurred. Non-zero values indicate different error states that sometimes make it impossible to continue (error codes: 10=input data; 20=keyword or expression; 30=extension or group activities; 40=scratch file). The maximum error code value is returned, with more specific clues are written to the main output file beginning with "FVS_nn_ WARNING", where _nn_ =(01,...,36).
+Fetch the integer code returned when FVS exits. A value of 0 means that no serious errors occurred. Non-zero values indicate different error states that sometimes make it impossible to continue (error codes: 10=input data; 20=keyword or expression; 30=extension or group activities; 40=scratch file). The maximum error code value is returned, with more specific clues are written to the main output file beginning with "FVS_nn_ WARNING", where _nn_ =(01,...,42), and to the FVS_Error table in the FVS output database.
 
 Argument  | Definition
 ----------|-----------
