@@ -50,6 +50,36 @@ Argument     | Definition
 
 Set (or Get) the parameters that control stop/restart while FVS is run as a shared library (also see [FVS Command Line](FVS-Command-Line) for definitions).
 
+Users should carefully review  the chart below and exercise caution on stop point positions as calls to functions such as the Event Monitor may not be reflective of current simulation conditions.
+
+Overview of general FVS Processing Sequence (Adapted from Fig 3.2 of the [Essential FVS Guide](https://www.fs.usda.gov/sites/default/files/forest-management/essential-fvs.pdf))
+
+```mermaid
+flowchart TD
+    A[Process Keywords] --> B[/Read Input Data/]
+    B --> C[Compute Initial Stand Characteristics]
+    C --> V{{Stop Point 7}}
+    V --> D[Backdate Densities and Compute Calibration Statistics]
+    D --> E(Begin Cycle Processes)
+    E --> F{{Stop Point 1}}
+    F --> G[Check Event Monitor for Before Thinning Actions - 1st call to Event Monitor]
+    G --> H{{Stop Point 2}}
+    H --> I[Process Thinning and Pruning Requests]
+    I --> J{{Stop Point 3}}
+    J --> K[Check Event Monitor for After Thinning Actions - 2nd call to Event Monitor]
+    K --> L{{Stop Point 4}}
+    L --> M[Compute Growth and Mortality]
+    M --> N[FFE Processes]
+    N --> O[Adjust Growth and Mortality estimates for Fire Insects, and Disease]
+    O --> P{{Stop Point 5 / Stop Point 6}} 
+    P --> U[Add Regeneration]
+    U --> Q[Compute Crown Ratio Change]
+    Q --> R[Update Stand Characteristics and Compute Volumes]
+    R --> S{More Cycles?}
+    S --> |No| T[Produce Final FVS Reports]
+    S --> |Yes| E
+```
+
 Argument     | Definition
 -------------|----------------------------------------
 `stptcd`     | is the stop point code (integer) to be used, see table below for codes
@@ -374,6 +404,27 @@ Argument  | Definition
 `action`  | action requested where, "get" signals that the current values defined in FVS should be returned as a vector in _attr_ and "set" signals that the current values in FVS should be changed to those specified in _attr_.
 `attr`    | a single double precision (8-byte float) word of the attribute being processed.
 `rtnCode` | return codes, as follows: 0=OK, 1=_name_ not found.
+
+## Add Activity
+
+    subroutine fvsAddActivity(idt, iactk, inprms, nprms, rtnCode)
+
+Adds an activity to the schedule.  An activity dated in teh current cycle only runs if its step hand not alread run in this cycle.  Cutting activities (THIN* and others done by CUTS) for the current cycle must be added at stop point 1 or 2.
+
+Argument    | Type       | Definition
+------------|------------|-----------
+`idt`       | Integer    | Year of planned activity
+`iactk`     | Integer    | Activity Code
+`inprms`    | Array(real)| Parameter array of length nprms of activity code parameters
+`nprms`     | Integer    | Number of parameters for activity (number of parameters contained in `inprms`)
+`rtnCode`   | Integer    | Return Code (see return code table below)
+
+Return Code | Meaning
+------------|---------
+0           | Activity Added
+1           | Activity Not Added. Activity array is full or date <=0
+2           | Activity Not Added. Date is before current cycle or at / after end of projection
+3           | Activity Not Added. No stand in progress
 
 ## Add Trees
 

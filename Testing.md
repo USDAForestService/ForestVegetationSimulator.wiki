@@ -10,15 +10,15 @@ This Wiki entry provides a brief overview of the testing scheme we have develope
 
 You will need Administrator privileges to install the necessary tools, so ensure you have that before proceeding.
 
-The tests make use of standard Unix utilities: `make, echo, grep, diff` and `rm`, so carrying out the tests on Unix platforms requires no additional tools. Carrying out tests on Windows systems requires versions of these utilities that have been ported to Windows. There are two packages of free utilities that you may wish to install.
+The tests make use of standard Unix utilities: `make, echo, grep, diff` and `rm`, so carrying out the tests on Unix platforms requires no additional tools. Carrying out tests on Windows systems requires versions of these utilities that have been ported to Windows.
 
 ## Running Tests
 
-There is a `tests` directory under the `trunk`. It contains a directory for each FVS program that can be built in the open-fvs system.
+The `tests` directory contains a directory for each FVS program that can be built in the open-fvs system.
 
 Inside each sub directory there is a makefile that runs all the tests that are stored in that directory. To run the tests, simply run make:
 
-    make all
+    `make all`
 
 The each of the tests in the make file is run generally using the following steps:
 

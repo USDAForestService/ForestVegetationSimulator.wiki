@@ -19,23 +19,9 @@ This wiki documents the process of setting things up on a Windows PC so you can 
 
 You will need Administrator privileges to install the necessary tools, so ensure you have that before proceeding.
 
-The following documentation should work for a number of Unix like shell environments built to run on the Windows platform, MinGW is used here as an example. Information about MinGW can be found at [www.mingw.org](http://www.mingw.org/)
+The following documentation should work for a number of Unix like shell environments built to run on the Windows platform, A version of MinGW known as MSYS2 is used here as an example. Information about MSYS2 can be found at <https://www.msys2.org/>.
 
-If you are planning on running FVS tests, refer to the Tests wiki page to see additional MingGW components that you may wish to install. After selecting the components you need, they can be downloaded and installed by choosing "Installation &gt; Update Catalogue" from the Installation Manager menu. This will download and install the additional utilities to the MinGW installation directory.
-
-Once the install has begun you will be asked to select 5 options:
-
-  1. Version: most recent (e.g. 4.9.0)
-  2. Architecture: x86_64
-  3. Threads: posix
-  4. Exception: seh
-  5. Build revision: most recent (e.g. 1)
-
-These 5 options have been tested but others may also work.
-
-For _64-bit_ builds, add the MinGW directory to the PATH, which by default (using the 5 selections above) is:
-
-    C:\Program Files\mingw-w64\x86_64-4.9.0-posix-seh-rt_v3-rev1\mingw64\bin
+For _64-bit_ builds, add the MinGW directory to the PATH.
 
 You will also need to install the **Cmake** software, which can be found at [http://cmake.org](http://cmake.org/cmake/resources/software.html). Download and install the latest version. The Cmake build steps described below have been tested with CMake _Version 2.8_, using _Version 4.8.1_ language compilers installed by MinGW.
 
@@ -47,9 +33,9 @@ Please visit our [Downloading Source Code](Downloading-Source-Code) page to find
 
 ## Building the MinGW Makefile with Cmake
 
-Open a DOS Command Window and navigate to the directory which contains the FVS code base. If you aren't familiar with the command prompt, click Start &gt; (All) Programs &gt; Accessories &gt; Command Prompt and the Command Window should open to your personal directory. Assuming you have the FVS code base installed as described under [Downloading Source Code](Downloading-Source-Code), use the `cd` command to navigate to the `trunk\bin` directory inside the directory into which you checked out the open-fvs files. If you had placed the files into a directory called `MyFvsFiles` you would type the command as shown below.
+Open a DOS Command Window and navigate to the directory which contains the FVS code base. If you aren't familiar with the command prompt, click Start &gt; (All) Programs &gt; Accessories &gt; Command Prompt and the Command Window should open to your personal directory. Assuming you have the FVS code base installed as described under [Downloading Source Code](Downloading-Source-Code), use the `cd` command to navigate to the `.\bin` directory inside the directory into which you checked out the open-fvs files. If you had placed the files into a directory called `MyFvsFiles` you would type the command as shown below.
 
-    cd \MyFvsFiles\trunk\bin
+    cd \MyFvsFiles\bin
 
 Once you have navigated to the correct directory you are ready to use Cmake to create the MinGW Makefile. If MinGW is installed, Cmake should automatically detect it and build the Makefile for each FVS variant. (If this does not happen automatically, please post the problem so that it can be resolved.)
 
@@ -59,16 +45,16 @@ At the command line type (don't forget the '.' at the end!)
 
 This will begin the creation of MinGW makefiles for _all_ FVS variants. Each variant's Makefile will be placed in a sub-directory like this
 
-    \MyFvsFiles\trunk\bin\FVSie_CmakeDir
+    \MyFvsFiles\bin\FVSie_CmakeDir
 
 FVS variant subdirectories are named with the pattern `FVS**_CmakeDir`, where `**` is a 2-letter abbreviation for the variant (e.g., 2-letters `ie` for Inland Empire or `ls` for Lake States) .
 
-Cmake utilizes two kinds of files to create each variant makefile. First, it uses a master script file called **CMakeLists.txt** to control the creation of the makefile. (You are welcome to inspect this file, but editing it is not recommended for beginners.) This master script file utilizes a set of about 20 files in turn - one for each variant - with names like 'FVSie_sourceList.txt'. These files need to exist in the `trunk\bin` directory in order to build the variants.
+Cmake utilizes two kinds of files to create each variant makefile. First, it uses a master script file called **CMakeLists.txt** to control the creation of the makefile. (You are welcome to inspect this file, but editing it is not recommended for beginners.) This master script file utilizes a set of about 20 files in turn - one for each variant - with names like 'FVSie_sourceList.txt'. These files need to exist in the `.\bin` directory in order to build the variants.
 
 As Cmake creates each variant makefile you will see something like this:
 
     -- Building FVS variant with MinGW
-    -- tobuild = <...>/trunk/bin/FVSie_sourceList.txt
+    -- tobuild = <...>/bin/FVSie_sourceList.txt
     -- The C compiler identification is GNU 4.8.1
     -- The CXX compiler identification is GNU 4.8.1
     -- The Fortran compiler identification is GNU
@@ -90,10 +76,10 @@ As Cmake creates each variant makefile you will see something like this:
     -- FVSvariant = FVSie
     -- Configuring done
     -- Generating done
-    -- Build files have been written to: <...>/trunk/bin/FVSie_CmakeDir
+    -- Build files have been written to: <...>/bin/FVSie_CmakeDir
     -- Configuring done
     -- Generating done
-    -- Build files have been written to: <...>/trunk/bin
+    -- Build files have been written to: <...>/bin
 
 When that is complete, you can proceed to build FVS with the variant sub-directory. You only need to repeat the step of creating a makefile if the underlying set of FVS source files change. Afterward, you can just rebuild the variants you need, based on periodic updates to the source code.
 
@@ -101,7 +87,7 @@ When that is complete, you can proceed to build FVS with the variant sub-directo
 
 At the command-line, `cd` to the directory containing the variant you wish to work with. In the example that follows the Inland Empire variant (ie) is used, and the makefile will be located here:
 
-    \MyFvsFiles\trunk\bin\FVSie_CmakeDir\Makefile
+    \MyFvsFiles\bin\FVSie_CmakeDir\Makefile
 
 At the command-line, type this to begin building the executable:
 
@@ -120,7 +106,7 @@ When complete, you will find these 4 key components in the variant sub-directory
 
 Assuming you have a command-prompt in this directory:
 
-    \MyFvsFiles\trunk\bin
+    \MyFvsFiles\bin
 
 you can run the DOS batch file shown below to compile all variants in \bin sub-directory. If you wish to modify this batch file for a subset of variants, please make a copy and use your copy.
 
@@ -150,7 +136,7 @@ The 32- or 64-bit DLL redistributables must match the 32- or 64-bit version of F
 
 ## Switching Between CMake Build Systems
 
-Most of the time you will probably only want to build MinGW makefiles. However, developers may may need to test their code on a non-MinGW system like
+Most of the time you will probably only want to build MinGW makefiles. However, developers may need to test their code on a non-MinGW system like
 [Visual Studio](Build-Process-in-Windows-using-Visual-Studio) or switch between 32- and 64-bit builds. If you need to do this, you should remove these files and directories before attempting to build with Visual Studio:
 
     directory: CMakeFiles
