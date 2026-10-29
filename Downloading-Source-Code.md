@@ -16,7 +16,7 @@ If you are new to GitHub, [GitHub Docs](https://docs.github.com/en) has several 
 
 There are several variations of Git client software available to meet your particular working style.  Git can be integrated into and ran via a terminal, through a stand-alone graphic user interface (GUI) such as GitHub Desktop or Tortoise Git, and is often integrated into many of the commonly used text editors and integrated development environments (IDEs).
 
-The basic Git software as well as a number of Git GUI Clients can be downloaded from the Git website at https://git-scm.com/downloads.
+The basic Git software as well as a number of Git GUI Clients can be downloaded from the [Git website](https://git-scm.com/downloads).
 
 ## Downloading The Source Files
 

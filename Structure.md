@@ -14,23 +14,22 @@ Several of the first-level subdirectories are discussed below. Some have been gr
 
 **Variant-specific subdirectories** - Many of the subdirectories have names with the two-letter designation for a geographic variant of FVS. For example, the subdirectory named `ie` refers to the Inland Empire variant of FVS. Source code contained in the variant-specific subdirectories is used only to build that specific variant or a group of related variants. For information on the FVS variants and their two-letter designations, refer to the FVS website (<https://www.fs.usda.gov/fvs/whatis>).
 
-**Extension subdirectories** - A number of the subdirectories contain source code for an FVS extension. Extensions are model segments that are typically optional to include in an executable. For example, many of the variants can be built with extensions that simulate the effects of insects or disease. The Essential FVS document, available from the FVS website (<https://www.fs.usda.gov/fvs/documents/guides.shtml>), describes the various extensions. For information about the various insect and disease extensions and the variants to which they apply, refer to the Forest Health Protection website (<https://www.fs.usda.gov/foresthealth/applied-sciences/fvs-models>).
+**Extension subdirectories** - A number of the subdirectories contain source code for an FVS extension. Extensions are model segments that are typically optional to include in an executable. For example, many of the variants can be built with extensions that simulate the effects of insects or disease. The Essential FVS document, available from the FVS website (<https://www.fs.usda.gov/managing-land/forest-management/fvs/documents/guides>), describes the various extensions. For information about the various insect and disease extensions and the variants to which they apply, refer to the Forest Health Protection website (<https://www.fs.usda.gov/science-technology/data-tools-products/forest-vegetation-simulator-models>).
 
 There are a few special subdirectories that do not contain source code, and they are described below.
 
-**bin** - The `bin` subdirectory does not contain source code. It contains files used to build executables. The procedure used to build executables is described in the Build Process wiki documents. Developers may need to modify the FVSxx_sourceList.txt files in their branch (where xx is the variant designation), but the files in `main` should **not** be updated. When builds are completed, your local `bin` directory may contain additional subdirectories and files related to the builds, including the executable files. These subdirectories and the files they contain should not be uploaded to the open-fvs repository.
+**bin** - The `bin` subdirectory does not contain source code. It contains files used to build executables. The procedure used to build executables is described in the Build Process wiki documents. Developers may need to modify the FVSxx_sourceList.txt files in their branch (where xx is the variant designation). When builds are completed, your local `bin` directory may contain additional subdirectories and files related to the builds, including the executable files. These subdirectories and the files they contain should not be uploaded to the open-fvs repository.
 
-**changeNotes** - The changeNotes subdirectory does not contain source code. It contains text files describing changes made to the source code. These files may be valuable to developers when trying to determine when particular features were changed in the code. You should **not** modify the changeNotes subdirectory in `main` unless an Administrator has given you explicit permission to do so.
+**changeNotes** - The changeNotes subdirectory does not contain source code. It contains text files describing changes made to the source code. These files may be valuable to developers when trying to determine when particular features were changed in the code.
 
 **tests** - The `tests` subdirectory does not contain source code. It contains subdirectories and files needed to run tests on executables built with modified code. The required testing process is described in the [Testing](Testing) wiki document.
 
 ## APPENDIX A: Subroutine Overview
 
-The typical FVS convention requires that file names be the same as subroutine names, and that only one subroutine is contained in a file. See **Appendix B** for a description of the organization of the FVS directory structure. The purpose of some of the primary FVS growth and mortality subroutines is described below. The bolded subroutines can be found in the `base/src` source directory. All other subroutines are used in specific variants or in an FVS extension.
+The typical FVS convention requires that file names be the same as subroutine names, and that only one subroutine is contained in a file. See **Appendix B** for a description of the organization of the FVS directory structure. The purpose of some of the primary FVS growth and mortality subroutines is described below. The bolded subroutines common throughout FVS and are not variant specific. All other subroutines are used in specific variants or in an FVS extension.
 
 1. Run Initialization, and File Management
     * Primary:    **MAIN, FILOPN, MYOPEN**, GROHED, BLKDAT, GRINIT, SITSET
-
 2. Process Keywords
     * Primary:    **INITRE**
     * Secondary:  **KEYRDR, KEYWDS, ERRGRO**, HABTYP, **HBDECD**, FORKOD, **SPDECD**
@@ -72,8 +71,6 @@ The typical FVS convention requires that file names be the same as subroutine na
 
 `COMMON` indicates a directory of include files that contain labeled `COMMON` blocks. This file directory immediately under the FVS file directory contains base model `COMMON` blocks used in all variants and `COMMON` blocks for some of the extensions. The `COMMON` directory under a variant specific directory (e.g. `FVS/AK/COMMON`) contains `COMMON` blocks which are specific to that variant.
 
-`SRC` indicates a file directory containing FORTRAN source code. This file directory immediately under the base file directory (i.e. `BASE/SRC`) contains base model code used in all variants. This file directory under a variant specific directory (e.g. `FVS/AK/SRC`) contains source code that is variant specific to the extent that it is not used in all variants but may be used in more than one variant.
-
 All files used in an FVS executable are listed in the `fvs\bin\FVS??_sourceList.txt` files, where `??` refers to the 2-character abbreviation for the FVS variant.  E.g. the source list file for the Inland Empire variant (IE) is named `fvs\bin\FVSie_sourceList.txt`. Refer to these file lists to make sure that a subroutine is used in the variant of interest.
 
 ### Directory - Description
@@ -81,243 +78,194 @@ All files used in an FVS executable are listed in the `fvs\bin\FVS??_sourceList.
 ~~~
 fvs\
 ├───acd			Acadian variant 
-│   ├───common
-│   └───src
+│   └───common
 ├───ak			Southeast Alaska / Coastal British Columbia variant 
-│   ├───common
-│   └───src
+│   └───common
+├───archive
+│   ├───ak          Alaska
+│   ├───bgc         BioGeoChemical Extension
+|   |   └───src
+│   ├───fire
+|   |   └───ni
+|   |       └───src
+│   ├───ni
+|   |   └───src
+│   └───PPEcommons
 ├───base			Base model, routines used in all variants
-│   ├───baseDocument
-│   └───src
-├───bc			British Columbia variant
-├───bgc			BioGeoChemical extension
-│   └───src
+│   └───baseDocument
 ├───bin			
 ├───bm			Blue Mountains variant
-│   ├───common
-│   └───src
+│   └───common
 ├───ca			Inland California / Southern Cascades variant
-│   ├───common
-│   └───src
+│   └───common
+├───canada		Canadian Variants
+│   ├───bc
+│   ├───bin
+│   ├───fire
+|   │   ├───bc
+|   │   └───on
+│   ├───newmist
+│   └───on
 ├───changeNotes
 ├───ci			Central Idaho variant
-│   ├───common
-│   └───src
-├───clim			Climate Effects extension
+│   └───common
+├───clim		Climate Effects extension
 │   ├───base
 │   └───bc
 ├───common
-├───covr			Cover (Canopy and Shrubs) extension
-│   └───src
+├───covr		Cover (Canopy and Shrubs) extension
 ├───cr			Central Rockies extension
-│   ├───common
-│   └───src
+│   └───common
 ├───cs			Central States variant
-│   ├───common
-│   └───src
+│   └───common
 ├───dbs			Database extension
-│   └───src
+├───dbsqlite	Database extension converted to sqlite
 ├───dfb			Douglas-fir Beetle Impact extension
-│   ├───common
-│   └───src
-├───dftm			Douglas-fir Tussock Moth Outbreak extension
-│   └───src
+│   └───common
+├───dftm		Douglas-fir Tussock Moth Outbreak extension
 ├───ec			East Cascades variant
-│   ├───common
-│   └───src
-├───econ			Economics extension
-│   └───src
+│   └───common
+├───econ		Economics extension
 ├───em			Eastern Montana extension
-│   ├───common
-│   └───src
-├───estb			Full Regeneration Establishment Model extension
-│   └───src
-├───fire			Fire and Fuels extension
+│   └───common
+├───estb		Full Regeneration Establishment Model extension
+├───fire		Fire and Fuels extension
 │   ├───ak			Fire-related AK variant specific
-│   │   └───src
 │   ├───base		Fire Base
-│   │   ├───common
-│   │   └───src
-│   ├───bc			Fire-related BC variant specific 
-│   │   └───src
+│   │   └───common
 │   ├───bm			Fire-related BM variant specific 
-│   │   └───src
 │   ├───ca			Fire-related CA variant specific 
-│   │   └───src
-│   ├───clim
-│   │   └───base		Fire-related Climate extension specific
-│   │   └───bc		Fire-related Climate / BC variant specific
+│   ├───cfim
 │   ├───ci			Fire-related CI variant specific 
-│   │   └───src
 │   ├───cr			Fire-related CR variant specific 
-│   │   └───src
 │   ├───cs			Fire-related CS variant specific 
-│   │   └───src
 │   ├───ec			Fire-related EC variant specific 
-│   │   └───src
 │   ├───em			Fire-related EM variant specific 
-│   │   └───src
 │   ├───fireDocument
 │   ├───fofem		First-Order Fire Effects Model
-│   │   └───src
 │   ├───ie			Fire-related IE variant specific 
-│   │   └───src
+│   ├───kt			Fire-related KT variant specific 
 │   ├───ls			Fire-related LS variant specific 
-│   │   └───src
 │   ├───nc			Fire-related NC variant specific 
-│   │   └───src
 │   ├───ne			Fire-related NE variant specific 
-│   │   └───src
-│   ├───ni			Fire-related NI variant specific 
-│   │   └───src
+│   ├───oc			Fire-related OC variant specific 
+│   ├───op			Fire-related OP variant specific 
 │   ├───pn			Fire-related PN variant specific 
-│   │   └───src
 │   ├───sn			Fire-related SN variant specific 
-│   │   └───src
 │   ├───so			Fire-related SO variant specific 
-│   │   └───src
 │   ├───tt			Fire-related TT variant specific 
-│   │   └───src
 │   ├───ut			Fire-related UT variant specific 
-│   │   └───src
+│   ├───vbase
+│   ├───vop
+|   ├───vpn
+│   ├───vut
 │   ├───wc			Fire-related WC variant specific 
-│   │   └───src
 │   └───ws			Fire-related WS variant specific 
-│       └───src
 ├───ie			Inland Empire variant
-│   ├───common
-│   └───src
+│   └───common
 ├───kt			Kootenai/Kaniksu/Tally Lake variant
-│   ├───common
-│   └───src
-├───lpmpb			Lodgepole Pine Mountain Pine Beetle Impact Ext.
-│   └───src
+│   └───common
+├───lpmpb		Lodgepole Pine Mountain Pine Beetle Impact Ext.
 ├───ls			Lake States variant
-│   ├───common
-│   └───src
-├───metric			Metric Input/Output
+│   └───common
+├───metric		Metric Input/Output
 │   ├───ak			Metric-related AK variant specific
-│   │   └───src
 │   ├───base		Metric-related Base 
-│   │   └───src
 │   ├───clim 		Metric-related Climate extension specific 
-│   │   └───src
 │   ├───cr			Metric-related CR variant specific 
-│   │   └───src
 │   ├───dbs			Metric-related Database extension specific 
-│   │   └───src
+│   ├───dbsqlite	Metric-related Database extension for SQLite
 │   ├───dfb			Metric-related Douglas-fir Beetle Imp. Ext.specific 
-│   │   └───src
 │   ├───estb		Metric-related Full Regen. Estab Model specific 
-│   │   └───src
 │   ├───fire		Metric-related Fire and Fuels extension specific 
 │   │   ├───base
-│   │   │   └───src
-│   │   └───cr
+│   │   └───vbase
 │   ├───ls			Metric-related LS variant specific 
-│   │   └───src
 │   ├───mistoe		Metric-related Dwarf Mistletoe Impact Ext. specific
-│   │   └───src
 │   ├───ne			Metric-related NE variant specific 
-│   │   └───src
 │   ├───newmist		Metric-related New Dwarf Mistletoe Ext.specific
-│   │   └───src
 │   ├───ni			Metric-related NI variant specific 
-│   │   └───src
 │   ├───ppbase		Metric-related Parallel Processing Ext. Specific 
-│   │   └───src
 │   ├───rd			Metric-related Wstern Root Disease Ext. specific 
-│   │   └───src
 │   ├───so			Metric-related SO variant specific 
-│   │   └───src
 │   ├───strp		Metric-related Partial Regen. Estb. Ext. specific 
-│   │   └───src
 │   ├───ut			Metric-related UT variant specific 
-│   │   └───src
+│   ├───vbase
+│   ├───vdbs
+│   ├───vdbsqlite
 │   ├───wc			Metric-related WC variant specific 
-│   │   └───src
 │   └───wwpb		Metric-related West-wide Pine Beetle Ext. specific 
-│       └───src
 ├───mistoe			Dwarf Mistletoe Impact extension 
-│   └───src
 ├───nc			Northern California (Klamath Mountains) variant
-│   ├───common
-│   └───src
+│   └───common
 ├───ne			Northeast variant
-│   ├───common
-│   └───src
-├───newmist			New (3D) Dwarf Mistletoe Impact extension
-│   └───src
-├───ni			Northern Idaho variant
-│   └───src
-├───on			Ontario variant
-│   └───src
-├───oz			Ozark variant
-│   └───src
+│   └───common
+├───oc			ORGANON Southwest variant
+│   └───common
+├───op			ORGANON Pacific Northwest variant
+│   └───common
+├───organon
 ├───pg			Mass storage routines
-│   └───src
 ├───pn			Pacific Northwest Coast variant
-│   ├───common
-│   └───src
+│   └───common
 ├───rd			Western Root Disease Impact extension
 │   └───src
 ├───sn			Southern variant
-│   ├───common
-│   └───src
+│   └───common
 ├───so			South Central Oregon / Northeast California variant
-│   ├───common
-│   └───src
-├───strp			Partial Regeneration Establishment Model extension
-│   └───src
-├───tests			Model verification testing
+│   └───common
+├───strp		Partial Regeneration Establishment Model extension
+├───tests		Model verification testing
 │   ├───APIviaR
 │   ├───FVSak
-│   ├───FVSbcc
-│   ├───FVSbmc
-│   ├───FVScac
-│   ├───FVScic
-│   ├───FVScrc
+│   ├───FVSbc
+│   ├───FVSbm
+│   ├───FVSca
+│   ├───FVSci
+│   ├───FVScr
 │   ├───FVScs
-│   ├───FVSecc
-│   ├───FVSemc
-│   ├───FVSiec
+│   ├───FVSec
+│   ├───FVSem
+│   ├───FVSie
 │   │   └───econ
-│   ├───FVSktc
+│   ├───FVSkt
 │   ├───FVSls
-│   ├───FVSncc
+│   ├───FVSnc
 │   ├───FVSne
-│   ├───FVSpnc
+│   ├───FVSoc
+│   ├───FVSon
+│   ├───FVSop
+│   ├───FVSpn
 │   ├───FVSsn
-│   ├───FVSsoc
-│   ├───FVSttc
-│   ├───FVSutc
-│   ├───FVSwcc
-│   ├───FVSwsc
-│   ├───ODBC
-│   │   ├───access
-│   │   ├───conn_strings
-│   │   └───sqlite
+│   ├───FVSso
+│   ├───FVStt
+│   ├───FVSut
+│   ├───FVSwc
+│   ├───FVSws
 │   └───testSetFromFMSC
-│   │   └───sqlite
-│   └───VolTest
 ├───tt			Tetons variant
-│   ├───common
-│   └───src
+│   └───common
 ├───ut			Utah variant
-│   ├───common
-│   └───src
-├───volume			National Cruise System 
-│   └───src
+│   └───common
+├───vbase
+├───vcovr
+├───vdbs
+├───vdbsqlite
+├───vest
+├───vie
+├───vls
+├───volume		National Cruise System 
+├───vorganon
+├───vso
+├───vstp
+├───vvolume
+├───vwc
+├───vws
 ├───wc			West Cascades variant
-│   ├───common
-│   └───src
-├───wpbr			White Pine Blister Rust extension
-│   └───src
+│   └───common
+├───wpbr		White Pine Blister Rust extension
 ├───ws			Westside Sierra Nevada variant
-│   ├───common
-│   └───src
-├───wsbwe			Western Spruce Budworm extension
-│   └───src
-└───wwpb			West-wide Pine Beetle extension
-    └───src
+│   └───common
+├───wsbwe		Western Spruce Budworm extension
+└───wwpb		West-wide Pine Beetle extension
 ~~~
