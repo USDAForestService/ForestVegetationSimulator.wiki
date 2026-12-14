@@ -208,13 +208,13 @@ Argument   | Definition
 `nch`      | integer number defining the length of _name_.
 `action`   | action requested where, "get" signals that the current values defined in FVS should be returned as a vector in _attr_ and "set" signals that the current values in FVS should be changed to those specified in _attr_ ; 4 chars maximum
 `attr`     | a vector of double precision (8-byte floats) of the attribute being processed.
-`rtnCode`  | return codes, as follows: 0=OK, 1=_name_ not found, 2=_ntrees_ is greater than the maximum allowed, 3=there were more or fewer trees than _ntrees_, 4=length of _name_ string was too large or small.
+`rtnCode`  | return codes, as follows: 0=OK, 1=_name_ not found, 2=not set; `FIAVBC` is on and _name_ is a cubic volume spec (`mcmind`, `mctopd`, `mcstmp`, `mcmeth`, `scfmind`, `scftopd`, `scfstmp`), 3=not set; `mcmeth` or `bfmeth` would switch a species to or from method 10 (NSVB), which can only be chosen with the VOLUME/BFVOLUME keywords, 4=length of _name_ string was too large or small.
 
 Species attributes that can be returned or set. The units of measure or the period length to which some values apply can depend on when, during the sequence of calculations in FVS, these data are accessed.
 
 _name_ values | Definition
 --------------|----------------------------------------
-`spccf`      | CCF for each species, recomputed in FVS so setting will likely have no effect
+`spccf`       | CCF for each species, recomputed in FVS so setting will likely have no effect
 `spsdi`       | SDI maximums for each species
 `spsiteindx`  | Species site indices
 `bfmind`      | Min diameter related to BFVOLUME keyword
@@ -226,13 +226,18 @@ _name_ values | Definition
 `mctopd`      | Top diameter related to VOLUME keyword (internal FVS variable topd)
 `mcstmp`      | Stump height related to VOLUME keyword (internal FVS variable stmp)
 `mcmeth`      | Volume calculation code related to VOLUME keyword (internal FVS variable methc)
-`baimult`    | Basal area increment multiplier for large trees (internal FVS variable xdmult)
-`htgmult`      | Height growth multiplier for large trees  (internal FVS variable xhmult)
-`mortmult`      | Mortality rate multiplier (internal FVS variable xmmult)
-`mortdia1`      | Lower diameter limit for mortality multiplier (internal FVS variable xmdia1)
-`mortdia2`      | Upper diameter limit for mortality multiplier  (internal FVS variable xmdia2)
-`regdmult`      | Diameter growth mulitplier for regeneration (internal FVS variable xrdmlt)
-`reghmult`      | Height growth multiplier for regeneration (internal FVS variable xrhmlt)
+`scfmind`     | Sawlog cubic min diameter, VOLUME keyword field 8; used in CS, LS, NE and SN (internal FVS variable scfmind)
+`scftopd`     | Sawlog cubic top diameter, VOLUME keyword field 9; used in CS, LS, NE and SN (internal FVS variable scftopd)
+`scfstmp`     | Sawlog cubic stump height, VOLUME keyword field 10; used in CS, LS, NE and SN (internal FVS variable scfstmp)
+`baimult`     | Basal area increment multiplier for large trees (internal FVS variable xdmult)
+`htgmult`     | Height growth multiplier for large trees  (internal FVS variable xhmult)
+`mortmult`    | Mortality rate multiplier (internal FVS variable xmmult)
+`mortdia1`    | Lower diameter limit for mortality multiplier (internal FVS variable xmdia1)
+`mortdia2`    | Upper diameter limit for mortality multiplier  (internal FVS variable xmdia2)
+`regdmult`    | Diameter growth mulitplier for regeneration (internal FVS variable xrdmlt)
+`reghmult`    | Height growth multiplier for regeneration (internal FVS variable xrhmlt)
+
+A "set" of the volume attributes (`bf*`, `mc*`, `scf*`, `frmcls`) applies from the next volume calculation. At stop point 7 it applies from the start of the run, like the VOLUME/BFVOLUME keywords; at a later stop point it applies from that cycle on. It can't change which volume equation a species uses, which is determined when the keywords are read.
 
 ## FVS Tree Attributes
 
@@ -560,6 +565,133 @@ _name_ value     | Definition
 `M3pHAtoFT3pACR` | cubic m per hectare
 `FT2pACRtoM2pHA` | square feet per acre to square m per hectare
 `FT3pACRtoM3pHA` | cubic feet per acre to cubic m per hectare
+
+## Version and Build Information
+
+    subroutine fvsGetVersion(buf, buflen, nch)
+    subroutine fvsGetBuildInfo(buf, buflen, nch)
+
+Get the version of FVS and the details of the source code it was built from. These may be called at any time, including before fvsSetCmdLine. fvsGetVersion returns the release tag and GitHub organization, for example FS2026.3 (USDAForestService). fvsGetBuildInfo returns labeled lines for the version, organization, remote, branch, commit and commit date. A -dirty suffix indicates that FVS was built with uncommitted changes.
+
+Argument  | Definition
+----------|-----------
+`buf`     | return character string; 64 characters for fvsGetVersion and 512 for fvsGetBuildInfo are sufficient
+`buflen`  | the length of buf (integer)
+`nch`     | returned number of characters in buf (integer)
+
+## Memory Mode
+
+    subroutine fvsSetMemoryTables(on,rtnCode)
+
+Hold the FVS output database in memory rather than writing the file named by the DSNOut keyword. The tables can then be read using the routines below at a stop point or after FVS returns, and cleared after they are read to limit memory use in a multi stand simulation. Call fvsSetMemoryTables before the first call to [FVS](FVS-API#FVS). Turning memory mode off discards the tables held in memory.
+
+Argument  | Definition
+----------|----------------------------------------
+`on`      | input 1 to turn memory mode on, 0 to turn it off (integer)
+`rtnCode` | always 0 (integer)
+
+Tables are named as in the output database (`FVS_Summary2`, for example). The columns of a table are returned in two groups: text columns, and numeric columns as double precision values with NULL returned as NaN. Lists of names and text values are returned in a single character string with each entry followed by a null character. If the string is too small, _rtnCode_ is 2 and the length argument is returned with the length needed. The return code reported by the table routines is independent of the general return code.
+
+_rtnCode_ value | Meaning
+----------------|----------------------------------------
+`0`             | OK
+`1`             | table not found, or memory mode is off
+`2`             | a character string is too small, or a column count does not match the table
+`4`             | invalid table name
+
+## Memory Mode Table List
+
+    subroutine fvsTableList(names,nch,ntables,rtnCode)
+
+Get the names of the tables held in memory.
+
+Argument  | Definition
+----------|----------------------------------------
+`names`   | returned character string of table names.
+`nch`     | input length of _names_; returned number of characters used or needed (integer)
+`ntables` | returned number of tables (integer)
+`rtnCode` | return code, see [Memory Mode](FVS-API#Memory_Mode) (integer)
+
+## Memory Mode Table Dimensions
+
+    subroutine fvsTableDims(name,nch,nrow,nnum,ntxt,rtnCode)
+
+Get the number of rows, numeric columns and text columns of a table.
+
+Argument  | Definition
+----------|----------------------------------------
+`name`    | character string defining the table name.
+`nch`     | the length of _name_ (integer)
+`nrow`    | returned number of rows (integer)
+`nnum`    | returned number of numeric columns (integer)
+`ntxt`    | returned number of text columns (integer)
+`rtnCode` | return code, see [Memory Mode](FVS-API#Memory_Mode) (integer)
+
+## Memory Mode Table Columns
+
+    subroutine fvsTableColumns(name,nch,numcols,nnumch,txtcols,ntxtch,
+                               numtypes,nnumtch,txttypes,ntxttch,rtnCode)
+
+Get the names and declared types (`INT`, `REAL` or `TEXT`, for example) of the numeric and text columns of a table.
+
+Argument   | Definition
+-----------|----------------------------------------
+`name`     | character string defining the table name.
+`nch`      | the length of _name_ (integer)
+`numcols`  | returned character string of numeric column names.
+`nnumch`   | input length of _numcols_; returned number of characters used or needed (integer)
+`txtcols`  | returned character string of text column names.
+`ntxtch`   | input length of _txtcols_; returned number of characters used or needed (integer)
+`numtypes` | returned character string of numeric column types.
+`nnumtch`  | input length of _numtypes_; returned number of characters used or needed (integer)
+`txttypes` | returned character string of text column types.
+`ntxttch`  | input length of _txttypes_; returned number of characters used or needed (integer)
+`rtnCode`  | return code, see [Memory Mode](FVS-API#Memory_Mode) (integer)
+
+## Memory Mode Table Numeric Values
+
+    subroutine fvsTableNum(name,nch,row0,nrows,nnum,values,rtnCode)
+
+Get the numeric columns of rows _row0_ through _row0_+_nrows_-1 of a table.
+
+Argument  | Definition
+----------|----------------------------------------
+`name`    | character string defining the table name.
+`nch`     | the length of _name_ (integer)
+`row0`    | requested first row, starting at 1 (integer)
+`nrows`   | input maximum number of rows; returned number of rows (integer)
+`nnum`    | number of numeric columns, as returned by fvsTableDims (integer)
+`values`  | returned double precision array dimensioned (_nnum_,_nrows_).
+`rtnCode` | return code, see [Memory Mode](FVS-API#Memory_Mode) (integer)
+
+## Memory Mode Table Text Values
+
+    subroutine fvsTableTxt(name,nch,row0,nrows,ntxt,text,ntextch,rtnCode)
+
+Get the text columns of rows _row0_ through _row0_+_nrows_-1 of a table.
+
+Argument  | Definition
+----------|----------------------------------------
+`name`    | character string defining the table name.
+`nch`     | the length of _name_ (integer)
+`row0`    | requested first row, starting at 1 (integer)
+`nrows`   | input maximum number of rows; returned number of rows (integer)
+`ntxt`    | number of text columns, as returned by fvsTableDims (integer)
+`text`    | returned character string of values, row by row.
+`ntextch` | input length of _text_; returned number of characters used or needed (integer)
+`rtnCode` | return code, see [Memory Mode](FVS-API#Memory_Mode) (integer)
+
+## Memory Mode Clear Table
+
+    subroutine fvsClearTable(name,nch,rtnCode)
+
+Delete a table held in memory. FVS creates the table again the next time it writes to it.
+
+Argument  | Definition
+----------|----------------------------------------
+`name`    | character string defining the table name.
+`nch`     | the length of _name_ (integer)
+`rtnCode` | return code, see [Memory Mode](FVS-API#Memory_Mode) (integer)
 
 ## Summary of TODO
 

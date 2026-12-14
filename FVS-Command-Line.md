@@ -41,6 +41,20 @@ Stop Point Code | Definition
 
 Specify that the program recover the state variables and continue processing from where it left off. This option may be used with `--stoppoint` but it is not allowed with `--keywordfile`.
 
+### --version
+
+    Syntax:
+    --version
+
+Print the version of FVS and stop. This option must be the first argument.
+
+### --build-info
+
+    Syntax:
+    --build-info
+
+Print the version of FVS and the details of the source code it was built from, and stop. This option must be the first argument.
+
 ## Example
 
     FVSiec --keywordfile=test.key --stoppoint=1,2040,test.stop
